@@ -1,0 +1,1608 @@
+GitSentinel scan report
+Started (UTC): 2026-11-12T20:39:43.898Z
+Finished (UTC): 2026-11-12T21:13:26.496Z
+Mode: fix
+Repositories scanned: 34
+Branches scanned: 366
+Unchanged branches skipped: 0
+Scan incomplete: yes
+
+Findings (503):
+- [LOW] glory-realms-ministries/grm@festival-of-life: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] glory-realms-ministries/grm@festival-of-life: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/grm@festival-of-life: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/grm@festival-of-life: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] glory-realms-ministries/grm@festival-of-life: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] glory-realms-ministries/grm@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] glory-realms-ministries/grm@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/grm@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/grm@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] glory-realms-ministries/grm@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [HIGH] Roma-Insight/roma-admin@master: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [MEDIUM] Roma-Insight/roma-admin@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Roma-Insight/roma-intelligence-b2c@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/roma-intelligence-backend@admin-notfier: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: package.json
+  Kind: init-hook
+  Details: script "build:lambda" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: package.json
+  Kind: init-hook
+  Details: script "start:serverless" runs `node init`
+- [MEDIUM] jjeett0007/roma-intelligence-backend@admin-notfier: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/roma-intelligence-backend@admin-user: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: package.json
+  Kind: init-hook
+  Details: script "build:lambda" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: package.json
+  Kind: init-hook
+  Details: script "start:serverless" runs `node init`
+- [MEDIUM] jjeett0007/roma-intelligence-backend@admin-user: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/roma-intelligence-backend@v2: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/roma-intelligence-backend@v2: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v2: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v2: package.json
+  Kind: init-hook
+  Details: script "build:lambda" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v2: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v2: package.json
+  Kind: init-hook
+  Details: script "start:serverless" runs `node init`
+- [MEDIUM] jjeett0007/roma-intelligence-backend@v2: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/roma-intelligence-backend@v2.1: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/roma-intelligence-backend@v2.1: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v2.1: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v2.1: package.json
+  Kind: init-hook
+  Details: script "build:lambda" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v2.1: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v2.1: package.json
+  Kind: init-hook
+  Details: script "start:serverless" runs `node init`
+- [MEDIUM] jjeett0007/roma-intelligence-backend@v2.1: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/roma-intelligence-backend@v3: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/roma-intelligence-backend@v3: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] jjeett0007/roma-intelligence-backend@v3: fix-db.ts
+  Kind: injected-loader
+  Details: atob(process.env) loader
+- [HIGH] jjeett0007/roma-intelligence-backend@v3: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v3: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v3: package.json
+  Kind: init-hook
+  Details: script "build:lambda" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v3: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@v3: package.json
+  Kind: init-hook
+  Details: script "start:serverless" runs `node init`
+- [MEDIUM] jjeett0007/roma-intelligence-backend@v3: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/pixel-perfect-login@cleanup-v4: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v4: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v4: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v4: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v4: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/pixel-perfect-login@cleanup-v5: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v5: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v5: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v5: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v5: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/pixel-perfect-login@cleanup-v6: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v6: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v6: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v6: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v6: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/development-dependencies-ca0c3ee358: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/development-dependencies-ca0c3ee358: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/development-dependencies-ca0c3ee358: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/development-dependencies-ca0c3ee358: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/development-dependencies-ca0c3ee358: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/production-dependencies-d38eb58bbf: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/production-dependencies-d38eb58bbf: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/production-dependencies-d38eb58bbf: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/production-dependencies-d38eb58bbf: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/production-dependencies-d38eb58bbf: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/pixel-perfect-login@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/pixel-perfect-login@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] The-Hush-Chat/chat-frontend-v1@add-username-modal: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] The-Hush-Chat/chat-frontend-v1@add-username-modal: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] The-Hush-Chat/chat-frontend-v1@add-username-modal: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@add-username-modal: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@add-username-modal: src/reportWebVitals.ts
+  Kind: injected-loader
+  Details: atob(process.env) loader
+- [MEDIUM] The-Hush-Chat/chat-frontend-v1@add-username-modal: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] The-Hush-Chat/chat-frontend-v1@change-password: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] The-Hush-Chat/chat-frontend-v1@change-password: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] The-Hush-Chat/chat-frontend-v1@change-password: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@change-password: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@change-password: src/reportWebVitals.ts
+  Kind: injected-loader
+  Details: atob(process.env) loader
+- [MEDIUM] The-Hush-Chat/chat-frontend-v1@change-password: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] The-Hush-Chat/chat-frontend-v1@message: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] The-Hush-Chat/chat-frontend-v1@message: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] The-Hush-Chat/chat-frontend-v1@message: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@message: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@message: src/reportWebVitals.ts
+  Kind: injected-loader
+  Details: atob(process.env) loader
+- [MEDIUM] The-Hush-Chat/chat-frontend-v1@message: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: src/reportWebVitals.ts
+  Kind: injected-loader
+  Details: atob(process.env) loader
+- [MEDIUM] The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] The-Hush-Chat/chat-frontend-v1@modal-fix: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] The-Hush-Chat/chat-frontend-v1@modal-fix: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] The-Hush-Chat/chat-frontend-v1@modal-fix: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@modal-fix: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@modal-fix: src/reportWebVitals.ts
+  Kind: injected-loader
+  Details: atob(process.env) loader
+- [MEDIUM] The-Hush-Chat/chat-frontend-v1@modal-fix: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] The-Hush-Chat/chat-frontend-v1@staging: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] The-Hush-Chat/chat-frontend-v1@staging: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] The-Hush-Chat/chat-frontend-v1@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@staging: src/reportWebVitals.ts
+  Kind: injected-loader
+  Details: atob(process.env) loader
+- [MEDIUM] The-Hush-Chat/chat-frontend-v1@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] tayotane-ai/tane-charades@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] tayotane-ai/tane-charades@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] tayotane-ai/tane-charades@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] tayotane-ai/tane-charades@pay: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] tayotane-ai/tane-charades@pay: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] tayotane-ai/tane-charades@pay: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@pay: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@pay: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] tayotane-ai/tane-charades@pay: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] tayotane-ai/tane-charades@paystact-init: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] tayotane-ai/tane-charades@paystact-init: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@paystact-init: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@paystact-init: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] tayotane-ai/tane-charades@paystact-init: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] tayotane-ai/tane-charades@vite-config: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] tayotane-ai/tane-charades@vite-config: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@vite-config: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@vite-config: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] tayotane-ai/tane-charades@vite-config: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Roma-Insight/roma-intelligence-b2b@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Roma-Insight/roma-intelligence-b2b@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence-b2b@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence-b2b@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Roma-Insight/roma-intelligence-b2b@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Roma-Insight/roma-intelligence-b2b@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence-b2b@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence-b2b@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/western-skyline@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/western-skyline@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/western-skyline@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/western-skyline@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/western-skyline@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/The-Carplug@index-page: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/The-Carplug@index-page: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/The-Carplug@index-page: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/The-Carplug@index-page: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/The-Carplug@index-page: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/The-Carplug@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/The-Carplug@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/The-Carplug@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/The-Carplug@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/The-Carplug@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/The-Carplug@sales-page-integration: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/The-Carplug@sales-page-integration: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/The-Carplug@sales-page-integration: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/The-Carplug@sales-page-integration: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/The-Carplug@sales-page-integration: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/seekroof@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/seekroof@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/seekroof@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/seekroof@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/seekroof@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/lucylu-ecommerce@contact-x-read: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/lucylu-ecommerce@contact-x-read: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@contact-x-read: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@contact-x-read: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/lucylu-ecommerce@contact-x-read: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/lucylu-ecommerce@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/lucylu-ecommerce@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/lucylu-ecommerce@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/lucylu-ecommerce@order-x-search: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/lucylu-ecommerce@order-x-search: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@order-x-search: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@order-x-search: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/lucylu-ecommerce@order-x-search: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/lucylu-ecommerce@product-integration: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/lucylu-ecommerce@product-integration: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@product-integration: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@product-integration: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/lucylu-ecommerce@product-integration: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/ihaven-waitlist@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/ihaven-waitlist@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/ihaven-waitlist@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/ihaven-waitlist@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/ihaven-waitlist@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/agrivision@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/agrivision@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/agrivision@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/agrivision@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/agrivision@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/AfricaribMart-mobile_app@codex/github-testflight: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/AfricaribMart-mobile_app@codex/github-testflight: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/AfricaribMart-mobile_app@codex/github-testflight: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/AfricaribMart-mobile_app@codex/security-testflight-ci: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/AfricaribMart-mobile_app@codex/security-testflight-ci: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/AfricaribMart-mobile_app@codex/security-testflight-ci: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/AfricaribMart-mobile_app@house_party_protocol: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/AfricaribMart-mobile_app@house_party_protocol: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/AfricaribMart-mobile_app@house_party_protocol: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/AfricaribMart-mobile_app@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/AfricaribMart-mobile_app@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/AfricaribMart-mobile_app@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/AfricaribMart-mobile_app@modify_vendor_profile: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/AfricaribMart-mobile_app@modify_vendor_profile: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/AfricaribMart-mobile_app@modify_vendor_profile: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/AfricaribMart-mobile_app@release/testflight-2026-10-28: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/AfricaribMart-mobile_app@release/testflight-2026-10-28: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/AfricaribMart-mobile_app@release/testflight-2026-10-28: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/1m_for_1t_landing@base-url: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/1m_for_1t_landing@base-url: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@base-url: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@base-url: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/1m_for_1t_landing@base-url: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/1m_for_1t_landing@contact-init: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/1m_for_1t_landing@contact-init: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@contact-init: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@contact-init: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/1m_for_1t_landing@contact-init: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/1m_for_1t_landing@integration: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/1m_for_1t_landing@integration: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@integration: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@integration: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/1m_for_1t_landing@integration: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/1m_for_1t_landing@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/1m_for_1t_landing@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/1m_for_1t_landing@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-creator-page@API_Work: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@API_Work: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] Merchro-Inc/merchro-creator-page@bug-fix19: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@bug-fix-06-09: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@bug-fix-08-09: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@bug-fix-29: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@bug-fixes-and-optimization: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@copy-special-branch: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@copy-special-branch: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] Merchro-Inc/merchro-creator-page@firebase-setup: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@first-load-bug: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@image-preview-page: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-creator-page@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-creator-page@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@new_changes: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@new_update_08_06_2022: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-creator-page@release/06_06_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@release/07_07_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-creator-page@release/08_09_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-creator-page@release/18_05_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@release/21_09_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@release/22_09_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@release/24_08_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@release/26_07_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@release/28_09_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@special-branch: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@special-branch: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] Merchro-Inc/merchro-creator-page@statehandler-fix: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@store_update_14_07_2022: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@ui-update-09: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@update_01_08_2022: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@update_04_07_2022: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@update-19-09: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@update-27-09: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-admin@invocing: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-admin@invocing: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@invocing: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@invocing: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@invocing: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-admin@invocing: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-admin@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-admin@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@main: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-admin@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-admin@staging: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-admin@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@staging: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@staging: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-admin@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-admin@transactions: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-admin@transactions: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@transactions: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@transactions: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@transactions: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-admin@transactions: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-admin@update-on-transactions: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-admin@update-on-transactions: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@update-on-transactions: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@update-on-transactions: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@update-on-transactions: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-admin@update-on-transactions: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] Merchro-Inc/merchro-admin@user: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] Merchro-Inc/merchro-admin@user: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@user: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@user: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@user: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-admin@user: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/influencer-haven@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] mexzzy/influencer-haven@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/influencer-haven@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/influencer-haven@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/influencer-haven@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/worldmonitor@main: blog-site/init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/worldmonitor@main: consumer-prices-core/init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/worldmonitor@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/worldmonitor@main: pro-test/init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/worldmonitor@main: scripts/init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/worldmonitor@main: blog-site/package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: blog-site/package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: consumer-prices-core/package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: consumer-prices-core/package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: consumer-prices-core/package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "dev:tech" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "dev:finance" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "dev:happy" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "dev:commodity" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:blog" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:pro" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:sidecar-sebuf" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:desktop" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:full" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:tech" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:finance" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:happy" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:commodity" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: pro-test/package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: pro-test/package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: scripts/package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/worldmonitor@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-backend@filtration_001: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_001: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_001: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-backend@filtration_001: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-backend@filtration_002: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_002: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_002: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-backend@filtration_002: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-backend@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonderkiddies-backend@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-backend@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-backend@orders_001: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_001: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_001: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-backend@orders_001: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-backend@orders_002: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_002: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_002: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-backend@orders_002: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-backend@prod_007: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonderkiddies-backend@prod_007: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@prod_007: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-backend@prod_007: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-admin@editproduct: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/wonderkiddies-admin@editproduct: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/wonderkiddies-admin@editproduct: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@editproduct: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@editproduct: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-admin@editproduct: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-admin@getproduct: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/wonderkiddies-admin@getproduct: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/wonderkiddies-admin@getproduct: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@getproduct: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@getproduct: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-admin@getproduct: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-admin@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonderkiddies-admin@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-admin@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-admin@newupdate: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/wonderkiddies-admin@newupdate: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] jjeett0007/wonderkiddies-admin@orders: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/wonderkiddies-admin@orders: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/wonderkiddies-admin@orders: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@orders: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@orders: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-admin@orders: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-admin@product: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/wonderkiddies-admin@product: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] jjeett0007/wonderkiddies-admin@productupdate: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/wonderkiddies-admin@productupdate: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/wonderkiddies-admin@productupdate: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@productupdate: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@productupdate: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-admin@productupdate: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonderkiddies-admin@viewproduct: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/wonderkiddies-admin@viewproduct: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/wonderkiddies-admin@viewproduct: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@viewproduct: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@viewproduct: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonderkiddies-admin@viewproduct: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonder-kiddies@lytics: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonder-kiddies@lytics: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@lytics: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@lytics: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonder-kiddies@lytics: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonder-kiddies@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonder-kiddies@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonder-kiddies@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonder-kiddies@meta-fianl: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonder-kiddies@meta-fianl: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@meta-fianl: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@meta-fianl: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonder-kiddies@meta-fianl: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonder-kiddies@metadata: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonder-kiddies@metadata: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@metadata: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@metadata: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonder-kiddies@metadata: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonder-kiddies@metadata_002: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonder-kiddies@metadata_002: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@metadata_002: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@metadata_002: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonder-kiddies@metadata_002: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/wonder-kiddies@wip: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/wonder-kiddies@wip: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@wip: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@wip: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/wonder-kiddies@wip: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/white-wave-site@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/white-wave-site@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/white-wave-site@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett0007/white-wave-site@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/white-wave-site@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/washstack-v1@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/washstack-v1@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/washstack-v1@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett0007/washstack-v1@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/washstack-v1@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/viindo-api@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/viindo-api@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/viindo-api@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/viindo-api@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/viindo-api@rest: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/viindo-api@rest: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/viindo-api@rest: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/viindo-api@rest: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/vanguard-landing-page@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/vanguard-landing-page@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/vanguard-landing-page@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/vanguard-landing-page@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/ui-ux-pro-max-skill@main: cli/init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [HIGH] jjeett0007/ui-ux-pro-max-skill@main: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] jjeett0007/ui-ux-pro-max-skill@main: cli/package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/ui-ux-pro-max-skill@main: cli/package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/ui-ux-pro-max-skill@main: cli/src/index.ts
+  Kind: injected-loader
+  Details: atob(process.env) loader
+- [MEDIUM] jjeett0007/ui-ux-pro-max-skill@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+
+Fixes and other actions:
+- glory-realms-ministries/grm@festival-of-life: fixed in place
+- glory-realms-ministries/grm@main: fixed in place
+- Roma-Insight/roma-admin@master: fixed in place
+- jjeett0007/roma-intelligence-backend@admin-notfier: fixed in place
+- jjeett0007/roma-intelligence-backend@admin-user: fixed in place
+- jjeett0007/roma-intelligence-backend@v2: fixed in place
+- jjeett0007/roma-intelligence-backend@v2.1: fixed in place
+- jjeett0007/roma-intelligence-backend@v3: fixed in place
+- jjeett0007/pixel-perfect-login@cleanup-v4: fixed in place
+- jjeett0007/pixel-perfect-login@cleanup-v5: fixed in place
+- jjeett0007/pixel-perfect-login@cleanup-v6: fixed in place
+- jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/development-dependencies-ca0c3ee358: fixed in place
+- jjeett0007/pixel-perfect-login@dependabot/npm_and_yarn/production-dependencies-d38eb58bbf: fixed in place
+- jjeett0007/pixel-perfect-login@main: fixed in place
+- The-Hush-Chat/chat-frontend-v1@add-username-modal: fixed in place
+- The-Hush-Chat/chat-frontend-v1@change-password: fixed in place
+- The-Hush-Chat/chat-frontend-v1@message: fixed in place
+- The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: fixed in place
+- The-Hush-Chat/chat-frontend-v1@modal-fix: fixed in place
+- The-Hush-Chat/chat-frontend-v1@staging: fixed in place
+- tayotane-ai/tane-charades@main: fixed in place
+- tayotane-ai/tane-charades@pay: fixed in place
+- tayotane-ai/tane-charades@paystact-init: fixed in place
+- tayotane-ai/tane-charades@vite-config: fixed in place
+- Roma-Insight/roma-intelligence-b2b@main: fixed in place
+- Roma-Insight/roma-intelligence-b2b@master: fixed in place
+- mexzzy/western-skyline@main: fixed in place
+- mexzzy/The-Carplug@index-page: fixed in place
+- mexzzy/The-Carplug@main: fixed in place
+- mexzzy/The-Carplug@sales-page-integration: fixed in place
+- mexzzy/seekroof@main: fixed in place
+- mexzzy/lucylu-ecommerce@contact-x-read: fixed in place
+- mexzzy/lucylu-ecommerce@main: fixed in place
+- mexzzy/lucylu-ecommerce@order-x-search: fixed in place
+- mexzzy/lucylu-ecommerce@product-integration: fixed in place
+- mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: fixed in place
+- mexzzy/ihaven-waitlist@main: fixed in place
+- mexzzy/agrivision@main: fixed in place
+- mexzzy/AfricaribMart-mobile_app@codex/github-testflight: fixed in place
+- mexzzy/AfricaribMart-mobile_app@codex/security-testflight-ci: fixed in place
+- mexzzy/AfricaribMart-mobile_app@house_party_protocol: fixed in place
+- mexzzy/AfricaribMart-mobile_app@master: fixed in place
+- mexzzy/AfricaribMart-mobile_app@modify_vendor_profile: fixed in place
+- mexzzy/AfricaribMart-mobile_app@release/testflight-2026-10-28: fixed in place
+- mexzzy/1m_for_1t_landing@base-url: fixed in place
+- mexzzy/1m_for_1t_landing@contact-init: fixed in place
+- mexzzy/1m_for_1t_landing@integration: fixed in place
+- mexzzy/1m_for_1t_landing@main: fixed in place
+- mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: fixed in place
+- Merchro-Inc/merchro-creator-page@main: fixed in place
+- Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: fixed in place
+- Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: fixed in place
+- Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: fixed in place
+- Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: fixed in place
+- Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: fixed in place
+- Merchro-Inc/merchro-admin@invocing: fixed in place
+- Merchro-Inc/merchro-admin@main: fixed in place
+- Merchro-Inc/merchro-admin@staging: fixed in place
+- Merchro-Inc/merchro-admin@transactions: fixed in place
+- Merchro-Inc/merchro-admin@update-on-transactions: fixed in place
+- Merchro-Inc/merchro-admin@user: fixed in place
+- mexzzy/influencer-haven@main: fixed in place
+- jjeett0007/worldmonitor@main: fixed in place
+- jjeett0007/wonderkiddies-backend@filtration_001: fixed in place
+- jjeett0007/wonderkiddies-backend@filtration_002: fixed in place
+- jjeett0007/wonderkiddies-backend@main: fixed in place
+- jjeett0007/wonderkiddies-backend@orders_001: fixed in place
+- jjeett0007/wonderkiddies-backend@orders_002: fixed in place
+- jjeett0007/wonderkiddies-backend@prod_007: fixed in place
+- jjeett0007/wonderkiddies-admin@editproduct: fixed in place
+- jjeett0007/wonderkiddies-admin@getproduct: fixed in place
+- jjeett0007/wonderkiddies-admin@master: fixed in place
+- jjeett0007/wonderkiddies-admin@orders: fixed in place
+- jjeett0007/wonderkiddies-admin@productupdate: fixed in place
+- jjeett0007/wonderkiddies-admin@viewproduct: fixed in place
+- jjeett0007/wonder-kiddies@lytics: fixed in place
+- jjeett0007/wonder-kiddies@master: fixed in place
+- jjeett0007/wonder-kiddies@meta-fianl: fixed in place
+- jjeett0007/wonder-kiddies@metadata: fixed in place
+- jjeett0007/wonder-kiddies@metadata_002: fixed in place
+- jjeett0007/wonder-kiddies@wip: fixed in place
+- jjeett0007/white-wave-site@main: fixed in place
+- jjeett0007/washstack-v1@main: fixed in place
+- jjeett0007/viindo-api@master: fixed in place
+- jjeett0007/viindo-api@rest: fixed in place
+- jjeett0007/vanguard-landing-page@main: fixed in place
+- jjeett0007/ui-ux-pro-max-skill@main: fixed in place
