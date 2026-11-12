@@ -1,0 +1,2764 @@
+GitSentinel scan report
+Started (UTC): 2026-11-12T23:13:43.246Z
+Finished (UTC): 2026-11-12T23:16:05.906Z
+Mode: fix
+Repositories scanned: 27
+Branches scanned: 322
+Unchanged branches skipped: 94
+Scan incomplete: yes
+High findings fixed: 214
+High findings unresolved: 2
+Incomplete reasons:
+- jjeett0007/worldmonitor@main: public/pro/assets/index-k66dEz6-.js exceeds 400000 bytes
+- jjeett0007/worldmonitor@main: scripts/ais-relay.cjs exceeds 400000 bytes
+- jjeett0007/worldmonitor@main: scripts/seed-forecasts.mjs exceeds 400000 bytes
+- repository and branch scanning: GitHub API request budget exhausted (remaining: 46, in flight: 7, reserve: 40)
+Error logs: scan-logs/errors/2026-11-12T23-16-05-904Z.txt
+Errors:
+- repository and branch scanning: GitHub API request budget exhausted (remaining: 46, in flight: 7, reserve: 40) (details: scan-logs/errors/2026-11-12T23-16-05-904Z.txt)
+
+Findings (900):
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-24-12: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-24-12: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-24-12: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-24-12: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-24-12: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-24-12: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-14-01-2023: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-14-01-2023: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-14-01-2023: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-14-01-2023: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-14-01-2023: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-14-01-2023: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-17/01/2023: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-17/01/2023: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-17/01/2023: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-17/01/2023: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-17/01/2023: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-17/01/2023: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-12-2022: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-12-2022: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-12-2022: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-12-2022: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-12-2022: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-12-2022: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@bug-fix-29: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-29: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-29: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@bug-fixes-and-optimization: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fixes-and-optimization: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fixes-and-optimization: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-style-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-style-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-style-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-style-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-style-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-style-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@build-fail-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@build-fail-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@build-fail-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@build-fail-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@build-fail-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@build-fail-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/agrivision@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/agrivision@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/agrivision@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/agrivision@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/agrivision@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-toastify: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-toastify: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-toastify: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-toastify: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-toastify: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-toastify: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fixes-releases-function: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fixes-releases-function: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fixes-releases-function: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fixes-releases-function: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fixes-releases-function: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fixes-releases-function: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix-17-01-2023: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix-17-01-2023: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix-17-01-2023: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix-17-01-2023: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix-17-01-2023: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-bug-fix-17-01-2023: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@change-of-name: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@change-of-name: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@change-of-name: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@change-of-name: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@change-of-name: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@change-of-name: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix-13-01-2023: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix-13-01-2023: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix-13-01-2023: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix-13-01-2023: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix-13-01-2023: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-fix-13-01-2023: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-interface: components/checkout/checkout-main.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@checkout-interface: components/checkout/checkout-main.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@cloudinary: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@cloudinary: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@conditional-rendering-payment: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@conditional-rendering-payment: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@conditional-rendering-payment: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@conditional-rendering-payment: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@copy-special-branch: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@copy-special-branch: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-function-releases: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-function-releases: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-function-releases: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-function-releases: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-function-releases: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-function-releases: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-content: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-content: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-content: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-content: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-content: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-content: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/ihaven-waitlist@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/ihaven-waitlist@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/ihaven-waitlist@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/ihaven-waitlist@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/ihaven-waitlist@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-revamp: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-revamp: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-revamp: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-revamp: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-revamp: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-revamp: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-update: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-update: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-update: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-update: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-update: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-page-update: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-release: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-release: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-release: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-release: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-release: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-release: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-releases-functions: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-releases-functions: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-releases-functions: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-releases-functions: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-releases-functions: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-releases-functions: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-store-update: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-store-update: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-store-update: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-store-update: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-store-update: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creator-store-update: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creatorpage-ui-uodate-18/01: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creatorpage-ui-uodate-18/01: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creatorpage-ui-uodate-18/01: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creatorpage-ui-uodate-18/01: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creatorpage-ui-uodate-18/01: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@creatorpage-ui-uodate-18/01: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@date-condtional-rendering: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@date-condtional-rendering: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@date-condtional-rendering: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@date-condtional-rendering: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@date-rendering: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@date-rendering: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@date-rendering: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@date-rendering: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update-error-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update-error-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update-error-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update-error-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update-error-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update-error-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@design-update: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@edit-page-changes: components/checkout/checkout-main.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@edit-page-changes: components/checkout/checkout-main.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@empty-state: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@empty-state: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@empty-state: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@empty-state: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-you-are-not-authenticated: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-you-are-not-authenticated: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-you-are-not-authenticated: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-you-are-not-authenticated: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-you-are-not-authenticated: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@error-you-are-not-authenticated: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-bug-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-bug-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-bug-fix: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-bug-fix: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-correction: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-correction: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-correction: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-correction: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-correction: pages/tickets.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-correction: pages/tickets.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event&paymentLink: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event&paymentLink: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event&paymentLink: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event&paymentLink: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event&paymentLink: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event&paymentLink: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/lucylu-ecommerce@product-integration: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/lucylu-ecommerce@product-integration: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@product-integration: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@product-integration: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@product-integration: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/lucylu-ecommerce@order-x-search: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/lucylu-ecommerce@order-x-search: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@order-x-search: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@order-x-search: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@order-x-search: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/lucylu-ecommerce@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/lucylu-ecommerce@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/lucylu-ecommerce@contact-x-read: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/lucylu-ecommerce@contact-x-read: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@contact-x-read: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@contact-x-read: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@contact-x-read: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-new-page: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-new-page: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-new-page: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@event-new-page: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@eventFix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@eventFix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@eventFix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@eventFix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@eventFix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@eventFix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@featuredContent: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@featuredContent: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@featuredContent: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@featuredContent: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@featuredContent: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@featuredContent: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@firebase-setup: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@firebase-setup: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@firebase-setup: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/AfricaribMart-mobile_app@codex/github-testflight: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/AfricaribMart-mobile_app@codex/github-testflight: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/AfricaribMart-mobile_app@codex/github-testflight: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/AfricaribMart-mobile_app@codex/security-testflight-ci: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/AfricaribMart-mobile_app@codex/security-testflight-ci: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/AfricaribMart-mobile_app@codex/security-testflight-ci: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/AfricaribMart-mobile_app@house_party_protocol: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/AfricaribMart-mobile_app@house_party_protocol: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/AfricaribMart-mobile_app@house_party_protocol: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [LOW] Merchro-Inc/merchro-creator-page@first-load-bug: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@flutterwave-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@flutterwave-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@idempotentKey-Fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@idempotentKey-Fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@idempotentKey-Fix: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@idempotentKey-Fix: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@idempotentKey-Fix: pages/tickets.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@idempotentKey-Fix: pages/tickets.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix-2: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix-2: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix-2: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix-2: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix-2: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@iframe-fix-2: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@image-preview-page: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@image-preview-page: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@image-preview-page: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@fonts: components/checkout/checkout-main.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@fonts: components/checkout/checkout-main.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice-bug-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice-bug-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice-bug-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice-bug-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice-bug-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice-bug-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/AfricaribMart-mobile_app@release/testflight-2026-10-28: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/AfricaribMart-mobile_app@release/testflight-2026-10-28: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/AfricaribMart-mobile_app@release/testflight-2026-10-28: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice-validate: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice-validate: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice-validate: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@invoice-validate: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@listen-to-song: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@listen-to-song: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@listen-to-song: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@listen-to-song: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@listen-to-song: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@listen-to-song: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/AfricaribMart-mobile_app@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/AfricaribMart-mobile_app@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/AfricaribMart-mobile_app@master: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/merchro-creator-page@mainn: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@mainn: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@mainn: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@mainn: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@mainn: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@mainn: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@main: next.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-creator-page@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main-branch: components/checkout/checkout-main.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main-branch: components/checkout/checkout-main.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@music-player-responsiveness: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@music-player-responsiveness: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@music-player-responsiveness: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@music-player-responsiveness: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@music-player-responsiveness: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@music-player-responsiveness: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@new_changes: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@new_update_08_06_2022: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-design: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-design: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-design: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-design: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-design: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-design: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@occupation: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@occupation: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@occupation: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@occupation: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@occupation: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@occupation: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-update: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-update: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-update: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-update: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-update: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@page-update: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@payment-option: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@payment-option: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@payment-option: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@payment-option: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@payment-option: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@payment-option: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@onboard-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@onboard-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@onboard-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@onboard-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@onboard-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@onboard-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/01_12_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/01_12_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/01_12_2022_v1.0: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/01_12_2022_v1.0: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/01_12_2022_v1.0: pages/tickets.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/01_12_2022_v1.0: pages/tickets.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@payment-link: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@payment-link: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/04_01_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/04_01_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/04_01_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/04_01_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/04_01_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/04_01_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: next.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/AfricaribMart-mobile_app@modify_vendor_profile: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/AfricaribMart-mobile_app@modify_vendor_profile: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/AfricaribMart-mobile_app@modify_vendor_profile: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/seekroof@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/seekroof@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/seekroof@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/seekroof@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/seekroof@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [LOW] Merchro-Inc/merchro-creator-page@release/06_06_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@release/07_07_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: next.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@release/08_09_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/08_09_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/08_09_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: next.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/13_07_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/13_07_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/13_07_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/13_07_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/13_07_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/13_07_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: next.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: next.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_01_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_01_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_01_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_01_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_01_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_01_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_06_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_06_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_06_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_06_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_06_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/15_06_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_09_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_09_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_09_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_09_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_09_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_09_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_11_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_11_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/western-skyline@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/western-skyline@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/western-skyline@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/western-skyline@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/western-skyline@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/The-Carplug@sales-page-integration: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/The-Carplug@sales-page-integration: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/The-Carplug@sales-page-integration: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/The-Carplug@sales-page-integration: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/The-Carplug@sales-page-integration: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/The-Carplug@index-page: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/The-Carplug@index-page: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/The-Carplug@index-page: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/The-Carplug@index-page: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/The-Carplug@index-page: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_11_2022_v1.1: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_11_2022_v1.1: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_11_2022_v1.1: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/16_11_2022_v1.1: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/17_07_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/17_07_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/17_07_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/17_07_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/17_07_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/17_07_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/The-Carplug@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/The-Carplug@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/The-Carplug@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/The-Carplug@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/The-Carplug@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_08_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_08_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_08_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_08_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_08_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_08_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_09_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_09_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_09_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_09_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_09_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_09_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_11_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_11_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_11_2022_v1.0: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/18_11_2022_v1.0: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@release/18_05_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/19_01_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/19_01_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/19_01_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/19_01_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/19_01_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/19_01_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/20_11_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/20_11_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/20_11_2022_v1.0: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/20_11_2022_v1.0: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@release/21_09_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/21_09_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/21_09_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@release/22_09_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/22_09_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/22_09_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/22_09_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/22_09_2023_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/22_09_2023_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/22_09_2023_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/22_09_2023_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/22_09_2023_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/23_12_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/23_12_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/23_12_2022_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/23_12_2022_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/23_12_2022_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/23_12_2022_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@release/24_08_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_08_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_08_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.1: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.1: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.1: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.1: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.1: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/24_12_2022_v1.1: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/26_04_2022_v1.0: components/checkout/checkout-main.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/26_04_2022_v1.0: components/checkout/checkout-main.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@release/26_07_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/26_07_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/26_07_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/31_12_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/31_12_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/31_12_2022_v1.0: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/31_12_2022_v1.0: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/31_12_2022_v1.0: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/31_12_2022_v1.0: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/30_09_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/30_09_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@release/28_09_2022_v1.0: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/28_09_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@release/28_09_2022_v1.0: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases-bug-fixes: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases-bug-fixes: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases-bug-fixes: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases-bug-fixes: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases-bug-fixes: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@releases-bug-fixes: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@revert-update: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@revert-update: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@revert-update: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@revert-update: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@revert-update: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@revert-update: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@remove-animation: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@remove-animation: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@remove-animation: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@remove-animation: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@remove-animation: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@remove-animation: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] tayotane-ai/tane-charades@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] tayotane-ai/tane-charades@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/countryPacks.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/countryPacks.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/prompts.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/prompts.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] tayotane-ai/tane-charades@paystact-init: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] tayotane-ai/tane-charades@paystact-init: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@paystact-init: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@paystact-init: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@paystact-init: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] tayotane-ai/tane-charades@paystact-init: src/data/countryPacks.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] tayotane-ai/tane-charades@paystact-init: src/data/countryPacks.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] tayotane-ai/tane-charades@paystact-init: src/data/prompts.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] tayotane-ai/tane-charades@paystact-init: src/data/prompts.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] tayotane-ai/tane-charades@vite-config: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] tayotane-ai/tane-charades@vite-config: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@vite-config: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@vite-config: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@vite-config: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] tayotane-ai/tane-charades@vite-config: src/data/countryPacks.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] tayotane-ai/tane-charades@vite-config: src/data/countryPacks.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] tayotane-ai/tane-charades@vite-config: src/data/prompts.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] tayotane-ai/tane-charades@vite-config: src/data/prompts.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] tayotane-ai/tane-charades@pay: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] tayotane-ai/tane-charades@pay: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] tayotane-ai/tane-charades@pay: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@pay: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@pay: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] tayotane-ai/tane-charades@pay: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] tayotane-ai/tane-charades@pay: src/data/countryPacks.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] tayotane-ai/tane-charades@pay: src/data/countryPacks.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] tayotane-ai/tane-charades@pay: src/data/prompts.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] tayotane-ai/tane-charades@pay: src/data/prompts.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@royalties: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@royalties: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@royalties: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@royalties: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@royalties: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@royalties: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@social-link-validation: components/checkout/checkout-main.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@social-link-validation: components/checkout/checkout-main.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@special-branch: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@special-branch: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [MEDIUM] Merchro-Inc/merchro-creator-page@spreadsheet-to-json1: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@spreadsheet-to-json1: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@spreadsheet-to-json1: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@spreadsheet-to-json1: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@spreadsheet-to-json1: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@spreadsheet-to-json1: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@store_update_14_07_2022: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@store_update_14_07_2022: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@store_update_14_07_2022: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@statehandler-fix: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@statehandler-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@statehandler-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@store-separation: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@store-separation: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@store-separation: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@store-separation: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@store-separation: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@store-separation: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@test-release: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@test-release: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@test-release: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@test-release: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@test-release: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@test-release: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ticket-uniqueId: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ticket-uniqueId: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ticket-uniqueId: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ticket-uniqueId: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ticket-uniqueId: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ticket-uniqueId: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@tickets: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@tickets: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@tickets: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@tickets: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@tickets: pages/tickets.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@tickets: pages/tickets.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@toggle: components/checkout/checkout-main.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@toggle: components/checkout/checkout-main.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@toastify: components/checkout/checkout-main.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@toastify: components/checkout/checkout-main.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@trigger-deploy: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@trigger-deploy: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@trigger-deploy: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@trigger-deploy: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@trigger-deploy: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@trigger-deploy: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@ui-update-09: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ui-update-09: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ui-update-09: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ui-update-29-11-2022: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ui-update-29-11-2022: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ui-update-29-11-2022: pages/payment-link.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ui-update-29-11-2022: pages/payment-link.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ui-update-29-11-2022: pages/tickets.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@ui-update-29-11-2022: pages/tickets.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@update_01_08_2022: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update_01_08_2022: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update_01_08_2022: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-03-01-2023: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-03-01-2023: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-03-01-2023: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-03-01-2023: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-03-01-2023: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-03-01-2023: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@update-19-09: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-19-09: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-19-09: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@update_04_07_2022: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Merchro-Inc/merchro-creator-page@update-27-09: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-27-09: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-27-09: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-29-09: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-29-09: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-14-10-2022: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@update-14-10-2022: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@verify-order: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@verify-order: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@v18.16-v18.1.0_react: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@v18.16-v18.1.0_react: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@v18.16-v18.1.0_react: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@v18.16-v18.1.0_react: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@v18.16-v18.1.0_react: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@v18.16-v18.1.0_react: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@version-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@version-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@version-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@version-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@version-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@version-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Roma-Insight/roma-intelligence-b2b@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Roma-Insight/roma-intelligence-b2b@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence-b2b@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence-b2b@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence-b2b@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Roma-Insight/roma-intelligence-b2b@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Roma-Insight/roma-intelligence-b2b@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence-b2b@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence-b2b@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence-b2b@master: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@master: src/components/ParticipantProfileSidebar.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@master: src/components/ParticipantProfileSidebar.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] The-Hush-Chat/chat-frontend-v1@change-password: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] The-Hush-Chat/chat-frontend-v1@change-password: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@change-password: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@add-username-modal: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] The-Hush-Chat/chat-frontend-v1@add-username-modal: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@add-username-modal: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@message: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] The-Hush-Chat/chat-frontend-v1@message: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@message: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@modal-fix: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] The-Hush-Chat/chat-frontend-v1@modal-fix: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@modal-fix: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] The-Hush-Chat/chat-frontend-v1@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend-v1@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/index-k66dEz6-.js
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/ais-relay.cjs
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/seed-forecasts.mjs
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [HIGH] jjeett0007/worldmonitor@main: blog-site/init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/worldmonitor@main: consumer-prices-core/init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/worldmonitor@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/worldmonitor@main: pro-test/init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/worldmonitor@main: scripts/init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/worldmonitor@main: blog-site/astro.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/worldmonitor@main: blog-site/package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: blog-site/package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: consumer-prices-core/package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: consumer-prices-core/package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: consumer-prices-core/package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "dev:tech" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "dev:finance" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "dev:happy" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "dev:commodity" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:blog" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:pro" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:sidecar-sebuf" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:desktop" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:full" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:tech" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:finance" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:happy" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: package.json
+  Kind: init-hook
+  Details: script "build:commodity" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: pro-test/package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: pro-test/package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/worldmonitor@main: public/mapbox-gl-rtl-text.min.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/worldmonitor@main: public/mapbox-gl-rtl-text.min.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ar-BHa0nEOe.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ar-BHa0nEOe.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/bg-Ci69To5a.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/bg-Ci69To5a.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/cs-CqKhwIlR.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/cs-CqKhwIlR.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/de-B71p-f-t.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/de-B71p-f-t.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/el-DJwjBufy.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/el-DJwjBufy.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/es-aR_qLKIk.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/es-aR_qLKIk.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/fr-BrtwTv_R.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/fr-BrtwTv_R.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/it-DHbGtQXZ.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/it-DHbGtQXZ.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ja-D8-35S3Y.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ja-D8-35S3Y.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ko-otMG-p7A.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ko-otMG-p7A.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/nl-B3DRC8p4.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/nl-B3DRC8p4.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pl-DqoCbf3Z.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pl-DqoCbf3Z.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pt-CqDblfWm.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pt-CqDblfWm.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ro-DaIMP80d.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ro-DaIMP80d.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ru-DN0TfVz-.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ru-DN0TfVz-.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/sv-B8YGwHj7.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/sv-B8YGwHj7.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/th-Dx5iTAoX.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/th-Dx5iTAoX.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/tr-DqKzKEKV.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/tr-DqKzKEKV.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/vi-ByRwBJoF.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/vi-ByRwBJoF.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/zh-Cf0ddDO-.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/zh-Cf0ddDO-.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] jjeett0007/worldmonitor@main: scripts/package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/military/v1/_shared.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/military/v1/_shared.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: src-tauri/sidecar/local-api-server.mjs
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: src-tauri/sidecar/local-api-server.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: src/components/GlobeMap.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/worldmonitor@main: src/components/GlobeMap.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v4: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v4: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v4: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v4: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v4: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v4: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v4: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v1: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v1: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v3: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v3: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v2: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v2: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v5: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v5: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v5: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v5: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v5: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v5: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v5: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v6: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v6: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v6: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v6: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@cleanup-v6: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v6: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@cleanup-v6: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: package.json
+  Kind: init-hook
+  Details: script "build:lambda" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: package.json
+  Kind: init-hook
+  Details: script "start:serverless" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-notfier: rollup.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: package.json
+  Kind: init-hook
+  Details: script "build:lambda" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: package.json
+  Kind: init-hook
+  Details: script "start:serverless" runs `node init`
+- [HIGH] jjeett0007/roma-intelligence-backend@admin-user: rollup.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/pixel-perfect-login@env-up: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@env-up: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/pixel-perfect-login@endpoint: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@endpoint: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+
+Fixes and other actions:
+- mexzzy/agrivision@main: fixed in place (changed: init, package.json, postcss.config.mjs)
+- mexzzy/ihaven-waitlist@main: fixed in place (changed: init, package.json, postcss.config.mjs)
+- mexzzy/lucylu-ecommerce@product-integration: fixed in place (changed: init, package.json, postcss.config.mjs)
+- mexzzy/lucylu-ecommerce@contact-x-read: fixed in place (changed: init, package.json, postcss.config.mjs)
+- mexzzy/lucylu-ecommerce@order-x-search: fixed in place (changed: init, package.json, postcss.config.mjs)
+- mexzzy/lucylu-ecommerce@main: fixed in place (changed: init, package.json, postcss.config.mjs)
+- mexzzy/AfricaribMart-mobile_app@house_party_protocol: fixed in place (changed: init, package.json, tailwind.config.js)
+- mexzzy/AfricaribMart-mobile_app@codex/github-testflight: fixed in place (changed: init, package.json, tailwind.config.js)
+- mexzzy/AfricaribMart-mobile_app@codex/security-testflight-ci: fixed in place (changed: init, package.json, tailwind.config.js)
+- mexzzy/lucylu-ecommerce@vercel/react-server-components-cve-vu-3cexhf: fixed in place (changed: init, package.json, postcss.config.mjs)
+- mexzzy/AfricaribMart-mobile_app@release/testflight-2026-10-28: fixed in place (changed: init, package.json, tailwind.config.js)
+- mexzzy/AfricaribMart-mobile_app@master: fixed in place (changed: init, package.json, tailwind.config.js)
+- Merchro-Inc/merchro-creator-page@main: fixed in place (changed: init, next.config.js, package.json)
+- mexzzy/AfricaribMart-mobile_app@modify_vendor_profile: fixed in place (changed: init, package.json, tailwind.config.js)
+- Merchro-Inc/merchro-creator-page@release/02_12_2022_v1.0: fixed in place (changed: init, next.config.js, package.json)
+- mexzzy/seekroof@main: fixed in place (changed: init, package.json, postcss.config.mjs)
+- Merchro-Inc/merchro-creator-page@release/07_07_2023_v1.0: fixed in place (changed: init, next.config.js, package.json)
+- Merchro-Inc/merchro-creator-page@release/09_10_2023_v1.0: fixed in place (changed: init, next.config.js, package.json)
+- Merchro-Inc/merchro-creator-page@release/14_03_2023_v1.0: fixed in place (changed: init, next.config.js, package.json)
+- Merchro-Inc/merchro-creator-page@release/14_10_2022_v1.0: fixed in place (changed: init, next.config.js, package.json)
+- mexzzy/western-skyline@main: fixed in place (changed: init, package.json, postcss.config.mjs)
+- mexzzy/The-Carplug@index-page: fixed in place (changed: init, package.json, postcss.config.mjs)
+- mexzzy/The-Carplug@sales-page-integration: fixed in place (changed: init, package.json, postcss.config.mjs)
+- mexzzy/The-Carplug@main: fixed in place (changed: init, package.json, postcss.config.mjs)
+- tayotane-ai/tane-charades@paystact-init: fixed in place (changed: init, package.json, postcss.config.js)
+- tayotane-ai/tane-charades@pay: fixed in place (changed: init, package.json, postcss.config.js)
+- tayotane-ai/tane-charades@vite-config: fixed in place (changed: init, package.json, postcss.config.js)
+- tayotane-ai/tane-charades@main: fixed in place (changed: init, package.json, postcss.config.js)
+- The-Hush-Chat/chat-frontend-v1@change-password: fixed in place (changed: init, package.json)
+- Roma-Insight/roma-intelligence-b2b@master: fixed in place (changed: init, package.json, postcss.config.mjs)
+- Roma-Insight/roma-intelligence-b2b@main: fixed in place (changed: init, package.json, postcss.config.mjs)
+- The-Hush-Chat/chat-frontend-v1@add-username-modal: fixed in place (changed: init, package.json)
+- The-Hush-Chat/chat-frontend-v1@message: fixed in place (changed: init, package.json)
+- The-Hush-Chat/chat-frontend-v1@messaging-to-other-users: fixed in place (changed: init, package.json)
+- The-Hush-Chat/chat-frontend-v1@modal-fix: fixed in place (changed: init, package.json)
+- The-Hush-Chat/chat-frontend-v1@staging: fixed in place (changed: init, package.json)
+- jjeett0007/worldmonitor@main: fixed in place (changed: blog-site/init, consumer-prices-core/init, init, pro-test/init, scripts/init, blog-site/astro.config.mjs, blog-site/package.json, consumer-prices-core/package.json, package.json, pro-test/package.json, scripts/package.json)
+- jjeett0007/pixel-perfect-login@cleanup-v4: fixed in place (changed: init, package.json, postcss.config.js)
+- jjeett0007/pixel-perfect-login@cleanup-v5: fixed in place (changed: init, package.json, postcss.config.js)
+- jjeett0007/pixel-perfect-login@cleanup-v6: fixed in place (changed: init, package.json, postcss.config.js)
+- jjeett0007/roma-intelligence-backend@admin-user: fixed in place (changed: init, package.json, rollup.config.js)
+- jjeett0007/roma-intelligence-backend@admin-notfier: fixed in place (changed: init, package.json, rollup.config.js)
