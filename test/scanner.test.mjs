@@ -4,6 +4,7 @@ import { findObfuscatedStager, inspectMalware, inspectSourceAnomalies } from '..
 import { cleanInjectedFile } from '../lib/cleaners.mjs';
 import { analyzeEntries } from '../lib/scanner.mjs';
 import { mapLimit } from '../lib/parallel.mjs';
+import { formatTextReport } from '../sentinel.mjs';
 
 const stager = `(function(table,target){while(!![]){try{var n=parseInt(0x10)+parseInt(0x11)+parseInt(0x12)+parseInt(0x13)+Math.floor(0x14)+Math.ceil(0x15)+Math.trunc(0x16);if(n===target)break;else table['push'](table['shift']());}catch(error){}}}());`;
 const appendedStager = `${'/* normal source */\n'.repeat(60)}${stager}`;
@@ -48,7 +49,7 @@ test('cleans only a clearly appended stager and preserves the legitimate prefix'
   assert.equal(cleanInjectedFile(stager.repeat(5), true), null);
 });
 
-test('removes init hooks only when the matching init file is malicious', async () => {
+test('deletes a malicious init file and removes its package hooks', async () => {
   const files = new Map([
     ['init-sha', appendedStager],
     ['package-sha', JSON.stringify({
@@ -69,7 +70,7 @@ test('removes init hooks only when the matching init file is malicious', async (
 
   assert.ok(result.findings.some((finding) => finding.kind === 'malicious-init'));
   assert.ok(result.findings.some((finding) => finding.kind === 'init-hook'));
-  assert.ok(fixes.get('init')?.includes('/* normal source */'));
+  assert.equal(fixes.get('init'), null);
   assert.equal(JSON.parse(fixes.get('package.json')).scripts.dev, 'nodemon server.js');
   assert.equal(inspectMalware(fixes.get('tailwind.config.ts'), true), null);
 });
@@ -103,6 +104,7 @@ test('reports oversized source files as incomplete instead of silently skipping 
 
   assert.equal(result.incomplete, true);
   assert.ok(result.findings.some((finding) => finding.kind === 'file-too-large'));
+  assert.deepEqual(result.incompleteReasons, ['src/large.ts exceeds 400000 bytes']);
 });
 
 test('flags long padding, long JavaScript lines, and invisible or bidirectional characters', () => {
@@ -151,4 +153,31 @@ test('limits parallel work to the configured concurrency', async () => {
 
   assert.deepEqual(results, [2, 4, 6, 8, 10]);
   assert.equal(peak, 2);
+});
+
+test('reports fixed files and reasons a scan is incomplete', () => {
+  const report = formatTextReport({
+    startedAt: '2026-11-12T00:00:00.000Z',
+    finishedAt: '2026-11-12T00:01:00.000Z',
+    mode: 'fix',
+    repos: 1,
+    branches: 1,
+    skipped: 0,
+    incomplete: true,
+    incompleteReasons: ['rate limit budget exhausted'],
+    resolvedHigh: 1,
+    unresolvedHigh: 0,
+    findings: [],
+    actions: [{
+      repo: 'owner/repo',
+      branch: 'main',
+      result: 'fixed in place',
+      fixedPaths: ['init', 'package.json'],
+    }],
+  });
+
+  assert.match(report, /High findings fixed: 1/);
+  assert.match(report, /High findings unresolved: 0/);
+  assert.match(report, /rate limit budget exhausted/);
+  assert.match(report, /changed: init, package\.json/);
 });

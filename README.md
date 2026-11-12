@@ -17,8 +17,11 @@ Detectors cover `node init` package scripts, environment-backed base64/eval load
 the rotating-array obfuscator structure in the supplied samples, and source
 anomalies: 50 or more spaces/tabs before code, JavaScript lines over 2,500
 characters, and invisible/bidirectional Unicode controls. A recognized appended
-payload is removed only when its boundary can be isolated; ambiguous anomalies are
-reported for manual review rather than silently rewriting legitimate source.
+payload is removed only when its boundary can be isolated. A confirmed malicious
+extensionless `init` file is deleted and its package hooks are removed; ambiguous
+anomalies are reported for manual review rather than silently rewriting legitimate
+source. Run summaries distinguish fixed files from unresolved findings and explain
+why a scan is incomplete.
 
 Repository and branch scanning is concurrent. `SENTINEL_CONCURRENCY` controls the
 number of repositories/branches scanned at once (default `4`, maximum `16`); GitHub

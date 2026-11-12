@@ -24,6 +24,11 @@ export function formatTextReport(report) {
     `Branches scanned: ${report.branches}`,
     `Unchanged branches skipped: ${report.skipped}`,
     `Scan incomplete: ${report.incomplete ? 'yes' : 'no'}`,
+    `High findings fixed: ${report.resolvedHigh ?? 0}`,
+    `High findings unresolved: ${report.unresolvedHigh ?? 0}`,
+    ...(report.incompleteReasons?.length
+      ? ['Incomplete reasons:', ...report.incompleteReasons.map((reason) => `- ${reason}`)]
+      : []),
     '',
     `Findings (${report.findings.length}):`,
   ];
@@ -40,7 +45,10 @@ export function formatTextReport(report) {
 
   lines.push('', 'Fixes and other actions:');
   if (report.actions.length) {
-    for (const a of report.actions) lines.push(`- ${a.repo}@${a.branch}: ${a.result}`);
+    for (const a of report.actions) {
+      const fixedPaths = a.fixedPaths?.length ? ` (changed: ${a.fixedPaths.join(', ')})` : '';
+      lines.push(`- ${a.repo}@${a.branch}: ${a.result}${fixedPaths}`);
+    }
   } else {
     lines.push('- No fixes or other actions were performed');
   }
@@ -67,6 +75,7 @@ const CONCURRENCY = Math.max(1, Math.min(16, Number.parseInt(process.env.SENTINE
 const apiLimit = createLimiter(8);
 let remaining = 5000;
 let requestsInFlight = 0;
+const BLOB_CACHE_LIMIT = 128;
 
 async function gh(p, { method = 'GET', body } = {}) {
   return apiLimit(async () => {
@@ -111,6 +120,32 @@ async function paged(p) {
     url = m ? m[1] : null;
   }
   return out;
+}
+
+function createBlobFetcher(repo) {
+  const cache = new Map();
+  return async (sha) => {
+    let request = cache.get(sha);
+    if (request) {
+      cache.delete(sha);
+      cache.set(sha, request);
+      return request;
+    }
+
+    request = (async () => {
+      const response = await gh(`/repos/${repo}/git/blobs/${sha}`);
+      if (response.status !== 200 || response.data?.encoding !== 'base64') {
+        throw new Error(`Could not read blob ${sha} from ${repo} (${response.status})`);
+      }
+      return Buffer.from(response.data.content, 'base64').toString('utf8');
+    })();
+    cache.set(sha, request);
+    while (cache.size > BLOB_CACHE_LIMIT) cache.delete(cache.keys().next().value);
+    request.catch(() => {
+      if (cache.get(sha) === request) cache.delete(sha);
+    });
+    return request;
+  };
 }
 
 async function commitFixes(repo, headSha, treeSha, fixes) {
@@ -162,7 +197,19 @@ function saveState(state) {
 async function main() {
   if (!TOKEN) { console.error('SENTINEL_PAT is not set'); process.exit(2); }
   const state = loadState();
-  const report = { startedAt: new Date().toISOString(), mode: MODE, repos: 0, branches: 0, skipped: 0, incomplete: false, findings: [], actions: [] };
+  const report = {
+    startedAt: new Date().toISOString(),
+    mode: MODE,
+    repos: 0,
+    branches: 0,
+    skipped: 0,
+    incomplete: false,
+    incompleteReasons: [],
+    resolvedHigh: 0,
+    unresolvedHigh: 0,
+    findings: [],
+    actions: [],
+  };
 
   const me = await gh('/user');
   if (me.status !== 200) throw new Error(`GitHub authentication failed (${me.status})`);
@@ -181,14 +228,6 @@ async function main() {
     return n !== SELF && !EXCLUDE.includes(n) && !EXCLUDE.includes(r.owner.login.toLowerCase());
   });
 
-  const fetchTextFor = (full) => async (sha) => {
-    const r = await gh(`/repos/${full}/git/blobs/${sha}`);
-    if (r.status !== 200 || r.data?.encoding !== 'base64') {
-      throw new Error(`Could not read blob ${sha} from ${full} (${r.status})`);
-    }
-    return Buffer.from(r.data.content, 'base64').toString('utf8');
-  };
-
   try {
     await mapLimit(repos, CONCURRENCY, async (repo) => {
       const full = repo.full_name;
@@ -196,6 +235,7 @@ async function main() {
       const canFix = MODE !== 'report' && repo.permissions?.push && !repo.archived;
       const branches = await paged(`/repos/${full}/branches`);
       const treeCache = new Map();
+      const fetchText = createBlobFetcher(full);
 
       await mapLimit(branches, CONCURRENCY, async (br) => {
         if (br.name.startsWith('sentinel/')) return;
@@ -214,10 +254,11 @@ async function main() {
             if (tree.status !== 200 || !Array.isArray(tree.data?.tree)) {
               throw new Error(`Could not read tree ${treeSha} (${tree.status})`);
             }
-            const result = await analyzeEntries(tree.data.tree, fetchTextFor(full), state.clean);
+            const result = await analyzeEntries(tree.data.tree, fetchText, state.clean);
             if (tree.data.truncated) {
               result.findings.push({ path: '(tree)', kind: 'truncated', severity: 'low', detail: 'tree too large, scan incomplete' });
               result.incomplete = true;
+              result.incompleteReasons.push('recursive Git tree response was truncated');
             }
             result.newClean.forEach((sha) => state.clean.add(sha));
             return result;
@@ -225,7 +266,10 @@ async function main() {
           treeCache.set(treeSha, resultPromise);
         }
         const res = await resultPromise;
-        if (res.incomplete) report.incomplete = true;
+        if (res.incomplete) {
+          report.incomplete = true;
+          report.incompleteReasons.push(...res.incompleteReasons.map((reason) => `${full}@${br.name}: ${reason}`));
+        }
 
         if (!res.findings.length) { state.heads[key] = br.commit.sha; return; }
 
@@ -247,7 +291,12 @@ async function main() {
           } else {
             result = await openFixPR(full, br.name, br.commit.sha, commitSha, res.findings);
           }
-          report.actions.push({ repo: full, branch: br.name, result });
+          report.actions.push({
+            repo: full,
+            branch: br.name,
+            result,
+            ...(result === 'fixed in place' ? { fixedPaths: res.fixes.map((fix) => fix.path) } : {}),
+          });
           console.log(`  -> ${result}`);
         } catch (e) {
           if (e instanceof BudgetError) throw e;
@@ -258,28 +307,60 @@ async function main() {
   } catch (e) {
     if (!(e instanceof BudgetError)) throw e;
     report.incomplete = true;
-    console.warn('Stopped early: API budget exhausted. State saved; next run continues.');
+    report.incompleteReasons.push(e.message);
+    console.error(`GitSentinel scan incomplete: ${e.message}. State saved; the next run can continue.`);
   } finally {
     saveState(state);
   }
+
+  report.incompleteReasons = [...new Set(report.incompleteReasons)];
+  const fixedPaths = new Set(report.actions
+    .filter((action) => action.result === 'fixed in place')
+    .flatMap((action) => action.fixedPaths.map((filePath) => `${action.repo}@${action.branch}:${filePath}`)));
+  const high = report.findings.filter((finding) => finding.severity === 'high');
+  const unresolvedHigh = high.filter((finding) => (
+    finding.kind === 'manual-review'
+    || !fixedPaths.has(`${finding.repo}@${finding.branch}:${finding.path}`)
+  ));
+  report.resolvedHigh = high.length - unresolvedHigh.length;
+  report.unresolvedHigh = unresolvedHigh.length;
 
   report.finishedAt = new Date().toISOString();
   fs.writeFileSync('report.json', JSON.stringify(report, null, 2));
   saveTextReport(report);
 
-  const high = report.findings.filter((f) => f.severity === 'high');
+  const statusHeading = report.incomplete
+    ? '⚠️ scan incomplete'
+    : report.unresolvedHigh
+      ? '🚨 unresolved findings'
+      : high.length
+        ? '✅ findings remediated'
+        : '✅ clean';
   const md = [
-    `## GitSentinel: ${high.length ? '🚨 infection found' : '✅ clean'}`,
-    `Mode \`${MODE}\` · ${report.repos} repos · ${report.branches} branches (${report.skipped} unchanged)${report.incomplete ? ' · **incomplete**' : ''}`,
+    `## GitSentinel: ${statusHeading}`,
+    `Mode \`${MODE}\` · ${report.repos} repos · ${report.branches} branches (${report.skipped} unchanged)`,
+    `High findings: ${high.length} · fixed in place: ${report.resolvedHigh} · unresolved: ${report.unresolvedHigh}`,
+    ...(report.incompleteReasons.length ? [`Incomplete reasons: ${report.incompleteReasons.join('; ')}`] : []),
     '',
     ...(report.findings.length ? ['| Repo | Branch | Path | Kind | Sev |', '|---|---|---|---|---|', ...report.findings.map((f) => `| ${f.repo} | ${f.branch} | \`${f.path}\` | ${f.kind} | ${f.severity} |`)] : []),
     '',
-    ...report.actions.map((a) => `- ${a.repo}@${a.branch}: ${a.result}`),
+    ...report.actions.map((a) => {
+      const fixedPaths = a.fixedPaths?.length ? ` (${a.fixedPaths.join(', ')})` : '';
+      return `- ${a.repo}@${a.branch}: ${a.result}${fixedPaths}`;
+    }),
   ].join('\n');
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n');
   console.log(md);
 
-  process.exit(high.length ? 1 : 0); // failed run = email notification
+  const failureReasons = [];
+  if (report.unresolvedHigh) failureReasons.push(`${report.unresolvedHigh} high-severity finding(s) remain unresolved`);
+  if (report.incomplete) {
+    failureReasons.push(`scan incomplete${report.incompleteReasons.length ? `: ${report.incompleteReasons.join('; ')}` : ''}`);
+  }
+  if (failureReasons.length) {
+    console.error(`GitSentinel failed: ${failureReasons.join('; ')}`);
+    process.exitCode = 1;
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
