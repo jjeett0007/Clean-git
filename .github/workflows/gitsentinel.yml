@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   scan:
@@ -58,3 +58,20 @@ jobs:
           name: sentinel-report
           path: report.json
           if-no-files-found: ignore
+
+      - name: Commit scan log
+        if: always()
+        run: |
+          if [ -z "$(find scan-logs -maxdepth 1 -type f -name '*.txt' -print -quit)" ]; then
+            echo "No scan log to commit."
+            exit 0
+          fi
+          git add scan-logs/*.txt
+          if git diff --cached --quiet; then
+            echo "No new scan log to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: add GitSentinel scan report"
+          git push

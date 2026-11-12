@@ -182,6 +182,47 @@ export async function analyzeEntries(entries, fetchText, clean) {
   return { findings, fixes: [...fixes].map(([p, v]) => ({ path: p, ...v })), newClean };
 }
 
+export function formatTextReport(report) {
+  const lines = [
+    'GitSentinel scan report',
+    `Started (UTC): ${report.startedAt}`,
+    `Finished (UTC): ${report.finishedAt}`,
+    `Mode: ${report.mode}`,
+    `Repositories scanned: ${report.repos}`,
+    `Branches scanned: ${report.branches}`,
+    `Unchanged branches skipped: ${report.skipped}`,
+    `Scan incomplete: ${report.incomplete ? 'yes' : 'no'}`,
+    '',
+    `Findings (${report.findings.length}):`,
+  ];
+
+  if (report.findings.length) {
+    for (const f of report.findings) {
+      lines.push(`- [${f.severity.toUpperCase()}] ${f.repo}@${f.branch}: ${f.path}`);
+      lines.push(`  Kind: ${f.kind}`);
+      lines.push(`  Details: ${f.detail}`);
+    }
+  } else {
+    lines.push('- None');
+  }
+
+  lines.push('', 'Fixes and other actions:');
+  if (report.actions.length) {
+    for (const a of report.actions) lines.push(`- ${a.repo}@${a.branch}: ${a.result}`);
+  } else {
+    lines.push('- No fixes or other actions were performed');
+  }
+
+  return lines.join('\n') + '\n';
+}
+
+function saveTextReport(report) {
+  const dir = 'scan-logs';
+  fs.mkdirSync(dir, { recursive: true });
+  const timestamp = report.startedAt.replace(/[:.]/g, '-');
+  fs.writeFileSync(path.join(dir, `${timestamp}.txt`), formatTextReport(report));
+}
+
 // ───────────────────────── GitHub API ─────────────────────────
 class BudgetError extends Error {}
 const TOKEN = process.env.SENTINEL_PAT;
@@ -363,6 +404,7 @@ async function main() {
 
   report.finishedAt = new Date().toISOString();
   fs.writeFileSync('report.json', JSON.stringify(report, null, 2));
+  saveTextReport(report);
 
   const high = report.findings.filter((f) => f.severity === 'high');
   const md = [
