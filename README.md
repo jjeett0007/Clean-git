@@ -6,6 +6,24 @@ time. The report lists findings with repository, branch, and file path, plus the
 result of any cleanup action (for example, a direct fix, an opened pull request, or
 a failure).
 
+The scanner checks tracked JavaScript and TypeScript files, extensionless `init`
+files, `package.json`, `.env`, and common root configuration files (including
+`app.config.ts`, `eas.json`, `global.css`, `google-services.json`, `tailwind.config.*`,
+`next.config.*`, and `postconfig`). It excludes dependency and generated-output
+directories such as `node_modules`, `dist`, and `build`. Files over 400 KB are
+reported as skipped and make the scan incomplete.
+
+Detectors cover `node init` package scripts, environment-backed base64/eval loaders,
+the rotating-array obfuscator structure in the supplied samples, and source
+anomalies: 50 or more spaces/tabs before code, JavaScript lines over 2,500
+characters, and invisible/bidirectional Unicode controls. A recognized appended
+payload is removed only when its boundary can be isolated; ambiguous anomalies are
+reported for manual review rather than silently rewriting legitimate source.
+
+Repository and branch scanning is concurrent. `SENTINEL_CONCURRENCY` controls the
+number of repositories/branches scanned at once (default `4`, maximum `16`); GitHub
+API requests remain separately rate-limited.
+
 The GitHub Actions workflow commits each new report to the checked-out branch. It
 needs `contents: write` permission for that commit. The scan itself still uses the
 `SENTINEL_PAT` repository secret; `SENTINEL_MODE` controls whether the scan only
