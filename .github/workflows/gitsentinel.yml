@@ -40,6 +40,7 @@ jobs:
         env:
           SENTINEL_PAT: ${{ secrets.SENTINEL_PAT }}
           SENTINEL_MODE: ${{ inputs.mode || vars.SENTINEL_MODE || 'fix' }}
+          SENTINEL_DECODE_DEPTH: ${{ vars.SENTINEL_DECODE_DEPTH }}
           SENTINEL_EXCLUDE: ${{ vars.SENTINEL_EXCLUDE }}
           SENTINEL_EXTRA_REPOS: ${{ vars.SENTINEL_EXTRA_REPOS }}
         run: node sentinel.mjs

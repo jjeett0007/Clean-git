@@ -315,6 +315,9 @@ async function main() {
         for (const f of res.findings) report.findings.push({ repo: full, branch: br.name, ...f });
         const high = res.findings.some((f) => f.severity === 'high');
         console.log(`${full}@${br.name}: ${res.findings.length} finding(s)${high ? ' [HIGH]' : ''}`);
+        for (const finding of res.findings.filter((item) => item.kind.startsWith('decoded-'))) {
+          console.log(`  -> ${finding.path}: ${finding.detail}`);
+        }
 
         if (!high && !res.fixes.length && !res.incomplete) { state.heads[key] = br.commit.sha; return; }
         if (!res.fixes.length) return;

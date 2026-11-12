@@ -24,6 +24,18 @@ source. Run summaries distinguish fixed files from unresolved findings and expla
 why a scan is incomplete. Detailed errors and stack traces are written to
 `scan-logs/errors/`, uploaded with the report artifact, and committed by the workflow.
 
+Reusable advanced checks are exported from `lib/advanced-detectors.mjs`:
+`inspectJavaScriptObfuscation` reports obfuscator, dynamic-execution, decoded-data,
+and identifier-randomness indicators, while `inspectOtherLanguageBackdoors`
+checks Python, Rust build scripts, shell, PowerShell, and batch files. These checks
+report suspicious patterns for review and do not automatically rewrite those files.
+The scanner also recursively decodes readable base64 and hex content up to depth 3
+(configurable from 0 to 10 with `SENTINEL_DECODE_DEPTH`), re-scans decoded text, and
+logs any detected patterns, URLs, and IP addresses in the report and action log.
+It never contacts extracted URLs or IPs; malformed, binary, or unsupported payloads
+are skipped. The reusable `inspectRecursiveEncodedContent` function is exported by
+`lib/recursive-decoder.mjs`.
+
 Repository and branch scanning is concurrent. `SENTINEL_CONCURRENCY` controls the
 number of repositories/branches scanned at once (default `4`, maximum `16`); GitHub
 API requests remain separately rate-limited.
