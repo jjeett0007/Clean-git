@@ -1,0 +1,11 @@
+Timestamp (UTC): 2026-11-12T23:57:59.821Z
+Phase: authentication
+Error: Error
+Message: GitHub API rate limit exhausted (remaining: 0)
+
+Stack:
+Error: GitHub API rate limit exhausted (remaining: 0)
+    at file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:132:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async run (file:///home/runner/work/Clean-git/Clean-git/lib/parallel.mjs:36:14)
+    at async main (file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:252:16)
