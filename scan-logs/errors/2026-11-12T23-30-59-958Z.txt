@@ -1,0 +1,13 @@
+Timestamp (UTC): 2026-11-12T23:30:59.958Z
+Phase: repository discovery
+Error: Error
+Message: GitHub API request budget exhausted (remaining: 18, in flight: 0, reserve: 40)
+
+Stack:
+Error: GitHub API request budget exhausted (remaining: 18, in flight: 0, reserve: 40)
+    at file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:114:13
+    at run (file:///home/runner/work/Clean-git/Clean-git/lib/parallel.mjs:36:20)
+    at gh (file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:112:10)
+    at paged (file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:147:21)
+    at main (file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:257:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
