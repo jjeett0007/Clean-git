@@ -1,0 +1,60 @@
+name: GitSentinel
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'report = read-only, pr = fix via PRs, fix = commit direct (PR if protected)'
+        type: choice
+        default: report
+        options: [report, pr, fix]
+
+concurrency:
+  group: gitsentinel
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Restore scan state
+        uses: actions/cache/restore@v4
+        with:
+          path: .sentinel-state
+          key: sentinel-state-${{ github.run_id }}
+          restore-keys: sentinel-state-
+
+      - name: Scan and clean
+        env:
+          SENTINEL_PAT: ${{ secrets.SENTINEL_PAT }}
+          SENTINEL_MODE: ${{ inputs.mode || vars.SENTINEL_MODE || 'report' }}
+          SENTINEL_EXCLUDE: ${{ vars.SENTINEL_EXCLUDE }}
+          SENTINEL_EXTRA_REPOS: ${{ vars.SENTINEL_EXTRA_REPOS }}
+        run: node sentinel.mjs
+
+      - name: Save scan state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .sentinel-state
+          key: sentinel-state-${{ github.run_id }}
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-report
+          path: report.json
+          if-no-files-found: ignore
