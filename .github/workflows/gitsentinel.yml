@@ -56,17 +56,19 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sentinel-report
-          path: report.json
+          path: |
+            report.json
+            scan-logs/errors/
           if-no-files-found: ignore
 
       - name: Commit scan log
         if: always()
         run: |
-          if [ -z "$(find scan-logs -maxdepth 1 -type f -name '*.txt' -print -quit)" ]; then
+          if [ -z "$(find scan-logs -type f -name '*.txt' -print -quit)" ]; then
             echo "No scan log to commit."
             exit 0
           fi
-          git add scan-logs/*.txt
+          git add scan-logs/
           if git diff --cached --quiet; then
             echo "No new scan log to commit."
             exit 0

@@ -29,6 +29,10 @@ export function formatTextReport(report) {
     ...(report.incompleteReasons?.length
       ? ['Incomplete reasons:', ...report.incompleteReasons.map((reason) => `- ${reason}`)]
       : []),
+    ...(report.errors?.length ? [`Error logs: ${report.errors.map((error) => error.logPath).join(', ')}`] : []),
+    ...(report.errors?.length
+      ? ['Errors:', ...report.errors.map((error) => `- ${error.phase}: ${error.message} (details: ${error.logPath})`)]
+      : []),
     '',
     `Findings (${report.findings.length}):`,
   ];
@@ -63,6 +67,27 @@ function saveTextReport(report) {
   fs.writeFileSync(path.join(dir, `${timestamp}.txt`), formatTextReport(report));
 }
 
+function saveErrorLog(error, phase) {
+  const dir = path.join('scan-logs', 'errors');
+  fs.mkdirSync(dir, { recursive: true });
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const logPath = path.join(dir, `${timestamp}.txt`);
+  const name = error instanceof Error ? error.name : 'NonErrorThrown';
+  const message = error instanceof Error ? error.message : String(error);
+  const stack = error instanceof Error && error.stack ? error.stack : 'No stack trace available';
+  fs.writeFileSync(logPath, [
+    `Timestamp (UTC): ${new Date().toISOString()}`,
+    `Phase: ${phase}`,
+    `Error: ${name}`,
+    `Message: ${message}`,
+    '',
+    'Stack:',
+    stack,
+    '',
+  ].join('\n'));
+  return logPath;
+}
+
 // ───────────────────────── GitHub API ─────────────────────────
 class BudgetError extends Error {}
 const TOKEN = process.env.SENTINEL_PAT;
@@ -79,7 +104,9 @@ const BLOB_CACHE_LIMIT = 128;
 
 async function gh(p, { method = 'GET', body } = {}) {
   return apiLimit(async () => {
-    if (remaining - requestsInFlight < 40) throw new BudgetError('rate limit budget exhausted');
+    if (remaining - requestsInFlight < 40) {
+      throw new BudgetError(`GitHub API request budget exhausted (remaining: ${remaining}, in flight: ${requestsInFlight}, reserve: 40)`);
+    }
     requestsInFlight++;
     try {
       const res = await fetch(p.startsWith('http') ? p : `https://api.github.com${p}`, {
@@ -96,7 +123,7 @@ async function gh(p, { method = 'GET', body } = {}) {
       const rem = res.headers.get('x-ratelimit-remaining');
       if (rem !== null) remaining = Math.min(remaining, Number(rem));
       if (res.status === 403 && remaining < 40) {
-        throw new BudgetError('GitHub API rate limit exhausted');
+        throw new BudgetError(`GitHub API rate limit exhausted (remaining: ${remaining})`);
       }
       let data = null;
       try { data = await res.json(); } catch { /* empty body */ }
@@ -195,7 +222,6 @@ function saveState(state) {
 
 // ───────────────────────── main ─────────────────────────
 async function main() {
-  if (!TOKEN) { console.error('SENTINEL_PAT is not set'); process.exit(2); }
   const state = loadState();
   const report = {
     startedAt: new Date().toISOString(),
@@ -209,26 +235,33 @@ async function main() {
     unresolvedHigh: 0,
     findings: [],
     actions: [],
+    errors: [],
   };
 
-  const me = await gh('/user');
-  if (me.status !== 200) throw new Error(`GitHub authentication failed (${me.status})`);
-  console.log(`Authenticated as ${me.data?.login} | mode=${MODE}`);
-
-  let repos = await paged('/user/repos?affiliation=owner,collaborator,organization_member&visibility=all&sort=pushed');
-  const known = new Set(repos.map((r) => r.full_name.toLowerCase()));
-  for (const name of EXTRA) {
-    if (known.has(name.toLowerCase())) continue;
-    const r = await gh(`/repos/${name}`);
-    if (r.status === 200) repos.push(r.data);
-    else throw new Error(`Could not load extra repository ${name} (${r.status})`);
-  }
-  repos = repos.filter((r) => {
-    const n = r.full_name.toLowerCase();
-    return n !== SELF && !EXCLUDE.includes(n) && !EXCLUDE.includes(r.owner.login.toLowerCase());
-  });
-
+  let phase = 'startup';
   try {
+    if (!TOKEN) throw new Error('SENTINEL_PAT is not set');
+
+    phase = 'authentication';
+    const me = await gh('/user');
+    if (me.status !== 200) throw new Error(`GitHub authentication failed (${me.status})`);
+    console.log(`Authenticated as ${me.data?.login} | mode=${MODE}`);
+
+    phase = 'repository discovery';
+    let repos = await paged('/user/repos?affiliation=owner,collaborator,organization_member&visibility=all&sort=pushed');
+    const known = new Set(repos.map((r) => r.full_name.toLowerCase()));
+    for (const name of EXTRA) {
+      if (known.has(name.toLowerCase())) continue;
+      const r = await gh(`/repos/${name}`);
+      if (r.status === 200) repos.push(r.data);
+      else throw new Error(`Could not load extra repository ${name} (${r.status})`);
+    }
+    repos = repos.filter((r) => {
+      const n = r.full_name.toLowerCase();
+      return n !== SELF && !EXCLUDE.includes(n) && !EXCLUDE.includes(r.owner.login.toLowerCase());
+    });
+
+    phase = 'repository and branch scanning';
     await mapLimit(repos, CONCURRENCY, async (repo) => {
       const full = repo.full_name;
       report.repos++;
@@ -305,10 +338,12 @@ async function main() {
       });
     });
   } catch (e) {
-    if (!(e instanceof BudgetError)) throw e;
     report.incomplete = true;
-    report.incompleteReasons.push(e.message);
-    console.error(`GitSentinel scan incomplete: ${e.message}. State saved; the next run can continue.`);
+    const message = e instanceof Error ? e.message : String(e);
+    const logPath = saveErrorLog(e, phase);
+    report.errors.push({ phase, message, logPath });
+    report.incompleteReasons.push(`${phase}: ${message}`);
+    console.error(`GitSentinel error during ${phase}: ${message}. Details: ${logPath}`);
   } finally {
     saveState(state);
   }
@@ -341,6 +376,7 @@ async function main() {
     `Mode \`${MODE}\` · ${report.repos} repos · ${report.branches} branches (${report.skipped} unchanged)`,
     `High findings: ${high.length} · fixed in place: ${report.resolvedHigh} · unresolved: ${report.unresolvedHigh}`,
     ...(report.incompleteReasons.length ? [`Incomplete reasons: ${report.incompleteReasons.join('; ')}`] : []),
+    ...(report.errors.length ? [`Error logs: ${report.errors.map((error) => error.logPath).join(', ')}`] : []),
     '',
     ...(report.findings.length ? ['| Repo | Branch | Path | Kind | Sev |', '|---|---|---|---|---|', ...report.findings.map((f) => `| ${f.repo} | ${f.branch} | \`${f.path}\` | ${f.kind} | ${f.severity} |`)] : []),
     '',
@@ -364,5 +400,15 @@ async function main() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  main().catch((e) => { console.error(e); process.exit(2); });
+  main().catch((error) => {
+    const message = error instanceof Error ? error.message : String(error);
+    try {
+      const logPath = saveErrorLog(error, 'fatal');
+      console.error(`GitSentinel fatal error: ${message}. Details: ${logPath}`);
+    } catch (logError) {
+      console.error(`GitSentinel fatal error: ${message}; could not write error log.`);
+      console.error(logError);
+    }
+    process.exitCode = 1;
+  });
 }

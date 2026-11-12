@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { findObfuscatedStager, inspectMalware, inspectSourceAnomalies } from '../lib/detectors.mjs';
 import { cleanInjectedFile } from '../lib/cleaners.mjs';
 import { analyzeEntries } from '../lib/scanner.mjs';
@@ -168,6 +173,11 @@ test('reports fixed files and reasons a scan is incomplete', () => {
     resolvedHigh: 1,
     unresolvedHigh: 0,
     findings: [],
+    errors: [{
+      phase: 'repository discovery',
+      message: 'rate limit budget exhausted',
+      logPath: 'scan-logs/errors/2026-11-12T00-00-00-000Z.txt',
+    }],
     actions: [{
       repo: 'owner/repo',
       branch: 'main',
@@ -179,5 +189,30 @@ test('reports fixed files and reasons a scan is incomplete', () => {
   assert.match(report, /High findings fixed: 1/);
   assert.match(report, /High findings unresolved: 0/);
   assert.match(report, /rate limit budget exhausted/);
+  assert.match(report, /Error logs: scan-logs\/errors\//);
   assert.match(report, /changed: init, package\.json/);
+});
+
+test('writes a detailed error report instead of crashing on startup failures', () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'gitsentinel-error-'));
+  const env = { ...process.env };
+  delete env.SENTINEL_PAT;
+
+  try {
+    const result = spawnSync(process.execPath, [fileURLToPath(new URL('../sentinel.mjs', import.meta.url))], {
+      cwd: directory,
+      env,
+      encoding: 'utf8',
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /GitSentinel error during startup: SENTINEL_PAT is not set/);
+    const errorFiles = readdirSync(path.join(directory, 'scan-logs', 'errors'));
+    assert.equal(errorFiles.length, 1);
+    const errorText = readFileSync(path.join(directory, 'scan-logs', 'errors', errorFiles[0]), 'utf8');
+    assert.match(errorText, /Phase: startup/);
+    assert.match(errorText, /Message: SENTINEL_PAT is not set/);
+    assert.match(readFileSync(path.join(directory, 'report.json'), 'utf8'), /SENTINEL_PAT is not set/);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
