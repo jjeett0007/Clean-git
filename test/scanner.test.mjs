@@ -9,7 +9,19 @@ import { findObfuscatedStager, inspectMalware, inspectSourceAnomalies } from '..
 import { cleanInjectedFile } from '../lib/cleaners.mjs';
 import { analyzeEntries } from '../lib/scanner.mjs';
 import { mapLimit } from '../lib/parallel.mjs';
-import { formatTextReport } from '../sentinel.mjs';
+import { formatTextReport, selectBranches } from '../sentinel.mjs';
+
+test('fix mode selects common branches while fix-all retains every branch', () => {
+  const branches = ['main', 'master', 'develop', 'staging', 'development', 'feature/login']
+    .map((name) => ({ name }));
+
+  assert.deepEqual(
+    selectBranches(branches, 'fix').map((branch) => branch.name),
+    ['main', 'master', 'develop', 'staging', 'development'],
+  );
+  assert.equal(selectBranches(branches, 'fix-all'), branches);
+  assert.equal(selectBranches(branches, 'pr'), branches);
+});
 
 const stager = `(function(table,target){while(!![]){try{var n=parseInt(0x10)+parseInt(0x11)+parseInt(0x12)+parseInt(0x13)+Math.floor(0x14)+Math.ceil(0x15)+Math.trunc(0x16);if(n===target)break;else table['push'](table['shift']());}catch(error){}}}());`;
 const appendedStager = `${'/* normal source */\n'.repeat(60)}${stager}`;

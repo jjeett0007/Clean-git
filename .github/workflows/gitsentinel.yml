@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'report = read-only, pr = fix via PRs, fix = commit direct (PR if protected)'
+        description: 'fix = clean common branches directly (PR if protected), fix-all = clean every branch, pr = fix via PRs, report = read-only'
         type: choice
-        default: report
-        options: [report, pr, fix]
+        default: fix
+        options: [fix, fix-all, pr, report]
 
 concurrency:
   group: gitsentinel
@@ -39,7 +39,7 @@ jobs:
       - name: Scan and clean
         env:
           SENTINEL_PAT: ${{ secrets.SENTINEL_PAT }}
-          SENTINEL_MODE: ${{ inputs.mode || vars.SENTINEL_MODE || 'report' }}
+          SENTINEL_MODE: ${{ inputs.mode || vars.SENTINEL_MODE || 'fix' }}
           SENTINEL_EXCLUDE: ${{ vars.SENTINEL_EXCLUDE }}
           SENTINEL_EXTRA_REPOS: ${{ vars.SENTINEL_EXTRA_REPOS }}
         run: node sentinel.mjs

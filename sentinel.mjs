@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // GitSentinel (Actions edition)
-// Scans every repo/branch your PAT can see for the PolinRider-style injection:
+// Scans repositories and mode-selected branches visible to your PAT for the injection:
 //  - extensionless `init` payload + `node init` hooks in package.json
 //  - injected `.env` (AUTH_API_KEY) and `.env` dropped from .gitignore
 //  - atob(process.env.X) + eval loader, obfuscated blobs in *.config.js files
-// Modes (SENTINEL_MODE): report (default, read-only) | pr (fix via PR) | fix (commit direct, PR if protected)
+// Modes (SENTINEL_MODE): fix (common branches, direct commit) | fix-all (all branches, direct commit) | pr | report
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +13,12 @@ import { SIG_VERSION, analyzeEntries } from './lib/scanner.mjs';
 import { createLimiter, mapLimit } from './lib/parallel.mjs';
 
 const COMMIT_MSG = 'security: remove injected malware [gitsentinel]';
+const FIX_BRANCHES = new Set(['main', 'master', 'develop', 'staging', 'development']);
+
+export function selectBranches(branches, mode) {
+  if (mode !== 'fix') return branches;
+  return branches.filter((branch) => FIX_BRANCHES.has(branch.name.toLowerCase()));
+}
 
 export function formatTextReport(report) {
   const lines = [
@@ -91,7 +97,7 @@ function saveErrorLog(error, phase) {
 // ───────────────────────── GitHub API ─────────────────────────
 class BudgetError extends Error {}
 const TOKEN = process.env.SENTINEL_PAT;
-const MODE = (process.env.SENTINEL_MODE || 'report').toLowerCase();
+const MODE = (process.env.SENTINEL_MODE || 'fix').toLowerCase();
 const SELF = (process.env.GITHUB_REPOSITORY || '').toLowerCase();
 const EXCLUDE = (process.env.SENTINEL_EXCLUDE || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
 const EXTRA = (process.env.SENTINEL_EXTRA_REPOS || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -266,7 +272,7 @@ async function main() {
       const full = repo.full_name;
       report.repos++;
       const canFix = MODE !== 'report' && repo.permissions?.push && !repo.archived;
-      const branches = await paged(`/repos/${full}/branches`);
+      const branches = selectBranches(await paged(`/repos/${full}/branches`), MODE);
       const treeCache = new Map();
       const fetchText = createBlobFetcher(full);
 
@@ -317,7 +323,7 @@ async function main() {
         try {
           const commitSha = await commitFixes(full, br.commit.sha, treeSha, res.fixes);
           let result;
-          if (MODE === 'fix' && !br.protected) {
+          if ((MODE === 'fix' || MODE === 'fix-all') && !br.protected) {
             const u = await gh(`/repos/${full}/git/refs/heads/${encodeURI(br.name)}`, { method: 'PATCH', body: { sha: commitSha, force: false } });
             result = u.status === 200 ? 'fixed in place' : await openFixPR(full, br.name, br.commit.sha, commitSha, res.findings);
             if (u.status === 200) state.heads[key] = commitSha;

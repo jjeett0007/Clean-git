@@ -28,7 +28,11 @@ Repository and branch scanning is concurrent. `SENTINEL_CONCURRENCY` controls th
 number of repositories/branches scanned at once (default `4`, maximum `16`); GitHub
 API requests remain separately rate-limited.
 
-The GitHub Actions workflow commits each new report to the checked-out branch. It
-needs `contents: write` permission for that commit. The scan itself still uses the
-`SENTINEL_PAT` repository secret; `SENTINEL_MODE` controls whether the scan only
-reports findings or attempts fixes.
+The GitHub Actions workflow defaults to `fix`, including scheduled runs. This mode
+checks `main`, `master`, `develop`, `staging`, and `development`, committing fixes
+directly when possible and opening a pull request for protected branches. Choose
+`fix-all` to apply the same behavior across every branch, `pr` to open pull requests
+for fixes on every branch, or `report` for read-only scanning across every branch.
+The workflow also commits each new report to the checked-out branch and needs
+`contents: write` permission. The scan uses the `SENTINEL_PAT` repository secret;
+`SENTINEL_MODE` can override the workflow default.
