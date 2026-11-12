@@ -1,0 +1,804 @@
+GitSentinel scan report
+Started (UTC): 2026-11-12T22:39:20.650Z
+Finished (UTC): 2026-11-12T22:41:29.490Z
+Mode: fix
+Repositories scanned: 15
+Branches scanned: 104
+Unchanged branches skipped: 0
+Scan incomplete: yes
+
+Findings (252):
+- [HIGH] jjeett0007/ui-ux-pro-max-skill@main: cli/init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/ui-ux-pro-max-skill@main: cli/package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/ui-ux-pro-max-skill@main: cli/package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/vanguard-landing-page@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/vanguard-landing-page@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/vanguard-landing-page@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/vanguard-landing-page@main: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/washstack-v1@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/washstack-v1@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/washstack-v1@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett0007/washstack-v1@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/washstack-v1@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/white-wave-site@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/white-wave-site@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/white-wave-site@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett0007/white-wave-site@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/white-wave-site@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/viindo-api@rest: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/viindo-api@rest: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/viindo-api@rest: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/viindo-api@rest: src/routes/address.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/viindo-api@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/viindo-api@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/viindo-api@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/viindo-api@master: src/routes/address.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [LOW] jjeett0007/wonderkiddies-admin@newupdate: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/wonderkiddies-admin@newupdate: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [HIGH] jjeett0007/wonderkiddies-admin@getproduct: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/wonderkiddies-admin@getproduct: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/wonderkiddies-admin@getproduct: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@getproduct: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@getproduct: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@getproduct: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-admin@editproduct: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/wonderkiddies-admin@editproduct: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/wonderkiddies-admin@editproduct: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@editproduct: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@editproduct: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@editproduct: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-admin@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonderkiddies-admin@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@master: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-admin@orders: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/wonderkiddies-admin@orders: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/wonderkiddies-admin@orders: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@orders: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@orders: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@orders: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_001: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_001: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_001: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_001: utils/ApiError.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-admin@viewproduct: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/wonderkiddies-admin@viewproduct: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/wonderkiddies-admin@viewproduct: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@viewproduct: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@viewproduct: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@viewproduct: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-admin@productupdate: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/wonderkiddies-admin@productupdate: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/wonderkiddies-admin@productupdate: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@productupdate: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@productupdate: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-admin@productupdate: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_002: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_002: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_002: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@filtration_002: utils/ApiError.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [LOW] jjeett0007/wonderkiddies-admin@product: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/wonderkiddies-admin@product: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [HIGH] jjeett0007/wonder-kiddies@lytics: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonder-kiddies@lytics: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@lytics: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@lytics: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@lytics: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonder-kiddies@meta-fianl: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonder-kiddies@meta-fianl: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@meta-fianl: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@meta-fianl: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@meta-fianl: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonder-kiddies@metadata: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonder-kiddies@metadata: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@metadata: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@metadata: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@metadata: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonder-kiddies@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonder-kiddies@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@master: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-backend@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonderkiddies-backend@main: cron-job.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-backend@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_001: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_001: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_001: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_001: utils/ApiError.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonder-kiddies@metadata_002: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonder-kiddies@metadata_002: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@metadata_002: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@metadata_002: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@metadata_002: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_002: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_002: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_002: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@orders_002: utils/ApiError.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonderkiddies-backend@prod_007: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonderkiddies-backend@prod_007: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@prod_007: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonderkiddies-backend@prod_007: utils/ApiError.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/wonder-kiddies@wip: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wonder-kiddies@wip: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@wip: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@wip: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wonder-kiddies@wip: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/influencer-haven@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/influencer-haven@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/influencer-haven@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/influencer-haven@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/influencer-haven@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-admin@invocing: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Merchro-Inc/merchro-admin@invocing: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@invocing: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@invocing: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@invocing: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@invocing: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/1m_for_1t_landing@integration: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/1m_for_1t_landing@integration: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@integration: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@integration: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@integration: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/1m_for_1t_landing@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/1m_for_1t_landing@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-admin@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Merchro-Inc/merchro-admin@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@staging: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@staging: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@staging: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-admin@transactions: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Merchro-Inc/merchro-admin@transactions: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@transactions: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@transactions: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@transactions: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@transactions: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/1m_for_1t_landing@contact-init: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/1m_for_1t_landing@contact-init: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@contact-init: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@contact-init: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@contact-init: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/1m_for_1t_landing@base-url: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/1m_for_1t_landing@base-url: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@base-url: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@base-url: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@base-url: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [LOW] Merchro-Inc/merchro-creator-page@API_Work: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@API_Work: components/checkout/checkout-main.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@API_Work: components/checkout/checkout-main.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@API_Work: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [HIGH] Merchro-Inc/merchro-admin@update-on-transactions: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Merchro-Inc/merchro-admin@update-on-transactions: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@update-on-transactions: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@update-on-transactions: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@update-on-transactions: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@update-on-transactions: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/merchro-creator-page@404-page-edit: components/checkout/checkout-main.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@404-page-edit: components/checkout/checkout-main.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] Merchro-Inc/merchro-admin@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Merchro-Inc/merchro-admin@main: internals/extractMessages/jest.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-admin@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@main: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Dashboard-Collections: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Dashboard-Collections: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Dashboard-Collections: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Dashboard-Collections: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Dashboard-Collections: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Dashboard-Collections: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@404-pag-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@404-pag-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@404-pag-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@404-pag-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@404-pag-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@404-pag-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-admin@user: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Merchro-Inc/merchro-admin@user: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@user: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@user: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@user: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [HIGH] Merchro-Inc/merchro-admin@user: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/merchro-creator-page@account-statement: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@account-statement: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@account-statement: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@account-statement: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@account-statement: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@account-statement: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@SetUp-Page: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@SetUp-Page: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@SetUp-Page: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@SetUp-Page: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@SetUp-Page: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@SetUp-Page: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Music-fetch: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Music-fetch: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Music-fetch: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Music-fetch: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Music-fetch: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@Music-fetch: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@bug-fix19: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix19: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix19: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-06-01-2023: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-06-01-2023: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-06-01-2023: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-06-01-2023: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-06-01-2023: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-06-01-2023: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@bug-fix-06-09: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-06-09: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-06-09: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-11-01-2023: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-11-01-2023: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-11-01-2023: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-11-01-2023: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-11-01-2023: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-11-01-2023: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-01-2023: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-01-2023: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-01-2023: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-01-2023: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-01-2023: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-12-01-2023: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@bug-fix-08-09: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-08-09: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@bug-fix-08-09: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+
+Fixes and other actions:
+- jjeett0007/ui-ux-pro-max-skill@main: fixed in place
+- jjeett0007/vanguard-landing-page@main: fixed in place
+- jjeett0007/washstack-v1@main: fixed in place
+- jjeett0007/white-wave-site@main: fixed in place
+- jjeett0007/viindo-api@master: fixed in place
+- jjeett0007/viindo-api@rest: fixed in place
+- jjeett0007/wonderkiddies-admin@getproduct: fixed in place
+- jjeett0007/wonderkiddies-admin@editproduct: fixed in place
+- jjeett0007/wonderkiddies-admin@master: fixed in place
+- jjeett0007/wonderkiddies-admin@orders: fixed in place
+- jjeett0007/wonderkiddies-backend@filtration_001: fixed in place
+- jjeett0007/wonderkiddies-admin@viewproduct: fixed in place
+- jjeett0007/wonderkiddies-admin@productupdate: fixed in place
+- jjeett0007/wonderkiddies-backend@filtration_002: fixed in place
+- jjeett0007/wonder-kiddies@lytics: fixed in place
+- jjeett0007/wonder-kiddies@meta-fianl: fixed in place
+- jjeett0007/wonder-kiddies@metadata: fixed in place
+- jjeett0007/wonderkiddies-backend@main: fixed in place
+- jjeett0007/wonder-kiddies@master: fixed in place
+- jjeett0007/wonderkiddies-backend@orders_001: fixed in place
+- jjeett0007/wonderkiddies-backend@orders_002: fixed in place
+- jjeett0007/wonder-kiddies@metadata_002: fixed in place
+- jjeett0007/wonderkiddies-backend@prod_007: fixed in place
+- jjeett0007/wonder-kiddies@wip: fixed in place
+- mexzzy/influencer-haven@main: fixed in place
+- Merchro-Inc/merchro-admin@invocing: fixed in place
+- mexzzy/1m_for_1t_landing@integration: fixed in place
+- mexzzy/1m_for_1t_landing@contact-init: fixed in place
+- Merchro-Inc/merchro-admin@staging: fixed in place
+- mexzzy/1m_for_1t_landing@main: fixed in place
+- mexzzy/1m_for_1t_landing@base-url: fixed in place
+- Merchro-Inc/merchro-admin@transactions: fixed in place
+- Merchro-Inc/merchro-admin@update-on-transactions: fixed in place
+- Merchro-Inc/merchro-admin@main: fixed in place
+- mexzzy/1m_for_1t_landing@vercel/react-server-components-cve-vu-6cbjsy: fixed in place
+- Merchro-Inc/merchro-admin@user: fixed in place
