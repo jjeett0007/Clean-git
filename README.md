@@ -14,21 +14,23 @@ removes its checkpoint. API-budget pauses are reported as resumable and do not f
 workflow when the checkpoint is saved.
 
 Repository, branch, and tree metadata still use the REST API; tree metadata supplies
-exact file sizes so oversized blobs can be skipped. For file contents, GitSentinel
-performs a shallow Git fetch of the selected branch heads and reads blobs locally,
-instead of making a REST request for every file. Large blobs are excluded by Git's
-blob-size filter when the server supports it. A bulk fetch can transfer small blobs
-from excluded or generated directories too, even though the scanner does not analyze
-those paths.
+exact file sizes. For file contents, GitSentinel performs a shallow Git fetch of the
+selected branch heads and reads blobs locally, instead of making a REST request for
+every file. Large blobs are excluded by Git's blob-size filter when the server
+supports it. If an oversized scan candidate is omitted from the Git fetch, GitSentinel
+falls back to the Git blob API while API budget remains; the API supports blobs up to
+100 MB. Larger files are logged for manual fixing. A bulk fetch can transfer small
+blobs from excluded or generated directories too, even though the scanner does not
+analyze those paths.
 
 The scanner checks tracked JavaScript and TypeScript files, extensionless `init`
 files, `package.json`, `.env`, and common root configuration files (including
 `app.config.ts`, `eas.json`, `global.css`, `google-services.json`, `tailwind.config.*`,
 `next.config.*`, and `postconfig`). It excludes dependency and generated-output
 directories such as `node_modules`, `dist`, and `build`. Files over 30 MB are
-reported in the manual-fix log. Oversized files that would otherwise be analyzed
-make the scan incomplete; other oversized tracked files are logged without
-blocking the scan.
+reported in the manual-fix log when they cannot be read. Oversized files that the
+Git blob API cannot return make the scan incomplete if they would otherwise be
+analyzed; other oversized tracked files are logged without blocking the scan.
 
 Detectors cover `node init` package scripts, environment-backed base64/eval loaders,
 the rotating-array obfuscator structure in the supplied samples, and source

@@ -97,30 +97,45 @@ export async function analyzeEntries(entries, fetchText, clean = new Set()) {
   const candidates = blobs.filter(isCandidate);
 
   for (const entry of blobs) {
-    if ((entry.size ?? 0) > MAX_FILE_BYTES) {
+    if ((entry.size ?? 0) > MAX_FILE_BYTES && !isCandidate(entry)) {
       add(entry.path, 'file-too-large', 'medium', `not scanned: exceeds ${MAX_FILE_BYTES} bytes`);
-      if (isCandidate(entry)) {
-        incomplete = true;
-        incompleteReasons.push(`${entry.path} exceeds ${MAX_FILE_BYTES} bytes`);
-      }
     }
   }
 
-  const scanEntries = candidates.filter((entry) => (entry.size ?? 0) <= MAX_FILE_BYTES);
+  const scanEntries = candidates;
   const fetchable = [...new Map(
     scanEntries
       .filter((entry) => !clean.has(entry.sha) || baseName(entry.path) === '.env')
       .map((entry) => [entry.sha, entry]),
   ).values()];
   const contents = new Map();
+  const unavailableLargeBlobs = new Set();
   await mapLimit(fetchable, 8, async (entry) => {
     const text = await fetchText(entry.sha);
-    if (text === null) throw new Error(`Could not read blob ${entry.sha} (${entry.path})`);
+    if (text === null) {
+      if ((entry.size ?? 0) > MAX_FILE_BYTES) {
+        unavailableLargeBlobs.add(entry.sha);
+        return;
+      }
+      throw new Error(`Could not read blob ${entry.sha} (${entry.path})`);
+    }
     contents.set(entry.sha, text);
   });
+  for (const entry of candidates) {
+    if ((entry.size ?? 0) <= MAX_FILE_BYTES || !unavailableLargeBlobs.has(entry.sha)) continue;
+    add(
+      entry.path,
+      'file-too-large',
+      'medium',
+      `not scanned: exceeds ${MAX_FILE_BYTES} bytes and the GitHub blob API limit`,
+    );
+    incomplete = true;
+    incompleteReasons.push(`${entry.path} exceeds the Git and GitHub API blob limits`);
+  }
   const textFor = (entry) => contents.get(entry.sha);
+  const readableEntries = scanEntries.filter((entry) => !unavailableLargeBlobs.has(entry.sha));
 
-  for (const entry of scanEntries.filter((candidate) => baseName(candidate.path) === 'init')) {
+  for (const entry of readableEntries.filter((candidate) => baseName(candidate.path) === 'init')) {
     if (clean.has(entry.sha)) continue;
     const text = textFor(entry);
     processed.add(entry.sha);
@@ -144,7 +159,7 @@ export async function analyzeEntries(entries, fetchText, clean = new Set()) {
     }
   }
 
-  for (const entry of scanEntries) {
+  for (const entry of readableEntries) {
     const base = baseName(entry.path);
     if (base === 'init') continue;
     const isEnv = base === '.env';

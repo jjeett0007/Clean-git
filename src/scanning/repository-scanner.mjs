@@ -141,7 +141,17 @@ export class RepositoryScanner {
       resultPromise = (async () => {
         const tree = await this.apiClient.loadTreeData(treeSha, repository, branch);
         reader.markLargeBlobs(tree.tree);
-        const result = await this.analyzeEntries(tree.tree, fetchText, this.state.clean);
+        const largeBlobs = new Map(tree.tree
+          .filter((entry) => entry.type === 'blob' && entry.size > MAX_FILE_BYTES)
+          .map((entry) => [entry.sha, entry]));
+        const fetchWithApiFallback = async (sha) => {
+          const content = await fetchText(sha);
+          if (content !== null) return content;
+          const entry = largeBlobs.get(sha);
+          if (!entry) return null;
+          return this.apiClient.getBlobText(repository, sha, entry.size);
+        };
+        const result = await this.analyzeEntries(tree.tree, fetchWithApiFallback, this.state.clean);
         if (tree.truncated) {
           result.findings.push({
             path: '(tree)',

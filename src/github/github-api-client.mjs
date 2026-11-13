@@ -1,6 +1,7 @@
 import { createLimiter } from '../shared/parallel.mjs';
 
 const EMPTY_TREE_SHA = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
+export const MAX_API_BLOB_BYTES = 100_000_000;
 
 export class BudgetError extends Error {}
 
@@ -89,5 +90,32 @@ export class GitHubApiClient {
       branch,
       (sha) => this.request(`/repos/${repository}/git/trees/${sha}?recursive=1`),
     );
+  }
+
+  async getBlobText(repository, sha, size) {
+    if (!Number.isSafeInteger(size) || size < 0) {
+      throw new Error(`Invalid blob size for ${sha} in ${repository}`);
+    }
+    if (size > MAX_API_BLOB_BYTES) return null;
+
+    const response = await this.request(`/repos/${repository}/git/blobs/${sha}`);
+    if (response.status !== 200) {
+      throw new Error(`Could not read oversized blob ${sha} from ${repository} (${response.status})`);
+    }
+    const blob = response.data;
+    if (
+      typeof blob?.content !== 'string'
+      || blob.encoding !== 'base64'
+      || blob.sha?.toLowerCase() !== sha.toLowerCase()
+      || (blob.size !== null && blob.size !== size)
+    ) {
+      throw new Error(`Invalid oversized blob response for ${sha} in ${repository}`);
+    }
+
+    const content = Buffer.from(blob.content.replace(/\s/g, ''), 'base64');
+    if (content.byteLength !== size) {
+      throw new Error(`Unexpected oversized blob length for ${sha} in ${repository}`);
+    }
+    return content.toString('utf8');
   }
 }

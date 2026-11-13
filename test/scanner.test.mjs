@@ -225,13 +225,21 @@ test('scans JavaScript source and skips generated and dependency directories', a
 test('reports oversized source files as incomplete instead of silently skipping them', async () => {
   const result = await analyzeEntries([
     { path: 'src/large.ts', type: 'blob', sha: 'large-sha', mode: '100644', size: MAX_FILE_BYTES + 1 },
-  ], async () => {
-    throw new Error('oversized content should not be fetched');
-  });
+  ], async () => null);
 
   assert.equal(result.incomplete, true);
   assert.ok(result.findings.some((finding) => finding.kind === 'file-too-large'));
-  assert.deepEqual(result.incompleteReasons, [`src/large.ts exceeds ${MAX_FILE_BYTES} bytes`]);
+  assert.deepEqual(result.incompleteReasons, ['src/large.ts exceeds the Git and GitHub API blob limits']);
+});
+
+test('scans oversized source files when the API fallback supplies their content', async () => {
+  const result = await analyzeEntries([
+    { path: 'src/large.ts', type: 'blob', sha: 'large-sha', mode: '100644', size: MAX_FILE_BYTES + 1 },
+  ], async () => 'const safe = true;\n');
+
+  assert.equal(result.incomplete, false);
+  assert.ok(!result.findings.some((finding) => finding.kind === 'file-too-large'));
+  assert.deepEqual(result.newClean, ['large-sha']);
 });
 
 test('logs oversized tracked files outside scan candidate paths without blocking the scan', async () => {
