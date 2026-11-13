@@ -1,0 +1,23 @@
+GitSentinel scan report
+Started (UTC): 2026-11-13T07:43:37.885Z
+Finished (UTC): 2026-11-13T07:43:38.188Z
+Mode: fix-collab-private
+Repositories scanned: 0
+Branches scanned: 0
+Branches resumed: 0
+Unchanged branches skipped: 0
+Scan incomplete: yes
+Resumption checkpoint: scan-logs/resumptions/891cafca008c2ea4c9de.jsonl
+High findings fixed: 0
+High findings unresolved: 0
+Incomplete reasons:
+- repository discovery: GitHub API request budget exhausted (remaining: 35, in flight: 0, reserve: 40)
+Error logs: scan-logs/errors/2026-11-13T07-43-38-175Z.txt
+Errors:
+- repository discovery: GitHub API request budget exhausted (remaining: 35, in flight: 0, reserve: 40) (details: scan-logs/errors/2026-11-13T07-43-38-175Z.txt)
+
+Findings (0):
+- None
+
+Fixes and other actions:
+- No fixes or other actions were performed
