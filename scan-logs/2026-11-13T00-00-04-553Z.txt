@@ -1,0 +1,21 @@
+GitSentinel scan report
+Started (UTC): 2026-11-13T00:00:04.553Z
+Finished (UTC): 2026-11-13T00:00:04.703Z
+Mode: fix
+Repositories scanned: 0
+Branches scanned: 0
+Unchanged branches skipped: 0
+Scan incomplete: yes
+High findings fixed: 0
+High findings unresolved: 0
+Incomplete reasons:
+- authentication: GitHub API rate limit exhausted (remaining: 0)
+Error logs: scan-logs/errors/2026-11-13T00-00-04-702Z.txt
+Errors:
+- authentication: GitHub API rate limit exhausted (remaining: 0) (details: scan-logs/errors/2026-11-13T00-00-04-702Z.txt)
+
+Findings (0):
+- None
+
+Fixes and other actions:
+- No fixes or other actions were performed
