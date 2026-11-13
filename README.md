@@ -27,10 +27,12 @@ The scanner checks tracked JavaScript and TypeScript files, extensionless `init`
 files, `package.json`, `.env`, and common root configuration files (including
 `app.config.ts`, `eas.json`, `global.css`, `google-services.json`, `tailwind.config.*`,
 `next.config.*`, and `postconfig`). It excludes dependency and generated-output
-directories such as `node_modules`, `dist`, and `build`. Files over 30 MB are
-reported in the manual-fix log when they cannot be read. Oversized files that the
-Git blob API cannot return make the scan incomplete if they would otherwise be
-analyzed; other oversized tracked files are logged without blocking the scan.
+directories such as `node_modules`, `dist`, `build`, `coverage`, `.next`,
+`.open-next`, `.nuxt`, `.output`, `.vite`, `.nx`, and common cache/deployment output
+directories. Files over 30 MB are reported in the manual-fix log when they cannot
+be read. Oversized files that the Git blob API cannot return make the scan
+incomplete if they would otherwise be analyzed; other oversized tracked files are
+logged without blocking the scan.
 
 Detectors cover `node init` package scripts, environment-backed base64/eval loaders,
 the rotating-array obfuscator structure in the supplied samples, and source

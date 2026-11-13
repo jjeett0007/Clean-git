@@ -7,10 +7,14 @@ import { MAX_FILE_BYTES, SIG_VERSION } from './scan-constants.mjs';
 
 const SRC = /\.(?:js|mjs|cjs|jsx|ts|tsx)$/i;
 const OTHER_LANGUAGE = /\.(?:py|sh|bash|zsh|ps1|bat|cmd)$/i;
+
 const EXCLUDED_DIRS = new Set([
-  'node_modules', 'dist', 'build', 'coverage', '.next', '.expo', '.turbo',
-  'vendor', 'out', 'target',
+  'node_modules', 'dist', 'build', 'coverage', 'vendor', 'out', 'target',
+  '.cache', '.expo', '.netlify', '.next', '.nuxt', '.nx', '.open-next',
+  '.output', '.parcel-cache', '.serverless', '.turbo', '.vercel', '.vite',
+  '.webpack',
 ]);
+
 const TARGET_FILES = new Set([
   'app.config.ts', 'babel.config.js', 'cesconfig.jsonc', 'eas.json',
   'eslint.config.js', 'global.css', 'google-services.json', 'index.js',

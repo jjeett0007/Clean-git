@@ -207,11 +207,33 @@ test('scans JavaScript source and skips generated and dependency directories', a
     ['source-sha', appendedStager],
     ['ignored-sha', appendedStager],
   ]);
+  const ignoredPaths = [
+    'node_modules/pkg/index.js',
+    'dist/app.js',
+    '.open-next/server-functions/default/handler.js',
+    '.next/server/app.js',
+    '.nuxt/dist/server/index.js',
+    '.output/server/index.mjs',
+    '.vite/deps/chunk.js',
+    '.nx/cache/build.js',
+    '.cache/express/build/index.js',
+    '.parcel-cache/compiled.js',
+    '.webpack/bundle.js',
+    '.vercel/output/functions/api.js',
+    '.netlify/functions-internal/api.js',
+    '.serverless/compiled/handler.js',
+  ];
   let fetchCount = 0;
   const result = await analyzeEntries([
     { path: 'src/index.ts', type: 'blob', sha: 'source-sha', mode: '100644', size: appendedStager.length },
-    { path: 'node_modules/pkg/index.js', type: 'blob', sha: 'ignored-sha', mode: '100644', size: appendedStager.length },
-    { path: 'dist/app.js', type: 'blob', sha: 'ignored-sha', mode: '100644', size: appendedStager.length },
+    { path: 'public/widget.js', type: 'blob', sha: 'source-sha', mode: '100644', size: appendedStager.length },
+    ...ignoredPaths.map((filePath) => ({
+      path: filePath,
+      type: 'blob',
+      sha: 'ignored-sha',
+      mode: '100644',
+      size: appendedStager.length,
+    })),
   ], async (sha) => {
     fetchCount++;
     return files.get(sha) ?? null;
@@ -219,7 +241,8 @@ test('scans JavaScript source and skips generated and dependency directories', a
 
   assert.equal(fetchCount, 1);
   assert.ok(result.findings.some((finding) => finding.path === 'src/index.ts'));
-  assert.ok(!result.findings.some((finding) => finding.path.includes('node_modules') || finding.path.startsWith('dist/')));
+  assert.ok(result.findings.some((finding) => finding.path === 'public/widget.js'));
+  assert.ok(!result.findings.some((finding) => ignoredPaths.includes(finding.path)));
 });
 
 test('reports oversized source files as incomplete instead of silently skipping them', async () => {
