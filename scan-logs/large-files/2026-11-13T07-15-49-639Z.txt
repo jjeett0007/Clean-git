@@ -1,0 +1,13 @@
+GitSentinel files too large to scan (manual fixing required)
+Started (UTC): 2026-11-13T07:15:49.639Z
+Mode: fix-private
+
+- jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9632.c51e4ba944ffdbc5.js (not scanned: exceeds 400000 bytes)
+- jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/db1a86d7.e5577477d0a9f873.js (not scanned: exceeds 400000 bytes)
+- jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/e55dabe5-6ac66d9b8721592e.js (not scanned: exceeds 400000 bytes)
+- jjeett0007/learning-frontend@master: .open-next/middleware/handler.mjs (not scanned: exceeds 400000 bytes)
+- jjeett0007/learning-frontend@master: .open-next/server-functions/default/handler.mjs (not scanned: exceeds 400000 bytes)
+- jjeett0007/ihaven@main: utils/disposableMailList.js (not scanned: exceeds 400000 bytes)
+- jjeett0007/fundraiser-api@main: utils/disposableMailList.js (not scanned: exceeds 400000 bytes)
+- jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/@ai-sdk/gateway+[...].mjs (not scanned: exceeds 400000 bytes)
+- jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/@tanstack/react-router+[...].mjs (not scanned: exceeds 400000 bytes)
