@@ -22,6 +22,7 @@ const TARGET_FILES = new Set([
   'prettier.config.js', 'tailwind.config.js', 'tsconfig.json',
   'next.config.js', 'next.config.ts', 'postconfig',
 ]);
+
 const CONFIG_FILES = new Set([
   'app.config.ts', 'babel.config.js', 'cesconfig.jsonc', 'eslint.config.js',
   'metro.config.js', 'next.config.js', 'next.config.ts', 'postconfig',
@@ -53,6 +54,15 @@ function isCandidate(entry) {
   const base = baseName(entry.path);
   if (base === 'init' || base === '.env' || TARGET_FILES.has(base)) return true;
   return SRC.test(base) || OTHER_LANGUAGE.test(base) || base === 'build.rs';
+}
+
+function isKnownCompromisedServiceWorker(entry, text) {
+  return baseName(entry.path).toLowerCase() === 'sw.js'
+    && /upkoffingr\.com/i.test(text)
+    && /\bimportScripts\s*\(/.test(text)
+    && /\beval\s*\(/.test(text)
+    && /\batob\s*\(/.test(text)
+    && /String\s*(?:\.\s*fromCharCode|\[\s*['"]fromCharCode['"]\s*\])\s*\(/i.test(text);
 }
 
 function indentOf(text) {
@@ -225,26 +235,38 @@ export async function analyzeEntries(entries, fetchText, clean = new Set()) {
     }
 
     const source = javascriptSource || TARGET_FILES.has(base);
-    const detection = inspectMalware(text, source);
+    const compromisedServiceWorker = isKnownCompromisedServiceWorker(entry, text);
+    const detection = compromisedServiceWorker
+      ? { kind: 'compromised-service-worker' }
+      : inspectMalware(text, source);
     if (!detection) continue;
     const config = CONFIG_FILES.has(base) || /^(?:.*\.)?config\.(?:cjs|mjs|js|ts|tsx|jsx)$/i.test(base);
     const severity = detection.severity ?? 'high';
-    const details = detection.kind === 'source-anomaly'
-      ? detection.anomalies.join('; ')
-      : detection.kind === 'rotating-array-obfuscator'
-        ? 'obfuscated rotating-array stager'
-        : config ? 'obfuscated/loader code in config file' : 'environment-backed loader';
+    const details = compromisedServiceWorker
+      ? 'confirmed remote-code loader from upkoffingr.com; fix removes the entire service worker'
+      : detection.kind === 'source-anomaly'
+        ? detection.anomalies.join('; ')
+        : detection.kind === 'rotating-array-obfuscator'
+          ? 'obfuscated rotating-array stager'
+          : config ? 'obfuscated/loader code in config file' : 'environment-backed loader';
     add(
       entry.path,
-      detection.kind === 'rotating-array-obfuscator'
-        ? 'obfuscated-stager'
-        : detection.kind === 'source-anomaly'
-          ? 'source-anomaly'
-          : config ? 'infected-config' : 'injected-loader',
+      compromisedServiceWorker
+        ? 'compromised-service-worker'
+        : detection.kind === 'rotating-array-obfuscator'
+          ? 'obfuscated-stager'
+          : detection.kind === 'source-anomaly'
+            ? 'source-anomaly'
+            : config ? 'infected-config' : 'injected-loader',
       severity,
       details,
     );
     dirty.add(entry.sha);
+
+    if (compromisedServiceWorker) {
+      fixes.set(entry.path, { mode: entry.mode, content: null });
+      continue;
+    }
 
     const cleaned = detection.kind === 'source-anomaly' ? null : cleanInjectedFile(text, source);
     if (cleaned !== null && !inspectMalware(cleaned, source)) {

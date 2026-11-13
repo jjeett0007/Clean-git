@@ -1,6 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+function actionPathDetails(action) {
+  const deletedPaths = new Set(action.deletedPaths ?? []);
+  const changedPaths = (action.fixedPaths ?? []).filter((filePath) => !deletedPaths.has(filePath));
+  return [
+    changedPaths.length ? `changed: ${changedPaths.join(', ')}` : '',
+    deletedPaths.size ? `deleted: ${[...deletedPaths].join(', ')}` : '',
+  ].filter(Boolean).join('; ');
+}
+
 export function formatTextReport(report) {
   const lines = [
     'GitSentinel scan report',
@@ -40,8 +49,8 @@ export function formatTextReport(report) {
   lines.push('', 'Fixes and other actions:');
   if (report.actions.length) {
     for (const action of report.actions) {
-      const fixedPaths = action.fixedPaths?.length ? ` (changed: ${action.fixedPaths.join(', ')})` : '';
-      lines.push(`- ${action.repo}@${action.branch}: ${action.result}${fixedPaths}`);
+      const pathDetails = actionPathDetails(action);
+      lines.push(`- ${action.repo}@${action.branch}: ${action.result}${pathDetails ? ` (${pathDetails})` : ''}`);
     }
   } else {
     lines.push('- No fixes or other actions were performed');
@@ -139,8 +148,8 @@ export class ScanReportWriter {
         : []),
       '',
       ...report.actions.map((action) => {
-        const fixedPaths = action.fixedPaths?.length ? ` (${action.fixedPaths.join(', ')})` : '';
-        return `- ${action.repo}@${action.branch}: ${action.result}${fixedPaths}`;
+        const pathDetails = actionPathDetails(action);
+        return `- ${action.repo}@${action.branch}: ${action.result}${pathDetails ? ` (${pathDetails})` : ''}`;
       }),
     ].join('\n');
     if (this.stepSummaryPath) fs.appendFileSync(this.stepSummaryPath, `${markdown}\n`);

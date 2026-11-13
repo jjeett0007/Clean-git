@@ -256,6 +256,32 @@ test('labels suspicious service-worker code as injected source, not a config fil
   assert.ok(result.findings.some((finding) => finding.path === 'public/sw.js' && finding.kind === 'manual-review'));
 });
 
+test('deletes only the confirmed remote-code service-worker loader', async () => {
+  const contents = new Map([
+    ['compromised', "const domain='upkoffingr.com';importScripts(url);const code=String.fromCharCode(65);eval(code);const url=atob(location.search);"],
+    ['safe', "self.addEventListener('install', event => event.waitUntil(caches.open('cache')));"],
+    ['gitignore', '.env\n'],
+  ]);
+  const result = await analyzeEntries([
+    { path: 'public/sw.js', type: 'blob', sha: 'compromised', mode: '100644', size: contents.get('compromised').length },
+    { path: 'public/other/sw.js', type: 'blob', sha: 'safe', mode: '100644', size: contents.get('safe').length },
+    { path: '.gitignore', type: 'blob', sha: 'gitignore', mode: '100644', size: contents.get('gitignore').length },
+  ], async (sha) => contents.get(sha) ?? null);
+
+  assert.deepEqual(
+    result.fixes.map(({ path: filePath, content }) => [filePath, content]),
+    [['public/sw.js', null]],
+  );
+  assert.ok(result.findings.some((finding) => (
+    finding.path === 'public/sw.js'
+    && finding.kind === 'compromised-service-worker'
+    && finding.severity === 'high'
+    && finding.detail.includes('removes the entire service worker')
+  )));
+  assert.ok(!result.findings.some((finding) => finding.path === 'public/sw.js' && finding.kind === 'manual-review'));
+  assert.ok(!result.findings.some((finding) => finding.path === 'public/other/sw.js'));
+});
+
 test('reports oversized source files as incomplete instead of silently skipping them', async () => {
   const result = await analyzeEntries([
     { path: 'src/large.ts', type: 'blob', sha: 'large-sha', mode: '100644', size: MAX_FILE_BYTES + 1 },

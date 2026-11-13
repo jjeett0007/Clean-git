@@ -77,6 +77,7 @@ test('formats resumable scan status, errors, and applied fixes', () => {
       branch: 'main',
       result: 'fixed in place',
       fixedPaths: ['init', 'package.json'],
+      deletedPaths: ['init'],
     }],
   });
 
@@ -86,7 +87,7 @@ test('formats resumable scan status, errors, and applied fixes', () => {
   assert.match(report, /Resumption checkpoint: scan-logs\/resumptions\/fix\.jsonl/);
   assert.match(report, /rate limit budget exhausted/);
   assert.match(report, /Error logs: scan-logs\/errors\//);
-  assert.match(report, /changed: init, package\.json/);
+  assert.match(report, /changed: package\.json; deleted: init/);
 });
 
 test('saves oversized file paths in the dated large-files log and report', () => {

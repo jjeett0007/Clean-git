@@ -94,6 +94,7 @@ test('scans a fixable branch and uses its advertised head SHA for the fix commit
   assert.equal(fixHeadSha, 'branch-head');
   assert.equal(state.heads['owner/repo#main'], 'fixed-commit');
   assert.equal(report.actions[0].result, 'fixed in place');
+  assert.deepEqual(report.actions[0].deletedPaths, ['init']);
   assert.equal(report.findings[0].repo, 'owner/repo');
   assert.deepEqual(readerEvents, [['prepare', ['main']], ['mark-large', 0], ['close']]);
   assert.ok(requests.some(({ resource, options }) => (

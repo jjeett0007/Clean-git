@@ -42,9 +42,12 @@ characters, and invisible/bidirectional Unicode controls. A recognized appended
 payload is removed only when its boundary can be isolated. A confirmed malicious
 extensionless `init` file is deleted and its package hooks are removed; ambiguous
 anomalies are reported for manual review rather than silently rewriting legitimate
-source. Run summaries distinguish fixed files from unresolved findings and explain
-why a scan is incomplete. Detailed errors and stack traces are written to
-`scan-logs/errors/`, uploaded with the report artifact, and committed by the workflow.
+source. A confirmed remote-code service-worker loader is logged as compromised and
+fix-enabled modes delete the entire worker file; report-only modes leave it
+untouched. Run summaries distinguish changed and deleted files from unresolved
+findings and explain why a scan is incomplete. Detailed errors and stack traces
+are written to `scan-logs/errors/`, uploaded with the report artifact, and
+committed by the workflow.
 
 Reusable advanced checks are exported from `src/scanning/advanced-detectors.mjs`:
 `inspectJavaScriptObfuscation` reports obfuscator, dynamic-execution, decoded-data,

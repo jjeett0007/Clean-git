@@ -219,7 +219,10 @@ export class RepositoryScanner {
         repo: repository.full_name,
         branch: branch.name,
         result: action,
-        ...(action === 'fixed in place' ? { fixedPaths: result.fixes.map((fix) => fix.path) } : {}),
+        ...(action === 'fixed in place' ? {
+          fixedPaths: result.fixes.map((fix) => fix.path),
+          deletedPaths: result.fixes.filter((fix) => fix.content === null).map((fix) => fix.path),
+        } : {}),
       });
       this.logger.log(`  -> ${action}`);
     } catch (error) {
