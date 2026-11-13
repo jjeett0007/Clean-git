@@ -16,6 +16,7 @@ import { createLimiter, mapLimit } from './lib/parallel.mjs';
 const COMMIT_MSG = 'security: remove injected malware [gitsentinel]';
 const FIX_BRANCHES = new Set(['main', 'master', 'develop', 'staging', 'development']);
 const FIX_MODES = new Set(['fix', 'fix-private', 'fix-public', 'fix-collab-private', 'fix-collab-public']);
+const EMPTY_TREE_SHA = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
 const RESUMPTION_VERSION = 1;
 
 export function selectBranches(branches, mode) {
@@ -120,6 +121,16 @@ export function loadResumptionLog(logPath, scope) {
 
 export function appendResumptionEvent(logPath, event) {
   fs.appendFileSync(logPath, `${JSON.stringify(event)}\n`);
+}
+
+export async function loadTreeData(treeSha, repo, branch, fetchTree) {
+  if (treeSha === EMPTY_TREE_SHA) return { tree: [] };
+
+  const response = await fetchTree(treeSha);
+  if (response.status !== 200 || !Array.isArray(response.data?.tree)) {
+    throw new Error(`Could not read tree ${treeSha} from ${repo}@${branch} (${response.status})`);
+  }
+  return response.data;
 }
 
 export function formatTextReport(report) {
@@ -461,12 +472,14 @@ async function main() {
         let resultPromise = treeCache.get(treeSha);
         if (!resultPromise) {
           resultPromise = (async () => {
-            const tree = await gh(`/repos/${full}/git/trees/${treeSha}?recursive=1`);
-            if (tree.status !== 200 || !Array.isArray(tree.data?.tree)) {
-              throw new Error(`Could not read tree ${treeSha} (${tree.status})`);
-            }
-            const result = await analyzeEntries(tree.data.tree, fetchText, state.clean);
-            if (tree.data.truncated) {
+            const tree = await loadTreeData(
+              treeSha,
+              full,
+              br.name,
+              (sha) => gh(`/repos/${full}/git/trees/${sha}?recursive=1`),
+            );
+            const result = await analyzeEntries(tree.tree, fetchText, state.clean);
+            if (tree.truncated) {
               result.findings.push({ path: '(tree)', kind: 'truncated', severity: 'low', detail: 'tree too large, scan incomplete' });
               result.incomplete = true;
               result.incompleteReasons.push('recursive Git tree response was truncated');
@@ -590,7 +603,7 @@ async function main() {
   fs.writeFileSync('report.json', JSON.stringify(report, null, 2));
   saveTextReport(report);
 
-  const statusHeading = report.resumable
+  const statusHeading = report.budgetLimited && report.resumable
     ? '⏸️ scan paused (resumable)'
     : report.incomplete
       ? '⚠️ scan incomplete'
