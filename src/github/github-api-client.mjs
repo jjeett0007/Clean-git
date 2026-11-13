@@ -1,7 +1,6 @@
 import { createLimiter } from '../shared/parallel.mjs';
 
 const EMPTY_TREE_SHA = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
-const BLOB_CACHE_LIMIT = 128;
 
 export class BudgetError extends Error {}
 
@@ -16,7 +15,7 @@ export async function loadTreeData(treeSha, repo, branch, fetchTree) {
 }
 
 /**
- * Owns authenticated GitHub requests, rate-budget tracking, and repository reads.
+ * Owns authenticated GitHub requests and REST rate-budget tracking.
  */
 export class GitHubApiClient {
   constructor({ token, concurrency = 16, fetchImplementation = globalThis.fetch }) {
@@ -81,40 +80,5 @@ export class GitHubApiClient {
       url = next ? next[1] : null;
     }
     return results;
-  }
-
-  createBlobFetcher(repository) {
-    const cache = new Map();
-    return async (sha) => {
-      let request = cache.get(sha);
-      if (request) {
-        cache.delete(sha);
-        cache.set(sha, request);
-        return request;
-      }
-
-      request = (async () => {
-        const response = await this.request(`/repos/${repository}/git/blobs/${sha}`);
-        if (response.status !== 200 || response.data?.encoding !== 'base64') {
-          throw new Error(`Could not read blob ${sha} from ${repository} (${response.status})`);
-        }
-        return Buffer.from(response.data.content, 'base64').toString('utf8');
-      })();
-      cache.set(sha, request);
-      while (cache.size > BLOB_CACHE_LIMIT) cache.delete(cache.keys().next().value);
-      request.catch(() => {
-        if (cache.get(sha) === request) cache.delete(sha);
-      });
-      return request;
-    };
-  }
-
-  loadTreeData(treeSha, repository, branch) {
-    return loadTreeData(
-      treeSha,
-      repository,
-      branch,
-      (sha) => this.request(`/repos/${repository}/git/trees/${sha}?recursive=1`),
-    );
   }
 }

@@ -1,6 +1,8 @@
 import { FIX_MODES, selectBranches } from '../config/scan-config.mjs';
 import { BudgetError } from '../github/github-api-client.mjs';
+import { GitRepositoryReader } from '../github/git-repository-reader.mjs';
 import { mapLimit } from '../shared/parallel.mjs';
+import { MAX_FILE_BYTES } from './scan-constants.mjs';
 
 /** Scans one repository's selected branches and delegates any required writes. */
 export class RepositoryScanner {
@@ -14,6 +16,7 @@ export class RepositoryScanner {
     resumptionStore,
     resumptionLogPath,
     completedBranches,
+    repositoryReaderFactory = (options) => new GitRepositoryReader(options),
     logger = console,
   }) {
     Object.assign(this, {
@@ -26,6 +29,7 @@ export class RepositoryScanner {
       resumptionStore,
       resumptionLogPath,
       completedBranches,
+      repositoryReaderFactory,
       logger,
     });
   }
@@ -42,15 +46,33 @@ export class RepositoryScanner {
       await this.apiClient.getAllPages(`/repos/${fullName}/branches`),
       this.config.mode,
     );
+    const branchesToFetch = branches.filter((branch) => {
+      if (branch.name.startsWith('sentinel/')) return false;
+      const resumeKey = JSON.stringify([fullName, branch.name]);
+      const stateKey = `${fullName}#${branch.name}`;
+      return this.completedBranches.get(resumeKey) !== branch.commit.sha
+        && this.state.heads[stateKey] !== branch.commit.sha;
+    });
+    const reader = branchesToFetch.length
+      ? this.repositoryReaderFactory({
+        token: this.config.token,
+        repository: fullName,
+        maxBlobBytes: MAX_FILE_BYTES,
+      })
+      : null;
     const treeCache = new Map();
-    const fetchText = this.apiClient.createBlobFetcher(fullName);
-
-    await mapLimit(branches, this.config.concurrency, (branch) => (
-      this.scanBranch(repository, branch, { canFix, treeCache, fetchText })
-    ));
+    try {
+      await reader?.prepare(branchesToFetch);
+      const fetchText = reader?.createBlobFetcher();
+      await mapLimit(branches, this.config.concurrency, (branch) => (
+        this.scanBranch(repository, branch, { canFix, reader, treeCache, fetchText })
+      ));
+    } finally {
+      await reader?.close();
+    }
   }
 
-  async scanBranch(repository, branch, { canFix, treeCache, fetchText }) {
+  async scanBranch(repository, branch, { canFix, reader, treeCache, fetchText }) {
     if (branch.name.startsWith('sentinel/')) return;
     this.report.branches++;
 
@@ -67,15 +89,15 @@ export class RepositoryScanner {
       return;
     }
 
-    const commit = await this.apiClient.request(`/repos/${fullName}/git/commits/${branch.commit.sha}`);
-    if (commit.status !== 200) {
-      throw new Error(`Could not read commit ${branch.commit.sha} from ${fullName}@${branch.name} (${commit.status})`);
+    if (!reader || !fetchText) {
+      throw new Error(`Git repository reader is not ready for ${fullName}@${branch.name}`);
     }
-    const treeSha = commit.data.tree.sha;
+    const treeSha = await reader.getCommitTreeSha(branch.commit.sha);
     const result = await this.getScanResult({
       repository: fullName,
       branch: branch.name,
       treeSha,
+      reader,
       fetchText,
       treeCache,
     });
@@ -113,11 +135,11 @@ export class RepositoryScanner {
     this.recordCompletedBranch(fullName, branch.name, this.state.heads[stateKey] || branch.commit.sha);
   }
 
-  async getScanResult({ repository, branch, treeSha, fetchText, treeCache }) {
+  async getScanResult({ repository, branch, treeSha, reader, fetchText, treeCache }) {
     let resultPromise = treeCache.get(treeSha);
     if (!resultPromise) {
       resultPromise = (async () => {
-        const tree = await this.apiClient.loadTreeData(treeSha, repository, branch);
+        const tree = await reader.loadTreeData(treeSha, repository, branch);
         const result = await this.analyzeEntries(tree.tree, fetchText, this.state.clean);
         if (tree.truncated) {
           result.findings.push({

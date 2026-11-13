@@ -1,4 +1,4 @@
-import { SIG_VERSION } from '../scanning/scanner.mjs';
+import { SIG_VERSION } from '../scanning/scan-constants.mjs';
 
 export const FIX_BRANCHES = new Set(['main', 'master', 'develop', 'staging', 'development']);
 export const FIX_MODES = new Set(['fix', 'fix-private', 'fix-public', 'fix-collab-private', 'fix-collab-public']);

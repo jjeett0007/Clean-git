@@ -3,9 +3,8 @@ import { inspectJavaScriptObfuscation, inspectOtherLanguageBackdoors } from './a
 import { inspectRecursiveEncodedContent, MAX_DECODE_DEPTH } from './recursive-decoder.mjs';
 import { cleanInjectedFile, stripPackageHook } from './cleaners.mjs';
 import { mapLimit } from '../shared/parallel.mjs';
+import { MAX_FILE_BYTES, SIG_VERSION } from './scan-constants.mjs';
 
-const SIG_VERSION = 4;
-const MAX_FILE_BYTES = 400000;
 const SRC = /\.(?:js|mjs|cjs|jsx|ts|tsx)$/i;
 const OTHER_LANGUAGE = /\.(?:py|sh|bash|zsh|ps1|bat|cmd)$/i;
 const EXCLUDED_DIRS = new Set([
@@ -255,4 +254,4 @@ export async function analyzeEntries(entries, fetchText, clean = new Set()) {
   };
 }
 
-export { SIG_VERSION };
+export { MAX_FILE_BYTES, SIG_VERSION };

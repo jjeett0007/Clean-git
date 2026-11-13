@@ -13,6 +13,13 @@ run with the same scope skips completed branches and continues; a fully complete
 removes its checkpoint. API-budget pauses are reported as resumable and do not fail the
 workflow when the checkpoint is saved.
 
+Repository and branch metadata still use the REST API. For content, GitSentinel
+performs a shallow Git fetch of the selected branch heads, then reads their trees and
+blobs locally instead of making a REST request for each tree and file. Large blobs
+are excluded by Git's blob-size filter when the server supports it. A bulk fetch can
+transfer small blobs from excluded or generated directories too, even though the
+scanner does not analyze those paths.
+
 The scanner checks tracked JavaScript and TypeScript files, extensionless `init`
 files, `package.json`, `.env`, and common root configuration files (including
 `app.config.ts`, `eas.json`, `global.css`, `google-services.json`, `tailwind.config.*`,
@@ -47,8 +54,8 @@ Repository and branch scanning is concurrent. `SENTINEL_CONCURRENCY` controls th
 number of repositories and branches scanned at once (default `8`, maximum `16`).
 At the default, up to 8 repositories and 8 branches per repository can be processed
 at once. GitHub API requests are separately limited to 16 in flight. The workflow
-accepts `SENTINEL_CONCURRENCY` as a repository variable; higher concurrency can reach
-the API request budget sooner.
+accepts `SENTINEL_CONCURRENCY` as a repository variable; higher concurrency can
+increase both Git fetch traffic and REST API usage.
 
 ## Code structure
 
@@ -59,7 +66,8 @@ Implementation is split by responsibility:
 - `src/config/scan-config.mjs`: immutable environment settings and scan-mode selection.
 - `src/scanning/git-sentinel-scanner.mjs`: run-level orchestration and lifecycle.
 - `src/scanning/repository-scanner.mjs`: repository/branch traversal and finding handling.
-- `src/github/github-api-client.mjs`: authenticated, rate-limited GitHub reads.
+- `src/github/github-api-client.mjs`: authenticated, rate-limited REST API requests.
+- `src/github/git-repository-reader.mjs`: shallow bulk fetches and local Git object reads.
 - `src/github/repository-fix-service.mjs`: Git object writes and pull-request creation.
 - `src/state/scan-state-store.mjs` and `src/state/resumption-log-store.mjs`: cached state and resumable progress.
 - `src/reporting/scan-report-writer.mjs`: text, JSON, error, and Actions summary output.

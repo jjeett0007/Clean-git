@@ -10,23 +10,34 @@ test('scans a fixable branch and uses its advertised head SHA for the fix commit
   });
   const branch = { name: 'main', commit: { sha: 'branch-head' }, protected: false };
   const requests = [];
+  const readerEvents = [];
+  const reader = {
+    async prepare(branches) {
+      readerEvents.push(['prepare', branches.map((item) => item.name)]);
+    },
+    createBlobFetcher() {
+      return async () => '';
+    },
+    async getCommitTreeSha(sha) {
+      assert.equal(sha, 'branch-head');
+      return 'tree-sha';
+    },
+    async loadTreeData(sha) {
+      assert.equal(sha, 'tree-sha');
+      return { tree: [] };
+    },
+    async close() {
+      readerEvents.push(['close']);
+    },
+  };
   const apiClient = {
     async getAllPages(resource) {
       assert.equal(resource, '/repos/owner/repo/branches');
       return [branch];
     },
-    createBlobFetcher() {
-      return async () => '';
-    },
     async request(resource, options) {
       requests.push({ resource, options });
-      if (resource === '/repos/owner/repo/git/commits/branch-head') {
-        return { status: 200, data: { sha: 'commit-response-sha', tree: { sha: 'tree-sha' } } };
-      }
       return { status: 200, data: {} };
-    },
-    async loadTreeData() {
-      return { tree: [] };
     },
   };
   let fixHeadSha;
@@ -64,6 +75,7 @@ test('scans a fixable branch and uses its advertised head SHA for the fix commit
     resumptionStore: { append: (_path, event) => resumptionEvents.push(event) },
     resumptionLogPath: 'resume.jsonl',
     completedBranches: new Map(),
+    repositoryReaderFactory: () => reader,
     logger: { log() {} },
   });
 
@@ -77,8 +89,77 @@ test('scans a fixable branch and uses its advertised head SHA for the fix commit
   assert.equal(state.heads['owner/repo#main'], 'fixed-commit');
   assert.equal(report.actions[0].result, 'fixed in place');
   assert.equal(report.findings[0].repo, 'owner/repo');
+  assert.deepEqual(readerEvents, [['prepare', ['main']], ['close']]);
   assert.ok(requests.some(({ resource, options }) => (
     resource === '/repos/owner/repo/git/refs/heads/main' && options.method === 'PATCH'
   )));
+  assert.equal(requests.some(({ resource }) => resource.includes('/git/commits/')), false);
   assert.equal(resumptionEvents.at(-1).sha, 'fixed-commit');
+});
+
+test('fix-all bulk fetches every branch rather than only the common fix branches', async () => {
+  const config = ScanConfig.fromEnvironment({
+    SENTINEL_MODE: 'fix-all',
+    SENTINEL_CONCURRENCY: '1',
+  });
+  const branches = ['main', 'feature/login'].map((name) => ({
+    name,
+    commit: { sha: `${name}-head` },
+    protected: true,
+  }));
+  let fetchedBranches;
+  const reader = {
+    async prepare(items) {
+      fetchedBranches = items.map((branch) => branch.name);
+    },
+    createBlobFetcher() {
+      return async () => '';
+    },
+    async getCommitTreeSha(sha) {
+      return `${sha}-tree`;
+    },
+    async loadTreeData() {
+      return { tree: [] };
+    },
+    async close() {},
+  };
+  const scanner = new RepositoryScanner({
+    config,
+    apiClient: {
+      async getAllPages() {
+        return branches;
+      },
+      async request() {
+        throw new Error('an empty scan must not write to GitHub');
+      },
+    },
+    fixService: {},
+    analyzeEntries: async () => ({
+      findings: [],
+      fixes: [],
+      incomplete: false,
+      incompleteReasons: [],
+      newClean: [],
+    }),
+    state: { heads: {}, clean: new Set() },
+    report: {
+      repos: 0,
+      branches: 0,
+      resumed: 0,
+      skipped: 0,
+      incomplete: false,
+      incompleteReasons: [],
+      findings: [],
+      actions: [],
+    },
+    resumptionStore: { append() {} },
+    resumptionLogPath: 'resume.jsonl',
+    completedBranches: new Map(),
+    repositoryReaderFactory: () => reader,
+    logger: { log() {} },
+  });
+
+  await scanner.scanRepositories([{ full_name: 'owner/repo', permissions: { push: true } }]);
+
+  assert.deepEqual(fetchedBranches, ['main', 'feature/login']);
 });
