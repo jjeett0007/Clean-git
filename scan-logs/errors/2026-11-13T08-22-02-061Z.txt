@@ -1,0 +1,13 @@
+Timestamp (UTC): 2026-11-13T08:22:02.062Z
+Phase: repository and branch scanning
+Error: Error
+Message: Git ls-tree failed for mexzzy/1m_for_1t_landing: fatal: could not read Username for 'https://github.com': terminal prompts disabled
+fatal: could not fetch c84a57add858b3d0f44144a8c1c8202bc065deb4 from promisor remote
+
+Stack:
+Error: Git ls-tree failed for mexzzy/1m_for_1t_landing: fatal: could not read Username for 'https://github.com': terminal prompts disabled
+fatal: could not fetch c84a57add858b3d0f44144a8c1c8202bc065deb4 from promisor remote
+    at ChildProcess.<anonymous> (file:///home/runner/work/Clean-git/Clean-git/src/github/git-repository-reader.mjs:329:18)
+    at ChildProcess.emit (node:events:524:28)
+    at maybeClose (node:internal/child_process:1104:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:304:5)
