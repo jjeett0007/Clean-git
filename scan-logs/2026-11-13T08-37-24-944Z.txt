@@ -1,0 +1,25 @@
+GitSentinel scan report
+Started (UTC): 2026-11-13T08:37:24.944Z
+Finished (UTC): 2026-11-13T08:37:29.697Z
+Mode: fix-collab-private
+Repositories scanned: 69
+Branches scanned: 98
+Branches resumed: 53
+Unchanged branches skipped: 44
+Scan incomplete: yes
+High findings fixed: 0
+High findings unresolved: 0
+Incomplete reasons:
+- mexzzy/1m_for_1t_landing@main: public/1M_FOR_1T_vids.mp4 exceeds 30000000 bytes
+Oversized files for manual fixing: scan-logs/large-files/2026-11-13T08-37-24-944Z.txt
+
+Findings (2):
+- [MEDIUM] mexzzy/1m_for_1t_landing@main: public/1M_FOR_1T_vids.mp4
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [LOW] mexzzy/1m_for_1t_landing@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+
+Fixes and other actions:
+- No fixes or other actions were performed
