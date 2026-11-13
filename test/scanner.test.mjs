@@ -234,17 +234,20 @@ test('reports oversized source files as incomplete instead of silently skipping 
   assert.deepEqual(result.incompleteReasons, [`src/large.ts exceeds ${MAX_FILE_BYTES} bytes`]);
 });
 
-test('reports oversized tracked files even outside scan candidate paths', async () => {
+test('logs oversized tracked files outside scan candidate paths without blocking the scan', async () => {
   const result = await analyzeEntries([
     { path: 'node_modules/cache/archive.bin', type: 'blob', sha: 'large-bin', mode: '100644', size: MAX_FILE_BYTES + 1 },
+    { path: 'public/large-video.mp4', type: 'blob', sha: 'large-video', mode: '100644', size: MAX_FILE_BYTES + 1 },
   ], async () => {
     throw new Error('oversized content should not be fetched');
   });
 
-  assert.equal(result.incomplete, true);
-  assert.ok(result.findings.some((finding) => (
-    finding.path === 'node_modules/cache/archive.bin' && finding.kind === 'file-too-large'
-  )));
+  assert.equal(result.incomplete, false);
+  assert.deepEqual(result.incompleteReasons, []);
+  assert.deepEqual(
+    result.findings.filter((finding) => finding.kind === 'file-too-large').map((finding) => finding.path),
+    ['node_modules/cache/archive.bin', 'public/large-video.mp4'],
+  );
 });
 
 test('flags long padding, long JavaScript lines, and invisible or bidirectional characters', () => {
