@@ -1,0 +1,1821 @@
+GitSentinel scan report
+Started (UTC): 2026-11-13T01:32:36.205Z
+Finished (UTC): 2026-11-13T01:34:30.459Z
+Mode: fix
+Repositories scanned: 80
+Branches scanned: 92
+Unchanged branches skipped: 38
+Scan incomplete: yes
+High findings fixed: 191
+High findings unresolved: 11
+Incomplete reasons:
+- jjeett0007/worldmonitor@main: public/pro/assets/index-k66dEz6-.js exceeds 400000 bytes
+- jjeett0007/worldmonitor@main: scripts/ais-relay.cjs exceeds 400000 bytes
+- jjeett0007/worldmonitor@main: scripts/seed-forecasts.mjs exceeds 400000 bytes
+- jjeett0007/Shadowbroker@main: backend/main.py exceeds 400000 bytes
+- jjeett0007/mumble-video@master: js/AgoraRTC_N-4.11.0.js exceeds 400000 bytes
+- jjeett0007/mumble-video@master: js/agora-rtm-sdk-1.4.4.js exceeds 400000 bytes
+- repository and branch scanning: GitHub API request budget exhausted (remaining: 46, in flight: 7, reserve: 40)
+Error logs: scan-logs/errors/2026-11-13T01-34-30-457Z.txt
+Errors:
+- repository and branch scanning: GitHub API request budget exhausted (remaining: 46, in flight: 7, reserve: 40) (details: scan-logs/errors/2026-11-13T01-34-30-457Z.txt)
+
+Findings (586):
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/index-k66dEz6-.js
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/ais-relay.cjs
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/seed-forecasts.mjs
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/worldmonitor@main: api/_crypto.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: api/cache-purge.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: convex/http.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: convex/notificationChannels.ts
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/worldmonitor@main: public/mapbox-gl-rtl-text.min.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/worldmonitor@main: public/mapbox-gl-rtl-text.min.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/worldmonitor@main: public/mapbox-gl-rtl-text.min.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/worldmonitor@main: public/mapbox-gl-rtl-text.min.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ar-BHa0nEOe.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ar-BHa0nEOe.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/bg-Ci69To5a.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/bg-Ci69To5a.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/cs-CqKhwIlR.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/cs-CqKhwIlR.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/de-B71p-f-t.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/de-B71p-f-t.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/el-DJwjBufy.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/el-DJwjBufy.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/es-aR_qLKIk.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/es-aR_qLKIk.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/fr-BrtwTv_R.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/fr-BrtwTv_R.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/it-DHbGtQXZ.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/it-DHbGtQXZ.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ja-D8-35S3Y.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ja-D8-35S3Y.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ko-otMG-p7A.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ko-otMG-p7A.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/nl-B3DRC8p4.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/nl-B3DRC8p4.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pl-DqoCbf3Z.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pl-DqoCbf3Z.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pt-CqDblfWm.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pt-CqDblfWm.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ro-DaIMP80d.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ro-DaIMP80d.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ru-DN0TfVz-.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ru-DN0TfVz-.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/sv-B8YGwHj7.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/sv-B8YGwHj7.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/th-Dx5iTAoX.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/th-Dx5iTAoX.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/tr-DqKzKEKV.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/tr-DqKzKEKV.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/vi-ByRwBJoF.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/vi-ByRwBJoF.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/zh-Cf0ddDO-.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/zh-Cf0ddDO-.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/_trade-parse-utils.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/seed-cyber-threats.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/seed-vpd-tracker.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: Function
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/cyber/v1/_shared.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/market/v1/stock-news-search.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/military/v1/_shared.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/military/v1/_shared.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/news/v1/list-feed-digest.ts
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/worldmonitor@main: src-tauri/sidecar/local-api-server.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: src-tauri/sidecar/local-api-server.mjs
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: src-tauri/sidecar/local-api-server.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: src/components/GlobeMap.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/worldmonitor@main: src/components/GlobeMap.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: src/components/MapPopup.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: src/config/military.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: src/main.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: src/services/usni-fleet.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/chokepoint-transit-counter.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/csp-filter.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/flush-stale-refreshes.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/freight-indices.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/gulf-fdi-data.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/smart-poll-loop.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/transit-summaries.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/time@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/time@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/time@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/time@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/time@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/time@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/time@main: src/App.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/time@main: src/App.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/time@main: src/App.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/time@main: src/App.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/time@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/tcq-landing@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/tcq-landing@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/tcq-landing@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/tcq-landing@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/tcq-landing@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/tcq-landing@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/tcq-landing@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/tcq-landing@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/tcq-landing@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/tcq-landing@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/tcq-landing@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/tcq-landing@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/roma-intelligence-b2c@main: app/(dashboard)/dashboard/project/[id]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-b2c@main: app/r/[status]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] Roma-Insight/roma-intelligence-b2c@main: app/(dashboard)/dashboard/project/[id]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] Roma-Insight/roma-intelligence-b2c@main: app/r/[status]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] Roma-Insight/roma-intelligence-b2c@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] Roma-Insight/roma-intelligence-b2c@master: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] Roma-Insight/roma-intelligence-b2c@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] Roma-Insight/roma-intelligence-b2c@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] Roma-Insight/roma-intelligence-b2c@master: app/(dashboard)/dashboard/project/[id]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] Roma-Insight/roma-intelligence-b2c@master: app/r/[status]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] Roma-Insight/roma-intelligence-b2c@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/student-quest-helper@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/student-quest-helper@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/student-quest-helper@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/student-quest-helper@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/student-quest-helper@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/student-quest-helper@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett0007/student-quest-helper@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/student-quest-helper@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/student-quest-helper@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/student-quest-helper@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/student-quest-helper@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/student-quest-helper@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/streaming@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/streaming@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/streaming@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/streaming@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/streaming@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/streaming@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/streaming@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/streaming@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/streaming@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/streaming@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/streaming@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/streaming@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/streaming@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: src/index.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: src/index.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: src/index.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: src/index.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/strapi-cloud-template-blog-7eaf055318@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/solmultiflare@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/solmultiflare@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/solmultiflare@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/solmultiflare@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/solmultiflare@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/solmultiflare@main: tailwind.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/solmultiflare@main: tailwind.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/solmultiflare@main: tailwind.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/solmultiflare@main: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/solmultiflare@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/solana@main: .devcontainer/setup.sh
+  Kind: shell-download-pipe
+  Details: shell script pipes a curl/wget response into a shell
+- [MEDIUM] jjeett0007/social-account-management@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/social-account-management@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/social-account-management@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/social-account-management@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/social-account-management@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/social-account-management@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/social-account-management@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/social-account-management@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/social-account-management@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/social-account-management@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/social-account-management@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/social-account-management@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/servless-boilerplate@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/servless-boilerplate@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/servless-boilerplate@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/servless-boilerplate@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/servless-boilerplate@main: .env
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://files.catbox.moe/lsc29d.js
+- [HIGH] jjeett0007/servless-boilerplate@main: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] jjeett0007/servless-boilerplate@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/servless-boilerplate@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/servless-boilerplate@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/servless-boilerplate@main: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] jjeett0007/servless-boilerplate@main: src/index.ts
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [MEDIUM] jjeett0007/servless-boilerplate@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/soft-admin-panel@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/soft-admin-panel@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/soft-admin-panel@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/soft-admin-panel@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/soft-admin-panel@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] jjeett0007/soft-admin-panel@main: eslint.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/soft-admin-panel@main: eslint.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/soft-admin-panel@main: eslint.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/soft-admin-panel@main: eslint.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/soft-admin-panel@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/soft-admin-panel@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/soft-admin-panel@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] jjeett0007/soft-admin-panel@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/seekroof-api@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/seekroof-api@master: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/seekroof-api@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/seekroof-api@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/seekroof-api@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/seekroof-api@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/seekroof-api@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/seekroof-api@master: rollup.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/seekroof-api@master: rollup.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/seekroof-api@master: rollup.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/seekroof-api@master: rollup.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/seekroof-api@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/seekroof-api@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/seekroof-api@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/seekroof-api@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/seekroof-api@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] jjeett0007/seekroof-api@main: app.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/seekroof-api@main: app.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/seekroof-api@main: app.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/seekroof-api@main: app.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/seekroof-api@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/seekroof-api@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/seekroof-api@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/seekroof-api@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/royal-ankara-2@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/royal-ankara-2@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/royal-ankara-2@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/royal-ankara-2@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/royal-ankara-2@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/royal-ankara-2@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/royal-ankara-2@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/royal-ankara-2@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/royal-ankara-2@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/royal-ankara-2@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/royal-ankara-2@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/royal-ankara-2@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/sendpal-agent-clean-arch@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/sendpal-agent-clean-arch@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/sendpal-agent-clean-arch@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/sendpal-agent-clean-arch@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] jjeett0007/sendpal-agent-clean-arch@main: jest.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/sendpal-agent-clean-arch@main: jest.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/sendpal-agent-clean-arch@main: jest.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/sendpal-agent-clean-arch@main: jest.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/sendpal-agent-clean-arch@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/sendpal-agent-clean-arch@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/sendpal-agent-clean-arch@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/sendpal-agent-clean-arch@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/royal@staging: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/royal@staging: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/royal@staging: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/royal@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/royal@staging: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/royal@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/royal@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/royal@staging: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/royal@staging: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/royal@staging: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/royal@staging: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/royal@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] Roma-Insight/roma-intelligence@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] Roma-Insight/roma-intelligence@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] Roma-Insight/roma-intelligence@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] Roma-Insight/roma-intelligence@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Roma-Insight/roma-intelligence@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Roma-Insight/roma-intelligence@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Roma-Insight/roma-intelligence@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] Roma-Insight/roma-intelligence@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] Roma-Insight/roma-intelligence@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] Roma-Insight/roma-intelligence@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Roma-Insight/roma-intelligence@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/roma-insight@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/roma-insight@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/roma-insight@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/roma-insight@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/roma-insight@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/roma-insight@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett0007/roma-insight@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/roma-insight@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/roma-insight@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/roma-insight@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/roma-insight@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/roma-insight@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/RichText@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/RichText@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/RichText@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/RichText@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/RichText@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/RichText@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/RichText@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/RichText@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/RichText@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/RichText@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/RichText@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/RichText@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/ResumeForge@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/ResumeForge@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/ResumeForge@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/ResumeForge@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/ResumeForge@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/ResumeForge@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/ResumeForge@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/ResumeForge@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/ResumeForge@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/ResumeForge@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/ResumeForge@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/ResumeForge@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/resume_evaluator@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/resume_evaluator@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/resume_evaluator@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/resume_evaluator@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/resume_evaluator@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/resume_evaluator@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/resume_evaluator@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/resume_evaluator@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/resume_evaluator@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/resume_evaluator@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/resume_evaluator@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/resume_evaluator@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/resume_evaluator@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/realtime-blockchain-solana@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/realtime-blockchain-solana@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/realtime-blockchain-solana@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/realtime-blockchain-solana@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/realtime-blockchain-solana@main: app/account/[address]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/realtime-blockchain-solana@main: app/account/[address]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/realtime-blockchain-solana@main: app/dex-activities/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/realtime-blockchain-solana@main: app/dex-activities/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/realtime-blockchain-solana@main: app/tx/[signature]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/realtime-blockchain-solana@main: app/tx/[signature]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/realtime-blockchain-solana@main: components/api-key-modal.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/realtime-blockchain-solana@main: components/api-key-modal.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/realtime-blockchain-solana@main: lib/api.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/realtime-blockchain-solana@main: lib/api.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/realtime-blockchain-solana@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/realtime-blockchain-solana@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/realtime-blockchain-solana@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/realtime-blockchain-solana@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/realtime-blockchain-solana@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/realtime-blockchain-solana@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/realtime-blockchain-solana@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/realtime-blockchain-solana@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/react-embeddable-widget@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/react-embeddable-widget@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/react-embeddable-widget@main: package.json
+  Kind: init-hook
+  Details: script "build:widget" runs `node init`
+- [HIGH] jjeett0007/react-embeddable-widget@main: package.json
+  Kind: init-hook
+  Details: script "build:widget:production" runs `node init`
+- [HIGH] jjeett0007/react-embeddable-widget@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/react-embeddable-widget@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: src/widget/components/widget.tsx
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: src/widget/components/widget.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: tailwind.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: tailwind.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: tailwind.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/react-embeddable-widget@main: tailwind.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/raahglobal@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/raahglobal@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/raahglobal@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/raahglobal@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/raahglobal@main: .env
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://files.catbox.moe/lsc29d.js
+- [HIGH] jjeett0007/raahglobal@main: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] jjeett0007/raahglobal@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/raahglobal@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/raahglobal@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/raahglobal@main: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] jjeett0007/raahglobal@main: src/index.ts
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [MEDIUM] jjeett0007/raahglobal@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/pumpfun-bundlers@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/pumpfun-bundlers@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/pumpfun-bundlers@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/pumpfun-bundlers@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/pumpfun-bundlers@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pumpfun-bundlers@main: package.json
+  Kind: init-hook
+  Details: script "build:browser" runs `node init`
+- [HIGH] jjeett0007/pumpfun-bundlers@main: package.json
+  Kind: init-hook
+  Details: script "build:node" runs `node init`
+- [HIGH] jjeett0007/pumpfun-bundlers@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/pumpfun-bundlers@main: rollup.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/pumpfun-bundlers@main: rollup.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/pumpfun-bundlers@main: rollup.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/pumpfun-bundlers@main: rollup.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/pumpfun-bundlers@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/Portfolio@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/Portfolio@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/Portfolio@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/Portfolio@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/Portfolio@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/Portfolio@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/Portfolio@main: public/sw.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/Portfolio@main: public/sw.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] jjeett0007/Portfolio@main: public/sw.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/Portfolio@main: public/sw.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/Portfolio@main: src/App.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/Portfolio@main: src/App.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/Portfolio@main: src/App.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/Portfolio@main: src/App.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/Portfolio@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/Shadowbroker@main: backend/main.py
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/Shadowbroker@main: desktop-shell/init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/Shadowbroker@main: desktop-shell/init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/Shadowbroker@main: desktop-shell/init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/Shadowbroker@main: desktop-shell/init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/Shadowbroker@main: frontend/init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] jjeett0007/Shadowbroker@main: backend/services/infonet/governance/dsl_executor.py
+  Kind: python-marshal-payload
+  Details: Python marshal.loads payload
+- [LOW] jjeett0007/Shadowbroker@main: backend/tests/mesh/test_mesh_gate_mls.py
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Shadowbroker@main: backend/tests/mesh/test_s16c_truth_and_reply_to_integrity.py
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/Shadowbroker@main: desktop-shell/package.json
+  Kind: init-hook
+  Details: script "build:desktop" runs `node init`
+- [HIGH] jjeett0007/Shadowbroker@main: desktop-shell/package.json
+  Kind: init-hook
+  Details: script "build:desktop:clean" runs `node init`
+- [HIGH] jjeett0007/Shadowbroker@main: frontend/package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/Shadowbroker@main: frontend/package.json
+  Kind: init-hook
+  Details: script "build:privacy-core-wasm" runs `node init`
+- [HIGH] jjeett0007/Shadowbroker@main: frontend/package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/Shadowbroker@main: frontend/package.json
+  Kind: init-hook
+  Details: script "dev:backend" runs `node init`
+- [HIGH] jjeett0007/Shadowbroker@main: frontend/package.json
+  Kind: init-hook
+  Details: script "dev:frontend" runs `node init`
+- [HIGH] jjeett0007/Shadowbroker@main: frontend/package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/Shadowbroker@main: frontend/postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/src/__tests__/mesh/meshContactStorage.test.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/src/__tests__/utils/identityBoundSensitiveStorage.test.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/src/components/NewsFeed.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/src/components/NewsFeed.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/src/components/SettingsPanel.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/src/components/SettingsPanel.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/src/components/WorldviewLeftPanel.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/src/components/WorldviewLeftPanel.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/src/mesh/meshDmRatchet.ts
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/Shadowbroker@main: frontend/src/mesh/meshIdentity.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/Shadowbroker@main: killwormhole.bat
+  Kind: batch-dropper
+  Details: batch file combines download/decode utilities with execution
+- [MEDIUM] jjeett0007/Shadowbroker@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/pdf-text-buddy@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/pdf-text-buddy@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/pdf-text-buddy@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/pdf-text-buddy@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/pdf-text-buddy@main: .env
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/pdf-text-buddy@main: .env
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/pdf-text-buddy@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/pdf-text-buddy@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pdf-text-buddy@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett0007/pdf-text-buddy@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/pdf-text-buddy@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/pdf-text-buddy@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/pdf-text-buddy@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/pdf-text-buddy@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/pdf-text-buddy@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/paymyrent@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/paymyrent@master: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/paymyrent@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/paymyrent@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/paymyrent@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/paymyrent@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/paymyrent@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/paymyrent@master: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/paymyrent@master: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/paymyrent@master: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/paymyrent@master: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/paymyrent@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/payer-team-santa-claus@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/payer-team-santa-claus@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/payer-team-santa-claus@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/payer-team-santa-claus@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/payer-team-santa-claus@main: .env
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://files.catbox.moe/lsc29d.js
+- [HIGH] jjeett0007/payer-team-santa-claus@main: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] jjeett0007/payer-team-santa-claus@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/payer-team-santa-claus@main: package.json
+  Kind: init-hook
+  Details: script "dev:web" runs `node init`
+- [HIGH] jjeett0007/payer-team-santa-claus@main: package.json
+  Kind: init-hook
+  Details: script "dev:api" runs `node init`
+- [HIGH] jjeett0007/payer-team-santa-claus@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/payer-team-santa-claus@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/payer-team-santa-claus@main: server/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] jjeett0007/payer-team-santa-claus@main: server/index.ts
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [MEDIUM] jjeett0007/payer-team-santa-claus@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/partnership_form@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/partnership_form@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/partnership_form@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/partnership_form@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/partnership_form@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/partnership_form@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/partnership_form@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/partnership_form@main: utils/ApiError.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/partnership_form@main: utils/ApiError.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/partnership_form@main: utils/ApiError.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/partnership_form@main: utils/ApiError.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/partnership_form@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/opulent-scroll-studio@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/opulent-scroll-studio@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/opulent-scroll-studio@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/opulent-scroll-studio@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/opulent-scroll-studio@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] jjeett0007/opulent-scroll-studio@main: eslint.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/opulent-scroll-studio@main: eslint.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/opulent-scroll-studio@main: eslint.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/opulent-scroll-studio@main: eslint.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/opulent-scroll-studio@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/opulent-scroll-studio@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/opulent-scroll-studio@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] jjeett0007/opulent-scroll-studio@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] jjeett0007/notification-lambda-pusher@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/notification-lambda-pusher@main: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [MEDIUM] jjeett0007/nextjs-flask-starter@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/nextjs-flask-starter@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/nextjs-flask-starter@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/nextjs-flask-starter@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/nextjs-flask-starter@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/nextjs-flask-starter@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/nextjs-flask-starter@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/nextjs-flask-starter@main: tailwind.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/nextjs-flask-starter@main: tailwind.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/nextjs-flask-starter@main: tailwind.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/nextjs-flask-starter@main: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/nextjs-flask-starter@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/nextjs-commerce@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/nextjs-commerce@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/nextjs-commerce@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/nextjs-commerce@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/nextjs-commerce@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/nextjs-commerce@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/nextjs-commerce@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/nextjs-commerce@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/nextjs-commerce@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/nextjs-commerce@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/nextjs-commerce@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/nextjs-commerce@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/next-js-headless-cms@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/next-js-headless-cms@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/next-js-headless-cms@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/next-js-headless-cms@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/next-js-headless-cms@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/next-js-headless-cms@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/next-js-headless-cms@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/next-js-headless-cms@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/next-js-headless-cms@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/next-js-headless-cms@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/next-js-headless-cms@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/next-js-headless-cms@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/next-cms-open@main: packages/cli/init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/next-cms-open@main: packages/cli/init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/next-cms-open@main: packages/cli/init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/next-cms-open@main: packages/cli/init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/next-cms-open@main: .env
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://files.catbox.moe/lsc29d.js
+- [HIGH] jjeett0007/next-cms-open@main: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] jjeett0007/next-cms-open@main: packages/cli/package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/next-cms-open@main: packages/cli/package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/next-cms-open@main: packages/cli/package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/next-cms-open@main: packages/cli/src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] jjeett0007/next-cms-open@main: packages/cli/src/index.ts
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [MEDIUM] jjeett0007/next-cms-open@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/my-car-plug@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/my-car-plug@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/my-car-plug@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/my-car-plug@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/my-car-plug@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/my-car-plug@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/my-car-plug@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/my-car-plug@main: src/index.ts
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/my-car-plug@main: src/index.ts
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/my-car-plug@main: src/index.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/my-car-plug@main: src/index.ts
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/my-car-plug@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/mumble-video@master: js/AgoraRTC_N-4.11.0.js
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/mumble-video@master: js/agora-rtm-sdk-1.4.4.js
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/multi-sendr-app@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/multi-sendr-app@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/multi-sendr-app@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/multi-sendr-app@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/multi-sendr-app@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/multi-sendr-app@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/multi-sendr-app@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/multi-sendr-app@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/multi-sendr-app@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/multi-sendr-app@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/multi-sendr-app@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/multi-sendr-app@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [HIGH] jjeett0007/mercy-and-martins-wedding@main: chart.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/mercy-and-martins-wedding@main: chart.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/mercy-and-martins-wedding@main: datalabels.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/mercy-and-martins-wedding@main: datalabels.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/mercy-and-martins-wedding@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/lure-hair@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/lure-hair@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/lure-hair@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/lure-hair@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/lure-hair@main: .env
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://files.catbox.moe/lsc29d.js
+- [HIGH] jjeett0007/lure-hair@main: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] jjeett0007/lure-hair@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/lure-hair@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/lure-hair@main: types.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] jjeett0007/lure-hair@main: types.ts
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [MEDIUM] jjeett0007/lure-hair@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+
+Fixes and other actions:
+- jjeett0007/time@main: fixed in place (changed: init, package.json, src/App.js, .gitignore)
+- jjeett0007/tcq-landing@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- Roma-Insight/roma-intelligence-b2c@master: fixed in place (changed: init, .gitignore)
+- jjeett0007/student-quest-helper@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- jjeett0007/streaming@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- jjeett0007/strapi-cloud-template-blog-7eaf055318@main: fixed in place (changed: init, package.json, src/index.js, .gitignore)
+- jjeett0007/solmultiflare@main: fixed in place (changed: init, package.json, tailwind.config.js, .gitignore)
+- jjeett0007/servless-boilerplate@main: fixed in place (changed: init, .env, package.json, src/index.ts, .gitignore)
+- jjeett0007/social-account-management@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- jjeett0007/soft-admin-panel@main: fixed in place (changed: init, eslint.config.js, package.json, .gitignore)
+- jjeett0007/seekroof-api@master: fixed in place (changed: init, package.json, rollup.config.js, .gitignore)
+- jjeett0007/seekroof-api@main: fixed in place (changed: init, app.js, package.json, .gitignore)
+- jjeett0007/royal-ankara-2@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- jjeett0007/sendpal-agent-clean-arch@main: fixed in place (changed: init, jest.config.js, package.json, .gitignore)
+- jjeett0007/royal@staging: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- Roma-Insight/roma-intelligence@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- jjeett0007/roma-insight@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- jjeett0007/RichText@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- jjeett0007/ResumeForge@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- jjeett0007/resume_evaluator@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- jjeett0007/react-embeddable-widget@main: fixed in place (changed: init, package.json, tailwind.config.mjs, .gitignore)
+- jjeett0007/realtime-blockchain-solana@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- jjeett0007/raahglobal@main: fixed in place (changed: init, .env, package.json, src/index.ts, .gitignore)
+- jjeett0007/pumpfun-bundlers@main: fixed in place (changed: init, package.json, rollup.config.js, .gitignore)
+- jjeett0007/Portfolio@main: fixed in place (changed: init, package.json, src/App.js, .gitignore)
+- jjeett0007/pdf-text-buddy@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- jjeett0007/Shadowbroker@main: fixed in place (changed: desktop-shell/init, frontend/init, desktop-shell/package.json, frontend/package.json, frontend/postcss.config.mjs, .gitignore)
+- jjeett0007/paymyrent@master: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- jjeett0007/payer-team-santa-claus@main: fixed in place (changed: init, .env, package.json, server/index.ts, .gitignore)
+- jjeett0007/partnership_form@main: fixed in place (changed: init, package.json, utils/ApiError.js, .gitignore)
+- jjeett0007/opulent-scroll-studio@main: fixed in place (changed: init, eslint.config.js, package.json, .gitignore)
+- jjeett0007/nextjs-flask-starter@main: fixed in place (changed: init, package.json, tailwind.config.js, .gitignore)
+- jjeett0007/nextjs-commerce@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- jjeett0007/next-js-headless-cms@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- jjeett0007/next-cms-open@main: fixed in place (changed: packages/cli/init, .env, packages/cli/package.json, packages/cli/src/index.ts, .gitignore)
+- jjeett0007/my-car-plug@main: fixed in place (changed: init, package.json, src/index.ts, .gitignore)
+- jjeett0007/multi-sendr-app@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- jjeett0007/mercy-and-martins-wedding@main: fixed in place (changed: .gitignore)

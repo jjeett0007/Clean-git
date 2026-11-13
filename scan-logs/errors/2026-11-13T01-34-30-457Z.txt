@@ -1,0 +1,17 @@
+Timestamp (UTC): 2026-11-13T01:34:30.457Z
+Phase: repository and branch scanning
+Error: Error
+Message: GitHub API request budget exhausted (remaining: 46, in flight: 7, reserve: 40)
+
+Stack:
+Error: GitHub API request budget exhausted (remaining: 46, in flight: 7, reserve: 40)
+    at file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:114:13
+    at run (file:///home/runner/work/Clean-git/Clean-git/lib/parallel.mjs:36:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async commitFixes (file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:197:13)
+    at async file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:327:29
+    at async worker (file:///home/runner/work/Clean-git/Clean-git/lib/parallel.mjs:12:26)
+    at async Promise.all (index 0)
+    at async mapLimit (file:///home/runner/work/Clean-git/Clean-git/lib/parallel.mjs:22:3)
+    at async file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:279:7
+    at async worker (file:///home/runner/work/Clean-git/Clean-git/lib/parallel.mjs:12:26)
