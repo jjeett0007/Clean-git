@@ -1,0 +1,73 @@
+GitSentinel scan report
+Started (UTC): 2026-11-13T08:36:30.937Z
+Finished (UTC): 2026-11-13T08:36:42.515Z
+Mode: fix-collab-private
+Repositories scanned: 69
+Branches scanned: 98
+Branches resumed: 53
+Unchanged branches skipped: 0
+Scan incomplete: yes
+High findings fixed: 0
+High findings unresolved: 0
+Incomplete reasons:
+- mexzzy/1m_for_1t_landing@main: public/1M_FOR_1T_vids.mp4 exceeds 30000000 bytes
+Oversized files for manual fixing: scan-logs/large-files/2026-11-13T08-36-30-937Z.txt
+
+Findings (18):
+- [MEDIUM] mexzzy/1m_for_1t_landing@main: public/1M_FOR_1T_vids.mp4
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [LOW] mexzzy/1m_for_1t_landing@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] mexzzy/nakol-project-pro@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] mexzzy/nakol-project-pro@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] mexzzy/nakol-project-pro@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] mexzzy/nakol-project-pro@master: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] The-Hush-Chat/hush-app-v2@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett00007/streaming@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] People-Search-NG/people-search@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] People-Search-NG/people-search@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] People-Search-NG/people-search@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] People-Search-NG/people-search@master: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Jet-Pay/JET-PAY-API@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Jet-Pay/JET-PAY-API@master: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+
+Fixes and other actions:
+- No fixes or other actions were performed
