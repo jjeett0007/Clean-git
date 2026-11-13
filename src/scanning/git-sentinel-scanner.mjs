@@ -93,7 +93,10 @@ export class GitSentinelScanner {
       this.stateStore.save(state);
     }
 
-    if (scanCompleted && resumptionReady) this.resumptionStore.clear(resumptionLogPath);
+    if (scanCompleted && resumptionReady) {
+      this.resumptionStore.clear(resumptionLogPath);
+      this.logger.log(`Removed completed resumption data for ${this.config.mode}: ${resumptionLogPath}`);
+    }
     const exitCode = this.finishReport(report);
     return { report, exitCode };
   }
