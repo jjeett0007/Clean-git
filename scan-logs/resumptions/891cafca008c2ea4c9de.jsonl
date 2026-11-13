@@ -1,3 +1,0 @@
-{"type":"header","version":1,"scope":{"mode":"fix-collab-private","login":"jjeett0007","repository":"jjeett0007/clean-git","exclude":[],"extra":[],"decodeDepth":"","scannerVersion":4},"createdAt":"2026-11-13T07:43:38.174Z"}
-{"type":"started","at":"2026-11-13T07:43:38.174Z","completedBranches":0}
-{"type":"paused","at":"2026-11-13T07:43:38.178Z","reason":"GitHub API request budget exhausted (remaining: 35, in flight: 0, reserve: 40)","lastScanned":null}
