@@ -43,6 +43,7 @@ jobs:
           SENTINEL_DECODE_DEPTH: ${{ vars.SENTINEL_DECODE_DEPTH }}
           SENTINEL_EXCLUDE: ${{ vars.SENTINEL_EXCLUDE }}
           SENTINEL_EXTRA_REPOS: ${{ vars.SENTINEL_EXTRA_REPOS }}
+          SENTINEL_CONCURRENCY: ${{ vars.SENTINEL_CONCURRENCY || '8' }}
         run: node sentinel.mjs
 
       - name: Save scan state

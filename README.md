@@ -44,8 +44,11 @@ are skipped. The reusable `inspectRecursiveEncodedContent` function is exported 
 `lib/recursive-decoder.mjs`.
 
 Repository and branch scanning is concurrent. `SENTINEL_CONCURRENCY` controls the
-number of repositories/branches scanned at once (default `4`, maximum `16`); GitHub
-API requests remain separately rate-limited.
+number of repositories and branches scanned at once (default `8`, maximum `16`).
+At the default, up to 8 repositories and 8 branches per repository can be processed
+at once. GitHub API requests are separately limited to 16 in flight. The workflow
+accepts `SENTINEL_CONCURRENCY` as a repository variable; higher concurrency can reach
+the API request budget sooner.
 
 The GitHub Actions workflow defaults to `fix`, including scheduled runs. This mode
 checks `main`, `master`, `develop`, `staging`, and `development`, committing fixes
