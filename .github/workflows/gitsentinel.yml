@@ -30,6 +30,7 @@ jobs:
           node-version: 20
 
       - name: Restore scan state
+        if: github.event_name != 'workflow_dispatch'
         uses: actions/cache/restore@v4
         with:
           path: .sentinel-state

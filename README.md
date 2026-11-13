@@ -69,6 +69,11 @@ at once. GitHub API requests are separately limited to 16 in flight. The workflo
 accepts `SENTINEL_CONCURRENCY` as a repository variable; higher concurrency can
 increase both Git fetch traffic and REST API usage.
 
+Manually dispatched runs always scan selected branches, rather than skipping branch heads
+found in the saved scan-state cache. Scheduled runs continue using that cache to skip
+unchanged branch heads. Resumption checkpoints remain separate and are only used to
+continue an interrupted scan.
+
 ## Code structure
 
 The executable [`sentinel.mjs`](./sentinel.mjs) is the composition root: it reads
