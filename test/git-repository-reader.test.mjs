@@ -5,7 +5,8 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { GitRepositoryReader } from '../src/github/git-repository-reader.mjs';
-import { MAX_FILE_BYTES } from '../src/scanning/scan-constants.mjs';
+
+const TEST_BLOB_LIMIT = 32;
 
 function runGit(directory, args) {
   return execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
@@ -24,7 +25,7 @@ test('reads shallow-fetched Git trees and identifies oversized blobs', async () 
   writeFileSync(path.join(workingDirectory, 'src', 'second.ts'), 'export const second = 2;\n');
   writeFileSync(
     path.join(workingDirectory, 'src', 'large.js'),
-    Buffer.alloc(MAX_FILE_BYTES + 1, 'x'),
+    Buffer.alloc(TEST_BLOB_LIMIT + 1, 'x'),
   );
   runGit(workingDirectory, ['add', '.']);
   runGit(workingDirectory, ['commit', '--quiet', '-m', 'fixture']);
@@ -36,7 +37,7 @@ test('reads shallow-fetched Git trees and identifies oversized blobs', async () 
     token: 'test-token',
     repository: 'owner/repo',
     remoteUrl: remoteDirectory,
-    maxBlobBytes: MAX_FILE_BYTES,
+    maxBlobBytes: TEST_BLOB_LIMIT,
   });
 
   try {
@@ -51,7 +52,7 @@ test('reads shallow-fetched Git trees and identifies oversized blobs', async () 
     assert.ok(safeEntry);
     assert.ok(secondEntry);
     assert.ok(largeEntry);
-    assert.equal(largeEntry.size, MAX_FILE_BYTES + 1);
+    assert.equal(largeEntry.size, TEST_BLOB_LIMIT + 1);
     assert.deepEqual(await Promise.all([fetchText(safeEntry.sha), fetchText(secondEntry.sha)]), [
       'const safe = true;\n',
       'export const second = 2;\n',

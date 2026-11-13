@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { MAX_FILE_BYTES } from '../src/scanning/scan-constants.mjs';
 import {
   formatTextReport,
   saveLargeFilesLog,
@@ -19,7 +20,7 @@ test('writes a dated manual-fix log for oversized files', () => {
         branch: 'main',
         path: 'src/large.ts',
         kind: 'file-too-large',
-        detail: 'not scanned: exceeds 400000 bytes',
+        detail: `not scanned: exceeds ${MAX_FILE_BYTES} bytes`,
       },
       {
         repo: 'owner/repo',
@@ -39,7 +40,9 @@ test('writes a dated manual-fix log for oversized files', () => {
     );
     const log = readFileSync(logPath, 'utf8');
     assert.match(log, /Mode: fix-public/);
-    assert.match(log, /owner\/repo@main: src\/large\.ts \(not scanned: exceeds 400000 bytes\)/);
+    assert.ok(log.includes(
+      `owner/repo@main: src/large.ts (not scanned: exceeds ${MAX_FILE_BYTES} bytes)`,
+    ));
     assert.ok(!log.includes('src/other.ts'));
     assert.equal(saveLargeFilesLog({ ...report, findings: [] }, path.join(directory, 'empty')), null);
   } finally {

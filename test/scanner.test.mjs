@@ -14,6 +14,7 @@ import {
 import { inspectRecursiveEncodedContent } from '../src/scanning/recursive-decoder.mjs';
 import { cleanInjectedFile } from '../src/scanning/cleaners.mjs';
 import { analyzeEntries } from '../src/scanning/scanner.mjs';
+import { MAX_FILE_BYTES } from '../src/scanning/scan-constants.mjs';
 import { mapLimit } from '../src/shared/parallel.mjs';
 
 test('detects JavaScript obfuscation, dynamic sinks, decoded flow, and random identifiers', () => {
@@ -223,14 +224,14 @@ test('scans JavaScript source and skips generated and dependency directories', a
 
 test('reports oversized source files as incomplete instead of silently skipping them', async () => {
   const result = await analyzeEntries([
-    { path: 'src/large.ts', type: 'blob', sha: 'large-sha', mode: '100644', size: 400001 },
+    { path: 'src/large.ts', type: 'blob', sha: 'large-sha', mode: '100644', size: MAX_FILE_BYTES + 1 },
   ], async () => {
     throw new Error('oversized content should not be fetched');
   });
 
   assert.equal(result.incomplete, true);
   assert.ok(result.findings.some((finding) => finding.kind === 'file-too-large'));
-  assert.deepEqual(result.incompleteReasons, ['src/large.ts exceeds 400000 bytes']);
+  assert.deepEqual(result.incompleteReasons, [`src/large.ts exceeds ${MAX_FILE_BYTES} bytes`]);
 });
 
 test('flags long padding, long JavaScript lines, and invisible or bidirectional characters', () => {

@@ -24,7 +24,7 @@ The scanner checks tracked JavaScript and TypeScript files, extensionless `init`
 files, `package.json`, `.env`, and common root configuration files (including
 `app.config.ts`, `eas.json`, `global.css`, `google-services.json`, `tailwind.config.*`,
 `next.config.*`, and `postconfig`). It excludes dependency and generated-output
-directories such as `node_modules`, `dist`, and `build`. Files over 400 KB are
+directories such as `node_modules`, `dist`, and `build`. Files over 30 MB are
 reported as skipped and make the scan incomplete.
 
 Detectors cover `node init` package scripts, environment-backed base64/eval loaders,
