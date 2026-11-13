@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'fix = clean common branches directly (PR if protected), fix-all = clean every branch, pr = fix via PRs, report = read-only'
+        description: 'fix = common branches; fix-private/public = matching visibility; fix-collab-private/public = writable non-owned repos; fix-all = all branches; pr = PRs; report = read-only'
         type: choice
         default: fix
-        options: [fix, fix-all, pr, report]
+        options: [fix, fix-private, fix-public, fix-collab-private, fix-collab-public, fix-all, pr, report]
 
 concurrency:
   group: gitsentinel
@@ -60,12 +60,14 @@ jobs:
           path: |
             report.json
             scan-logs/errors/
+            scan-logs/large-files/
+            scan-logs/resumptions/
           if-no-files-found: ignore
 
       - name: Commit scan log
         if: always()
         run: |
-          if [ -z "$(find scan-logs -type f -name '*.txt' -print -quit)" ]; then
+          if [ -z "$(find scan-logs -type f \( -name '*.txt' -o -name '*.jsonl' \) -print -quit)" ]; then
             echo "No scan log to commit."
             exit 0
           fi

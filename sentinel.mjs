@@ -4,20 +4,122 @@
 //  - extensionless `init` payload + `node init` hooks in package.json
 //  - injected `.env` (AUTH_API_KEY) and `.env` dropped from .gitignore
 //  - atob(process.env.X) + eval loader, obfuscated blobs in *.config.js files
-// Modes (SENTINEL_MODE): fix (common branches, direct commit) | fix-all (all branches, direct commit) | pr | report
+// Modes (SENTINEL_MODE): fix (common branches) | fix-private | fix-public | fix-collab-private | fix-collab-public | fix-all (all branches) | pr | report
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { SIG_VERSION, analyzeEntries } from './lib/scanner.mjs';
 import { createLimiter, mapLimit } from './lib/parallel.mjs';
 
 const COMMIT_MSG = 'security: remove injected malware [gitsentinel]';
 const FIX_BRANCHES = new Set(['main', 'master', 'develop', 'staging', 'development']);
+const FIX_MODES = new Set(['fix', 'fix-private', 'fix-public', 'fix-collab-private', 'fix-collab-public']);
+const RESUMPTION_VERSION = 1;
 
 export function selectBranches(branches, mode) {
-  if (mode !== 'fix') return branches;
+  if (!FIX_MODES.has(mode)) return branches;
   return branches.filter((branch) => FIX_BRANCHES.has(branch.name.toLowerCase()));
+}
+
+export function selectRepositories(repos, mode, login) {
+  if (mode === 'fix-private') return repos.filter((repo) => repo.private === true);
+  if (mode === 'fix-public') return repos.filter((repo) => repo.private === false);
+  if (mode === 'fix-collab-private' || mode === 'fix-collab-public') {
+    if (typeof login !== 'string' || !login.trim()) {
+      throw new Error('GitHub account login is required for collaborator fix modes');
+    }
+    const visibility = mode === 'fix-collab-private';
+    const account = login.toLowerCase();
+    return repos.filter((repo) => (
+      repo.private === visibility
+      && repo.owner?.login?.toLowerCase() !== account
+      && repo.permissions?.push === true
+    ));
+  }
+  return repos;
+}
+
+function createResumptionScope(login) {
+  return {
+    mode: MODE,
+    login: login.toLowerCase(),
+    repository: SELF,
+    exclude: [...EXCLUDE].sort(),
+    extra: EXTRA.map((name) => name.toLowerCase()).sort(),
+    decodeDepth: process.env.SENTINEL_DECODE_DEPTH ?? 'default',
+    scannerVersion: SIG_VERSION,
+  };
+}
+
+function getResumptionLogPath(scope) {
+  const hash = createHash('sha256').update(JSON.stringify(scope)).digest('hex').slice(0, 20);
+  return path.join('scan-logs', 'resumptions', `${hash}.jsonl`);
+}
+
+export function loadResumptionLog(logPath, scope) {
+  const completed = new Map();
+  if (!fs.existsSync(logPath)) {
+    fs.mkdirSync(path.dirname(logPath), { recursive: true });
+    fs.writeFileSync(logPath, `${JSON.stringify({
+      type: 'header',
+      version: RESUMPTION_VERSION,
+      scope,
+      createdAt: new Date().toISOString(),
+    })}\n`);
+    return { completed, existed: false };
+  }
+
+  const contents = fs.readFileSync(logPath, 'utf8');
+  const lines = contents.split('\n');
+  if (contents && !contents.endsWith('\n')) {
+    lines.pop();
+    fs.writeFileSync(logPath, `${lines.join('\n')}\n`);
+    console.error(`Ignoring incomplete final event in resumption log ${logPath}`);
+  }
+  if (!lines[0]) throw new Error(`Resumption log ${logPath} is missing its header`);
+
+  let header;
+  try {
+    header = JSON.parse(lines[0]);
+  } catch (error) {
+    throw new Error(`Invalid header in resumption log ${logPath}: ${error.message}`);
+  }
+  if (
+    header.type !== 'header'
+    || header.version !== RESUMPTION_VERSION
+    || JSON.stringify(header.scope) !== JSON.stringify(scope)
+  ) {
+    throw new Error(`Resumption log ${logPath} does not match the current scan scope`);
+  }
+
+  for (const [index, line] of lines.slice(1).entries()) {
+    if (!line) continue;
+    let event;
+    try {
+      event = JSON.parse(line);
+    } catch (error) {
+      throw new Error(`Invalid event at line ${index + 2} in resumption log ${logPath}: ${error.message}`);
+    }
+    if (event.type === 'completed') {
+      if (
+        typeof event.repo !== 'string'
+        || typeof event.branch !== 'string'
+        || typeof event.sha !== 'string'
+      ) {
+        throw new Error(`Invalid completed-branch event at line ${index + 2} in ${logPath}`);
+      }
+      completed.set(JSON.stringify([event.repo, event.branch]), event.sha);
+    } else if (!['started', 'resumed', 'paused'].includes(event.type)) {
+      throw new Error(`Unknown event at line ${index + 2} in resumption log ${logPath}`);
+    }
+  }
+  return { completed, existed: true };
+}
+
+export function appendResumptionEvent(logPath, event) {
+  fs.appendFileSync(logPath, `${JSON.stringify(event)}\n`);
 }
 
 export function formatTextReport(report) {
@@ -28,8 +130,10 @@ export function formatTextReport(report) {
     `Mode: ${report.mode}`,
     `Repositories scanned: ${report.repos}`,
     `Branches scanned: ${report.branches}`,
+    `Branches resumed: ${report.resumed ?? 0}`,
     `Unchanged branches skipped: ${report.skipped}`,
     `Scan incomplete: ${report.incomplete ? 'yes' : 'no'}`,
+    ...(report.resumable ? [`Resumption checkpoint: ${report.resumptionLogPath}`] : []),
     `High findings fixed: ${report.resolvedHigh ?? 0}`,
     `High findings unresolved: ${report.unresolvedHigh ?? 0}`,
     ...(report.incompleteReasons?.length
@@ -39,6 +143,7 @@ export function formatTextReport(report) {
     ...(report.errors?.length
       ? ['Errors:', ...report.errors.map((error) => `- ${error.phase}: ${error.message} (details: ${error.logPath})`)]
       : []),
+    ...(report.largeFilesLogPath ? [`Oversized files for manual fixing: ${report.largeFilesLogPath}`] : []),
     '',
     `Findings (${report.findings.length}):`,
   ];
@@ -71,6 +176,26 @@ function saveTextReport(report) {
   fs.mkdirSync(dir, { recursive: true });
   const timestamp = report.startedAt.replace(/[:.]/g, '-');
   fs.writeFileSync(path.join(dir, `${timestamp}.txt`), formatTextReport(report));
+}
+
+export function saveLargeFilesLog(report, logRoot = 'scan-logs') {
+  const findings = report.findings.filter((finding) => finding.kind === 'file-too-large');
+  if (!findings.length) return null;
+
+  const dir = path.join(logRoot, 'large-files');
+  fs.mkdirSync(dir, { recursive: true });
+  const timestamp = report.startedAt.replace(/[:.]/g, '-');
+  const logPath = path.join(dir, `${timestamp}.txt`);
+  const lines = [
+    'GitSentinel files too large to scan (manual fixing required)',
+    `Started (UTC): ${report.startedAt}`,
+    `Mode: ${report.mode}`,
+    '',
+    ...findings.map((finding) => `- ${finding.repo}@${finding.branch}: ${finding.path} (${finding.detail})`),
+    '',
+  ];
+  fs.writeFileSync(logPath, lines.join('\n'));
+  return logPath;
 }
 
 function saveErrorLog(error, phase) {
@@ -237,6 +362,9 @@ async function main() {
     skipped: 0,
     incomplete: false,
     incompleteReasons: [],
+    resumed: 0,
+    resumable: false,
+    budgetLimited: false,
     resolvedHigh: 0,
     unresolvedHigh: 0,
     findings: [],
@@ -245,13 +373,48 @@ async function main() {
   };
 
   let phase = 'startup';
+  let resumptionScope;
+  let resumptionLogPath;
+  let resumptionReady = false;
+  let scanCompleted = false;
+  let completedBranches = new Map();
+  const recordCompletedBranch = (repo, branch, sha) => {
+    appendResumptionEvent(resumptionLogPath, {
+      type: 'completed',
+      repo,
+      branch,
+      sha,
+      at: new Date().toISOString(),
+    });
+    const key = JSON.stringify([repo, branch]);
+    completedBranches.delete(key);
+    completedBranches.set(key, sha);
+  };
+
   try {
     if (!TOKEN) throw new Error('SENTINEL_PAT is not set');
 
     phase = 'authentication';
     const me = await gh('/user');
     if (me.status !== 200) throw new Error(`GitHub authentication failed (${me.status})`);
-    console.log(`Authenticated as ${me.data?.login} | mode=${MODE}`);
+    const login = me.data?.login;
+    if (typeof login !== 'string' || !login.trim()) {
+      throw new Error('GitHub authentication response did not include the account login');
+    }
+    console.log(`Authenticated as ${login} | mode=${MODE}`);
+    resumptionScope = createResumptionScope(login);
+    resumptionLogPath = getResumptionLogPath(resumptionScope);
+    const previousResumption = loadResumptionLog(resumptionLogPath, resumptionScope);
+    completedBranches = previousResumption.completed;
+    resumptionReady = true;
+    appendResumptionEvent(resumptionLogPath, {
+      type: previousResumption.existed ? 'resumed' : 'started',
+      at: new Date().toISOString(),
+      completedBranches: completedBranches.size,
+    });
+    if (previousResumption.existed) {
+      console.log(`Resuming ${completedBranches.size} completed branch(es) from ${resumptionLogPath}`);
+    }
 
     phase = 'repository discovery';
     let repos = await paged('/user/repos?affiliation=owner,collaborator,organization_member&visibility=all&sort=pushed');
@@ -262,7 +425,7 @@ async function main() {
       if (r.status === 200) repos.push(r.data);
       else throw new Error(`Could not load extra repository ${name} (${r.status})`);
     }
-    repos = repos.filter((r) => {
+    repos = selectRepositories(repos, MODE, login).filter((r) => {
       const n = r.full_name.toLowerCase();
       return n !== SELF && !EXCLUDE.includes(n) && !EXCLUDE.includes(r.owner.login.toLowerCase());
     });
@@ -280,7 +443,16 @@ async function main() {
         if (br.name.startsWith('sentinel/')) return;
         report.branches++;
         const key = `${full}#${br.name}`;
-        if (state.heads[key] === br.commit.sha) { report.skipped++; return; }
+        const resumeKey = JSON.stringify([full, br.name]);
+        if (completedBranches.get(resumeKey) === br.commit.sha) {
+          report.resumed++;
+          return;
+        }
+        if (state.heads[key] === br.commit.sha) {
+          report.skipped++;
+          recordCompletedBranch(full, br.name, br.commit.sha);
+          return;
+        }
 
         const commit = await gh(`/repos/${full}/git/commits/${br.commit.sha}`);
         if (commit.status !== 200) throw new Error(`Could not read commit ${br.commit.sha} (${commit.status})`);
@@ -310,7 +482,11 @@ async function main() {
           report.incompleteReasons.push(...res.incompleteReasons.map((reason) => `${full}@${br.name}: ${reason}`));
         }
 
-        if (!res.findings.length) { state.heads[key] = br.commit.sha; return; }
+        if (!res.findings.length) {
+          state.heads[key] = br.commit.sha;
+          recordCompletedBranch(full, br.name, br.commit.sha);
+          return;
+        }
 
         for (const f of res.findings) report.findings.push({ repo: full, branch: br.name, ...f });
         const high = res.findings.some((f) => f.severity === 'high');
@@ -319,14 +495,25 @@ async function main() {
           console.log(`  -> ${finding.path}: ${finding.detail}`);
         }
 
-        if (!high && !res.fixes.length && !res.incomplete) { state.heads[key] = br.commit.sha; return; }
-        if (!res.fixes.length) return;
-        if (!canFix) { report.actions.push({ repo: full, branch: br.name, result: 'report only (mode or permissions)' }); return; }
+        if (!high && !res.fixes.length && !res.incomplete) {
+          state.heads[key] = br.commit.sha;
+          recordCompletedBranch(full, br.name, br.commit.sha);
+          return;
+        }
+        if (!res.fixes.length) {
+          recordCompletedBranch(full, br.name, br.commit.sha);
+          return;
+        }
+        if (!canFix) {
+          report.actions.push({ repo: full, branch: br.name, result: 'report only (mode or permissions)' });
+          recordCompletedBranch(full, br.name, br.commit.sha);
+          return;
+        }
 
         try {
           const commitSha = await commitFixes(full, br.commit.sha, treeSha, res.fixes);
           let result;
-          if ((MODE === 'fix' || MODE === 'fix-all') && !br.protected) {
+          if ((FIX_MODES.has(MODE) || MODE === 'fix-all') && !br.protected) {
             const u = await gh(`/repos/${full}/git/refs/heads/${encodeURI(br.name)}`, { method: 'PATCH', body: { sha: commitSha, force: false } });
             result = u.status === 200 ? 'fixed in place' : await openFixPR(full, br.name, br.commit.sha, commitSha, res.findings);
             if (u.status === 200) state.heads[key] = commitSha;
@@ -344,18 +531,47 @@ async function main() {
           if (e instanceof BudgetError) throw e;
           report.actions.push({ repo: full, branch: br.name, result: `fix failed: ${e.message}` });
         }
+        recordCompletedBranch(full, br.name, state.heads[key] || br.commit.sha);
       });
     });
+    scanCompleted = true;
   } catch (e) {
     report.incomplete = true;
+    report.budgetLimited = e instanceof BudgetError;
     const message = e instanceof Error ? e.message : String(e);
     const logPath = saveErrorLog(e, phase);
     report.errors.push({ phase, message, logPath });
     report.incompleteReasons.push(`${phase}: ${message}`);
     console.error(`GitSentinel error during ${phase}: ${message}. Details: ${logPath}`);
+    if (resumptionReady) {
+      try {
+        const lastCompleted = [...completedBranches.entries()].at(-1);
+        const lastScanned = lastCompleted
+          ? {
+            repo: JSON.parse(lastCompleted[0])[0],
+            branch: JSON.parse(lastCompleted[0])[1],
+            sha: lastCompleted[1],
+          }
+          : null;
+        appendResumptionEvent(resumptionLogPath, {
+          type: 'paused',
+          at: new Date().toISOString(),
+          reason: message,
+          lastScanned,
+        });
+        report.resumable = true;
+        report.resumptionLogPath = resumptionLogPath;
+      } catch (checkpointError) {
+        const checkpointMessage = checkpointError instanceof Error ? checkpointError.message : String(checkpointError);
+        report.incompleteReasons.push(`could not save resumption checkpoint: ${checkpointMessage}`);
+        console.error(`Could not save resumption checkpoint: ${checkpointMessage}`);
+      }
+    }
   } finally {
     saveState(state);
   }
+
+  if (scanCompleted && resumptionReady) fs.rmSync(resumptionLogPath, { force: true });
 
   report.incompleteReasons = [...new Set(report.incompleteReasons)];
   const fixedPaths = new Set(report.actions
@@ -370,20 +586,24 @@ async function main() {
   report.unresolvedHigh = unresolvedHigh.length;
 
   report.finishedAt = new Date().toISOString();
+  report.largeFilesLogPath = saveLargeFilesLog(report) ?? undefined;
   fs.writeFileSync('report.json', JSON.stringify(report, null, 2));
   saveTextReport(report);
 
-  const statusHeading = report.incomplete
-    ? '⚠️ scan incomplete'
-    : report.unresolvedHigh
-      ? '🚨 unresolved findings'
-      : high.length
-        ? '✅ findings remediated'
-        : '✅ clean';
+  const statusHeading = report.resumable
+    ? '⏸️ scan paused (resumable)'
+    : report.incomplete
+      ? '⚠️ scan incomplete'
+      : report.unresolvedHigh
+        ? '🚨 unresolved findings'
+        : high.length
+          ? '✅ findings remediated'
+          : '✅ clean';
   const md = [
     `## GitSentinel: ${statusHeading}`,
-    `Mode \`${MODE}\` · ${report.repos} repos · ${report.branches} branches (${report.skipped} unchanged)`,
+    `Mode \`${MODE}\` · ${report.repos} repos · ${report.branches} branches (${report.resumed} resumed, ${report.skipped} unchanged)`,
     `High findings: ${high.length} · fixed in place: ${report.resolvedHigh} · unresolved: ${report.unresolvedHigh}`,
+    ...(report.resumable ? [`Resumption checkpoint: ${report.resumptionLogPath}`] : []),
     ...(report.incompleteReasons.length ? [`Incomplete reasons: ${report.incompleteReasons.join('; ')}`] : []),
     ...(report.errors.length ? [`Error logs: ${report.errors.map((error) => error.logPath).join(', ')}`] : []),
     '',
@@ -398,8 +618,10 @@ async function main() {
   console.log(md);
 
   const failureReasons = [];
-  if (report.unresolvedHigh) failureReasons.push(`${report.unresolvedHigh} high-severity finding(s) remain unresolved`);
-  if (report.incomplete) {
+  if (report.unresolvedHigh && !report.budgetLimited) {
+    failureReasons.push(`${report.unresolvedHigh} high-severity finding(s) remain unresolved`);
+  }
+  if (report.incomplete && (!report.budgetLimited || !report.resumable)) {
     failureReasons.push(`scan incomplete${report.incompleteReasons.length ? `: ${report.incompleteReasons.join('; ')}` : ''}`);
   }
   if (failureReasons.length) {

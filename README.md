@@ -4,7 +4,14 @@ GitSentinel scans repositories and branches visible to `SENTINEL_PAT`. Each comp
 scan creates a plain-text report in `scan-logs/`, named with its UTC start date and
 time. The report lists findings with repository, branch, and file path, plus the
 result of any cleanup action (for example, a direct fix, an opened pull request, or
-a failure).
+a failure). Files too large to scan are listed in a dated
+`scan-logs/large-files/` log for manual fixing; the log is included in the run artifact
+and committed with the scan logs.
+If GitHub's API request budget is exhausted, completed repository/branch work is
+checkpointed in `scan-logs/resumptions/` with the selected mode and scan scope. A later
+run with the same scope skips completed branches and continues; a fully completed scan
+removes its checkpoint. API-budget pauses are reported as resumable and do not fail the
+workflow when the checkpoint is saved.
 
 The scanner checks tracked JavaScript and TypeScript files, extensionless `init`
 files, `package.json`, `.env`, and common root configuration files (including
@@ -43,8 +50,14 @@ API requests remain separately rate-limited.
 The GitHub Actions workflow defaults to `fix`, including scheduled runs. This mode
 checks `main`, `master`, `develop`, `staging`, and `development`, committing fixes
 directly when possible and opening a pull request for protected branches. Choose
-`fix-all` to apply the same behavior across every branch, `pr` to open pull requests
-for fixes on every branch, or `report` for read-only scanning across every branch.
+`fix-private` or `fix-public` to limit that behavior to private or public repositories,
+respectively, while keeping the same branch set. Choose `fix-all` to apply the same
+behavior across every branch, `pr` to open pull requests for fixes on every branch, or
+`report` for read-only scanning across every branch.
+`fix-collab-private` and `fix-collab-public` apply fixes to private or public
+repositories owned by someone else that the authenticated account can push to,
+including organization and collaborator repositories; they use the same common
+branch set.
 The workflow also commits each new report to the checked-out branch and needs
 `contents: write` permission. The scan uses the `SENTINEL_PAT` repository secret;
 `SENTINEL_MODE` can override the workflow default.
