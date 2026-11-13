@@ -6,7 +6,6 @@ import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
 const MAX_GIT_OUTPUT_BYTES = 8 * 1024 * 1024;
-const MAX_TREE_RECORD_BYTES = 1024 * 1024;
 
 function createRemoteUrl(repository) {
   const [owner, name, ...extra] = repository.split('/');
@@ -133,7 +132,7 @@ class GitBlobBatchReader {
   }
 }
 
-/** Fetches shallow branch snapshots and reads Git objects without REST blob/tree calls. */
+/** Fetches shallow branch snapshots and reads their blob contents locally. */
 export class GitRepositoryReader {
   constructor({
     token,
@@ -201,7 +200,7 @@ export class GitRepositoryReader {
       this.blobReader = new GitBlobBatchReader(
         this.gitExecutable,
         this.gitDirectory,
-        this.gitEnvironment(),
+        this.gitEnvironment(true),
         this.repository,
       );
     } catch (error) {
@@ -214,53 +213,12 @@ export class GitRepositoryReader {
     return (await this.runGit(['rev-parse', `${commitSha}^{tree}`])).toString('utf8').trim();
   }
 
-  async loadTreeData(treeSha) {
-    const entries = [];
-    let pending = Buffer.alloc(0);
-    const parseRecord = (record) => {
-      const separator = record.indexOf(0x09);
-      if (separator < 0) throw new Error(`Invalid Git tree entry in ${this.repository}`);
-      const [mode, type, sha, rawSize] = record
-        .subarray(0, separator)
-        .toString('ascii')
-        .trim()
-        .split(/\s+/);
-      if (!mode || !type || !sha) throw new Error(`Invalid Git tree entry in ${this.repository}`);
-
-      const entry = {
-        path: record.subarray(separator + 1).toString('utf8'),
-        mode,
-        type,
-        sha,
-      };
-      if (type === 'blob') {
-        if (rawSize === '-') {
-          entry.size = this.maxBlobBytes + 1;
-          this.omittedBlobShas.add(sha);
-        } else {
-          entry.size = Number(rawSize);
-          if (!Number.isSafeInteger(entry.size) || entry.size < 0) {
-            throw new Error(`Invalid blob size for ${entry.path} in ${this.repository}`);
-          }
-        }
+  markLargeBlobs(entries) {
+    for (const entry of entries) {
+      if (entry.type === 'blob' && entry.size > this.maxBlobBytes) {
+        this.omittedBlobShas.add(entry.sha);
       }
-      entries.push(entry);
-    };
-
-    await this.runGitStream(['ls-tree', '-r', '-l', '-z', treeSha], (chunk) => {
-      pending = Buffer.concat([pending, chunk]);
-      let end = pending.indexOf(0);
-      while (end >= 0) {
-        parseRecord(pending.subarray(0, end));
-        pending = pending.subarray(end + 1);
-        end = pending.indexOf(0);
-      }
-      if (pending.length > MAX_TREE_RECORD_BYTES) {
-        throw new Error(`Git tree entry is too large in ${this.repository}`);
-      }
-    });
-    if (pending.length) throw new Error(`Incomplete Git tree output for ${this.repository}`);
-    return { tree: entries };
+    }
   }
 
   createBlobFetcher() {
@@ -294,48 +252,6 @@ export class GitRepositoryReader {
       const detail = error.stderr?.toString('utf8').trim() || error.message;
       throw new Error(`Git command failed for ${this.repository}: ${detail}`, { cause: error });
     }
-  }
-
-  async runGitStream(args, onData) {
-    if (!this.gitDirectory) throw new Error(`Git repository is not prepared for ${this.repository}`);
-    await new Promise((resolve, reject) => {
-      const child = spawn(
-        this.gitExecutable,
-        ['-c', 'credential.helper=', '--git-dir', this.gitDirectory, ...args],
-        { env: this.gitEnvironment(), stdio: ['ignore', 'pipe', 'pipe'] },
-      );
-      let stderr = '';
-      let parseError;
-      child.stdout.on('data', (chunk) => {
-        if (parseError) return;
-        try {
-          onData(chunk);
-        } catch (error) {
-          parseError = error;
-          child.kill();
-        }
-      });
-      child.stderr.on('data', (chunk) => {
-        if (stderr.length < MAX_GIT_OUTPUT_BYTES) {
-          stderr += chunk.toString('utf8').slice(0, MAX_GIT_OUTPUT_BYTES - stderr.length);
-        }
-      });
-      child.on('error', reject);
-      child.on('close', (code, signal) => {
-        if (parseError) {
-          reject(parseError);
-        } else if (code !== 0) {
-          const detail = stderr.trim();
-          reject(new Error(
-            detail
-              ? `Git ls-tree failed for ${this.repository}: ${detail}`
-              : `Git ls-tree exited with ${code ?? signal} for ${this.repository}`,
-          ));
-        } else {
-          resolve();
-        }
-      });
-    });
   }
 
   gitEnvironment(authenticate = false) {

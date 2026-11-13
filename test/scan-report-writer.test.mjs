@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { MAX_FILE_BYTES } from '../src/scanning/scan-constants.mjs';
 import {
+  ScanReportWriter,
   formatTextReport,
   saveLargeFilesLog,
 } from '../src/reporting/scan-report-writer.mjs';
@@ -86,4 +87,42 @@ test('formats resumable scan status, errors, and applied fixes', () => {
   assert.match(report, /rate limit budget exhausted/);
   assert.match(report, /Error logs: scan-logs\/errors\//);
   assert.match(report, /changed: init, package\.json/);
+});
+
+test('saves oversized file paths in the dated large-files log and report', () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'gitsentinel-saved-large-files-'));
+  const logRoot = path.join(directory, 'scan-logs');
+  const jsonPath = path.join(directory, 'report.json');
+  const report = {
+    startedAt: '2026-11-13T07:15:00.000Z',
+    mode: 'fix',
+    findings: [{
+      repo: 'owner/repo',
+      branch: 'main',
+      path: 'assets/archive.bin',
+      kind: 'file-too-large',
+      severity: 'medium',
+      detail: `not scanned: exceeds ${MAX_FILE_BYTES} bytes`,
+    }],
+    actions: [],
+  };
+  const writer = new ScanReportWriter({
+    logRoot,
+    jsonPath,
+    stepSummaryPath: null,
+    logger: { log() {} },
+  });
+
+  try {
+    writer.saveReport(report);
+
+    assert.equal(
+      report.largeFilesLogPath,
+      path.join(logRoot, 'large-files', '2026-11-13T07-15-00-000Z.txt'),
+    );
+    assert.ok(readFileSync(report.largeFilesLogPath, 'utf8').includes('owner/repo@main: assets/archive.bin'));
+    assert.equal(JSON.parse(readFileSync(jsonPath, 'utf8')).largeFilesLogPath, report.largeFilesLogPath);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

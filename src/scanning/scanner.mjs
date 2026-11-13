@@ -95,8 +95,7 @@ export async function analyzeEntries(entries, fetchText, clean = new Set()) {
   let incomplete = false;
   const incompleteReasons = [];
 
-  const candidates = blobs.filter(isCandidate);
-  for (const entry of candidates) {
+  for (const entry of blobs) {
     if ((entry.size ?? 0) > MAX_FILE_BYTES) {
       add(entry.path, 'file-too-large', 'medium', `not scanned: exceeds ${MAX_FILE_BYTES} bytes`);
       incomplete = true;
@@ -104,6 +103,7 @@ export async function analyzeEntries(entries, fetchText, clean = new Set()) {
     }
   }
 
+  const candidates = blobs.filter(isCandidate);
   const scanEntries = candidates.filter((entry) => (entry.size ?? 0) <= MAX_FILE_BYTES);
   const fetchable = [...new Map(
     scanEntries

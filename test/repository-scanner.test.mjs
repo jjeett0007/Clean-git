@@ -18,13 +18,12 @@ test('scans a fixable branch and uses its advertised head SHA for the fix commit
     createBlobFetcher() {
       return async () => '';
     },
+    markLargeBlobs(entries) {
+      readerEvents.push(['mark-large', entries.length]);
+    },
     async getCommitTreeSha(sha) {
       assert.equal(sha, 'branch-head');
       return 'tree-sha';
-    },
-    async loadTreeData(sha) {
-      assert.equal(sha, 'tree-sha');
-      return { tree: [] };
     },
     async close() {
       readerEvents.push(['close']);
@@ -34,6 +33,10 @@ test('scans a fixable branch and uses its advertised head SHA for the fix commit
     async getAllPages(resource) {
       assert.equal(resource, '/repos/owner/repo/branches');
       return [branch];
+    },
+    async loadTreeData(sha) {
+      assert.equal(sha, 'tree-sha');
+      return { tree: [] };
     },
     async request(resource, options) {
       requests.push({ resource, options });
@@ -89,7 +92,7 @@ test('scans a fixable branch and uses its advertised head SHA for the fix commit
   assert.equal(state.heads['owner/repo#main'], 'fixed-commit');
   assert.equal(report.actions[0].result, 'fixed in place');
   assert.equal(report.findings[0].repo, 'owner/repo');
-  assert.deepEqual(readerEvents, [['prepare', ['main']], ['close']]);
+  assert.deepEqual(readerEvents, [['prepare', ['main']], ['mark-large', 0], ['close']]);
   assert.ok(requests.some(({ resource, options }) => (
     resource === '/repos/owner/repo/git/refs/heads/main' && options.method === 'PATCH'
   )));
@@ -115,11 +118,9 @@ test('fix-all bulk fetches every branch rather than only the common fix branches
     createBlobFetcher() {
       return async () => '';
     },
+    markLargeBlobs() {},
     async getCommitTreeSha(sha) {
       return `${sha}-tree`;
-    },
-    async loadTreeData() {
-      return { tree: [] };
     },
     async close() {},
   };
@@ -128,6 +129,9 @@ test('fix-all bulk fetches every branch rather than only the common fix branches
     apiClient: {
       async getAllPages() {
         return branches;
+      },
+      async loadTreeData() {
+        return { tree: [] };
       },
       async request() {
         throw new Error('an empty scan must not write to GitHub');

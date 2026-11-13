@@ -139,7 +139,8 @@ export class RepositoryScanner {
     let resultPromise = treeCache.get(treeSha);
     if (!resultPromise) {
       resultPromise = (async () => {
-        const tree = await reader.loadTreeData(treeSha, repository, branch);
+        const tree = await this.apiClient.loadTreeData(treeSha, repository, branch);
+        reader.markLargeBlobs(tree.tree);
         const result = await this.analyzeEntries(tree.tree, fetchText, this.state.clean);
         if (tree.truncated) {
           result.findings.push({

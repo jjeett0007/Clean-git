@@ -81,4 +81,13 @@ export class GitHubApiClient {
     }
     return results;
   }
+
+  loadTreeData(treeSha, repository, branch) {
+    return loadTreeData(
+      treeSha,
+      repository,
+      branch,
+      (sha) => this.request(`/repos/${repository}/git/trees/${sha}?recursive=1`),
+    );
+  }
 }

@@ -12,7 +12,7 @@ function runGit(directory, args) {
   return execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
 }
 
-test('reads shallow-fetched Git trees and identifies oversized blobs', async () => {
+test('reads shallow-fetched Git blobs and skips blobs marked oversized', async () => {
   const root = mkdtempSync(path.join(tmpdir(), 'gitsentinel-git-reader-'));
   const workingDirectory = path.join(root, 'working');
   const remoteDirectory = path.join(root, 'remote.git');
@@ -30,6 +30,9 @@ test('reads shallow-fetched Git trees and identifies oversized blobs', async () 
   runGit(workingDirectory, ['add', '.']);
   runGit(workingDirectory, ['commit', '--quiet', '-m', 'fixture']);
   const headSha = runGit(workingDirectory, ['rev-parse', 'HEAD']);
+  const safeSha = runGit(workingDirectory, ['rev-parse', 'HEAD:src/safe.js']);
+  const secondSha = runGit(workingDirectory, ['rev-parse', 'HEAD:src/second.ts']);
+  const largeSha = runGit(workingDirectory, ['rev-parse', 'HEAD:src/large.js']);
 
   execFileSync('git', ['clone', '--quiet', '--bare', workingDirectory, remoteDirectory]);
   execFileSync('git', ['--git-dir', remoteDirectory, 'config', 'uploadpack.allowFilter', 'true']);
@@ -42,24 +45,15 @@ test('reads shallow-fetched Git trees and identifies oversized blobs', async () 
 
   try {
     await reader.prepare([{ name: 'main', commit: { sha: headSha } }]);
-    const treeSha = await reader.getCommitTreeSha(headSha);
-    const tree = await reader.loadTreeData(treeSha);
-    const safeEntry = tree.tree.find((entry) => entry.path === 'src/safe.js');
-    const secondEntry = tree.tree.find((entry) => entry.path === 'src/second.ts');
-    const largeEntry = tree.tree.find((entry) => entry.path === 'src/large.js');
+    assert.ok(await reader.getCommitTreeSha(headSha));
+    reader.markLargeBlobs([{ type: 'blob', sha: largeSha, size: TEST_BLOB_LIMIT + 1 }]);
     const fetchText = reader.createBlobFetcher();
 
-    assert.ok(safeEntry);
-    assert.ok(secondEntry);
-    assert.ok(largeEntry);
-    assert.equal(largeEntry.size, TEST_BLOB_LIMIT + 1);
-    assert.deepEqual(await Promise.all([fetchText(safeEntry.sha), fetchText(secondEntry.sha)]), [
+    assert.deepEqual(await Promise.all([fetchText(safeSha), fetchText(secondSha)]), [
       'const safe = true;\n',
       'export const second = 2;\n',
     ]);
-    if (reader.omittedBlobShas.has(largeEntry.sha)) {
-      assert.equal(await fetchText(largeEntry.sha), null);
-    }
+    assert.equal(await fetchText(largeSha), null);
   } finally {
     await reader.close();
     rmSync(root, { recursive: true, force: true });
