@@ -1,0 +1,447 @@
+GitSentinel scan report
+Started (UTC): 2026-11-13T00:02:28.388Z
+Finished (UTC): 2026-11-13T00:04:27.229Z
+Mode: fix
+Repositories scanned: 34
+Branches scanned: 44
+Unchanged branches skipped: 0
+Scan incomplete: yes
+High findings fixed: 10
+High findings unresolved: 2
+Incomplete reasons:
+- jjeett0007/worldmonitor@main: public/pro/assets/index-k66dEz6-.js exceeds 400000 bytes
+- jjeett0007/worldmonitor@main: scripts/ais-relay.cjs exceeds 400000 bytes
+- jjeett0007/worldmonitor@main: scripts/seed-forecasts.mjs exceeds 400000 bytes
+- repository and branch scanning: GitHub API request budget exhausted (remaining: 45, in flight: 7, reserve: 40)
+Error logs: scan-logs/errors/2026-11-13T00-04-27-228Z.txt
+Errors:
+- repository and branch scanning: GitHub API request budget exhausted (remaining: 45, in flight: 7, reserve: 40) (details: scan-logs/errors/2026-11-13T00-04-27-228Z.txt)
+
+Findings (141):
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@master: src/components/ParticipantProfileSidebar.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@master: src/components/ParticipantProfileSidebar.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/adminSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/b2bAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/b2cAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/adminSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/b2bAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/b2cAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/pixel-perfect-login@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/pixel-perfect-login@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/pixel-perfect-login@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/pixel-perfect-login@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/plugins/auto-complete-plugin.tsx
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/plugins/auto-complete-plugin.tsx
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/countryPacks.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/countryPacks.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/prompts.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/prompts.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-admin@staging: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] mexzzy/1m_for_1t_landing@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] Merchro-Inc/merchro-admin@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/wonder-kiddies@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] mexzzy/influencer-haven@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/wonderkiddies-backend@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [MEDIUM] jjeett0007/wonderkiddies-backend@main: route/v1/admin.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/index-k66dEz6-.js
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/ais-relay.cjs
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/seed-forecasts.mjs
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] jjeett0007/worldmonitor@main: api/_crypto.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: api/cache-purge.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: convex/http.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: convex/notificationChannels.ts
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/worldmonitor@main: public/mapbox-gl-rtl-text.min.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/worldmonitor@main: public/mapbox-gl-rtl-text.min.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/worldmonitor@main: public/mapbox-gl-rtl-text.min.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/worldmonitor@main: public/mapbox-gl-rtl-text.min.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ar-BHa0nEOe.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ar-BHa0nEOe.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/bg-Ci69To5a.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/bg-Ci69To5a.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/cs-CqKhwIlR.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/cs-CqKhwIlR.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/de-B71p-f-t.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/de-B71p-f-t.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/el-DJwjBufy.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/el-DJwjBufy.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/es-aR_qLKIk.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/es-aR_qLKIk.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/fr-BrtwTv_R.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/fr-BrtwTv_R.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/it-DHbGtQXZ.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/it-DHbGtQXZ.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ja-D8-35S3Y.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ja-D8-35S3Y.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ko-otMG-p7A.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ko-otMG-p7A.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/nl-B3DRC8p4.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/nl-B3DRC8p4.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pl-DqoCbf3Z.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pl-DqoCbf3Z.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pt-CqDblfWm.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/pt-CqDblfWm.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ro-DaIMP80d.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ro-DaIMP80d.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ru-DN0TfVz-.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/ru-DN0TfVz-.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/sv-B8YGwHj7.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/sv-B8YGwHj7.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/th-Dx5iTAoX.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/th-Dx5iTAoX.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/tr-DqKzKEKV.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/tr-DqKzKEKV.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/vi-ByRwBJoF.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/vi-ByRwBJoF.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/zh-Cf0ddDO-.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: public/pro/assets/zh-Cf0ddDO-.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/_trade-parse-utils.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/seed-cyber-threats.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: scripts/seed-vpd-tracker.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: Function
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/cyber/v1/_shared.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/market/v1/stock-news-search.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/military/v1/_shared.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/military/v1/_shared.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: server/worldmonitor/news/v1/list-feed-digest.ts
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/worldmonitor@main: src-tauri/sidecar/local-api-server.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: src-tauri/sidecar/local-api-server.mjs
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/worldmonitor@main: src-tauri/sidecar/local-api-server.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: src/components/GlobeMap.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/worldmonitor@main: src/components/GlobeMap.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/worldmonitor@main: src/components/MapPopup.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: src/config/military.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: src/main.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: src/services/usni-fleet.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/chokepoint-transit-counter.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/csp-filter.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/flush-stale-refreshes.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/freight-indices.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/gulf-fdi-data.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/smart-poll-loop.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/worldmonitor@main: tests/transit-summaries.test.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/white-wave-site@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/wonderkiddies-admin@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/vanguard-landing-page@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/washstack-v1@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/ui-ux-pro-max-skill@main: cli/init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/viindo-api@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [MEDIUM] glory-realms-ministries/grm@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/grm@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/grm@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/grm@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] glory-realms-ministries/grm@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/grm@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/grm@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] glory-realms-ministries/grm@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/grm@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/grm@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/grm@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+
+Fixes and other actions:
+- jjeett0007/pixel-perfect-login@main: fixed in place (changed: init, package.json, postcss.config.js)
+- glory-realms-ministries/grm@main: fixed in place (changed: init, package.json, postcss.config.js)
