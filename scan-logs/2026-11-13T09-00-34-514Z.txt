@@ -1,0 +1,1100 @@
+GitSentinel scan report
+Started (UTC): 2026-11-13T09:00:34.514Z
+Finished (UTC): 2026-11-13T09:01:07.268Z
+Mode: fix-private
+Repositories scanned: 219
+Branches scanned: 263
+Branches resumed: 0
+Unchanged branches skipped: 98
+Scan incomplete: no
+High findings fixed: 7
+High findings unresolved: 36
+Oversized files for manual fixing: scan-logs/large-files/2026-11-13T09-00-34-514Z.txt
+
+Findings (361):
+- [MEDIUM] jjeett0007/agentos-backend@main: src/infrastructure/cache/RedisCacheService.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [MEDIUM] jjeett0007/agentos-backend@staging: src/infrastructure/cache/RedisCacheService.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [LOW] jjeett0007/baby-keeper@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/baby-keeper@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/baby-keeper@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/baby-keeper@main: src/pages/FamilyManagement.tsx
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/baby-keeper@main: src/pages/FamilyManagement.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/cinechat-api@main: src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/cinechat-api@main: src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/create-nodeapi-backend@main: template/typescript-with-prisma/src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/create-nodeapi-backend@main: template/typescript-with-prisma/src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/fundraiser-api@main: utils/disposableMailList.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/fundraiser-api@main: utils/disposableMailList.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/ihaven@main: controller/instagramOauth/index.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/ihaven@main: controller/instagramOauth/index.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/ihaven@main: controller/twitterOauth/loginTwitter.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/ihaven@main: controller/twitterOauth/loginTwitter.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Genesis-AI@main: src/docs/auth.swagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/fundraise-admin-dashboard@staging: components/editor/plugins/autocomplete-plugin.tsx
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/fundraise-admin-dashboard@staging: components/editor/plugins/autocomplete-plugin.tsx
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/fundraise-admin-dashboard@staging: components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/fundraise-admin-dashboard@staging: components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/GRM-Inventory@staging: app/departments/[department]/index.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/GRM-Inventory@staging: app/departments/[department]/index.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/GRM-Inventory@main: app/departments/[department]/index.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/GRM-Inventory@main: app/departments/[department]/index.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/giftbyiy@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/giftbyiy@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [MEDIUM] jjeett0007/glory@main: src/components/settings-dialog.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/glory@main: src/components/settings-dialog.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/glory@main: src/lib/theme-designer-files.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/Macphini-crm@main: src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Macphini-crm@main: src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/JandK@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1029-b6e345a333841a3a.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1029-b6e345a333841a3a.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1029-b6e345a333841a3a.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1241-3d6cb090415b2720.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1241-3d6cb090415b2720.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1255-aa50074201738b10.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1255-aa50074201738b10.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1321-8cfbc36b613ad48b.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1321-8cfbc36b613ad48b.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1727-cdcacbfb2b492b61.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/1727-cdcacbfb2b492b61.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2032-5f4ef0c0947214e8.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2032-5f4ef0c0947214e8.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2032-5f4ef0c0947214e8.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2117-2d0ae7148dc47cec.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2117-2d0ae7148dc47cec.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2117-2d0ae7148dc47cec.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2441-7540fdb425261419.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2441-7540fdb425261419.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2528-3c64349ad1f7f1ee.js
+  Kind: dense-hex-escapes
+  Details: long run of hexadecimal string escapes
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2528-3c64349ad1f7f1ee.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2528-3c64349ad1f7f1ee.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2528-3c64349ad1f7f1ee.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2528-3c64349ad1f7f1ee.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2619-2513e7c69c182d93.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2619-2513e7c69c182d93.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2896-3ff8ac1c2ba88dd9.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2896-3ff8ac1c2ba88dd9.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2eb36a3e-f9b7cd0b29f56da3.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/2eb36a3e-f9b7cd0b29f56da3.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/3306-25b46192ba52f25f.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/3306-25b46192ba52f25f.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/3526.6b2bb7c0d4ff3f19.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/3526.6b2bb7c0d4ff3f19.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/3526.6b2bb7c0d4ff3f19.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/3526.6b2bb7c0d4ff3f19.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/3660.6e680b3ff6702be4.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/3660.6e680b3ff6702be4.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/3660.6e680b3ff6702be4.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/4018-ad994cd530ffc914.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/4018-ad994cd530ffc914.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/4018-ad994cd530ffc914.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/4425-5854cc53db9b21b9.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/4425-5854cc53db9b21b9.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/4442.98982e3a4ede45de.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/4442.98982e3a4ede45de.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/5047-39653f0f60efb271.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/5047-39653f0f60efb271.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/5187-24009080db72baf0.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/5187-24009080db72baf0.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/5644-088084f0abd4c9c8.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/5644-088084f0abd4c9c8.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/602dbae6-f254e7ce80402659.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/602dbae6-f254e7ce80402659.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/6394-a0310fa9d9066aa0.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/6394-a0310fa9d9066aa0.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/660-673d1254a25a242c.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/660-673d1254a25a242c.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/681-bdf0b62b9f441c5f.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/681-bdf0b62b9f441c5f.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/6988-ef0a3ad1683482ce.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/6988-ef0a3ad1683482ce.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7106-e1209065f2ca51bd.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7106-e1209065f2ca51bd.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7314-7042a649c84fe8eb.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7314-7042a649c84fe8eb.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7387-3c7a90cde04791ab.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7387-3c7a90cde04791ab.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7569-626798474f731e33.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7569-626798474f731e33.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7635-43cc52c7c26cf607.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7635-43cc52c7c26cf607.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7733-f785c2a83a58edab.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/7733-f785c2a83a58edab.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/8334-675d934d8a8107f9.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/8334-675d934d8a8107f9.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/8720-a282034726088b78.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/8720-a282034726088b78.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9319-05fb28275a12cf14.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9319-05fb28275a12cf14.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9391-c50fae7a39eceae5.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9391-c50fae7a39eceae5.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9573-8c3092d6a0508f73.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9573-8c3092d6a0508f73.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9617-3fbb4011458871e3.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9617-3fbb4011458871e3.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9632.c51e4ba944ffdbc5.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9632.c51e4ba944ffdbc5.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9632.c51e4ba944ffdbc5.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9652-671fa96537bf3c3c.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9652-671fa96537bf3c3c.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/987-2e9419a0bb47b70d.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/987-2e9419a0bb47b70d.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9876-5b4e6f4d654bf7d3.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9876-5b4e6f4d654bf7d3.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9b0008ae.67a4fa7aa5cdb532.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9b0008ae.67a4fa7aa5cdb532.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9b0008ae.67a4fa7aa5cdb532.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: Function
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9b0008ae.67a4fa7aa5cdb532.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/9b0008ae.67a4fa7aa5cdb532.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(auth)/signin/[[...signin]]/page-09d2b142feffacfa.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(auth)/signin/[[...signin]]/page-09d2b142feffacfa.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/layout-0dcc78ff4338767b.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/layout-0dcc78ff4338767b.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/academic-calendar/page-1c52e889bf1d0ee4.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/academic-calendar/page-1c52e889bf1d0ee4.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/courses/[id]/page-d3536a2be6f2c9b4.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/courses/[id]/page-d3536a2be6f2c9b4.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/courses/page-3b958d76d6b2c592.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/courses/page-3b958d76d6b2c592.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/live-meeting/page-15f667e1f6a59366.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/live-meeting/page-15f667e1f6a59366.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/profile/[[...profile]]/page-2fcc9e7b503f4b1c.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/profile/[[...profile]]/page-2fcc9e7b503f4b1c.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/stream-meeting/page-2f9e422b88018b5d.js
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code; line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/stream-meeting/page-2f9e422b88018b5d.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/students/[id]/courses/[courseId]/page-fa227005b75aadde.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/students/[id]/courses/[courseId]/page-fa227005b75aadde.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/students/[id]/page-59f6f43bcb4f0da8.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/students/[id]/page-59f6f43bcb4f0da8.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/students/page-30cab4e7cca53957.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/teacher/students/page-30cab4e7cca53957.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/academic-calendar/page-68fc45854aa62de2.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/academic-calendar/page-68fc45854aa62de2.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/academic-calenders/page-a162bdb7f061b4c1.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/academic-calenders/page-a162bdb7f061b4c1.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/courses/[courseId]/chapters/[chapterId]/page-5dbf497b70fbbb62.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/courses/[courseId]/chapters/[chapterId]/page-5dbf497b70fbbb62.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/live-meeting/page-39b95513d12b3cb5.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/live-meeting/page-39b95513d12b3cb5.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/overview/page-94e5c0e240297a2b.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/overview/page-94e5c0e240297a2b.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/profile/[[...profile]]/page-3c17f55108114f10.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/profile/[[...profile]]/page-3c17f55108114f10.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/stream-meeting/page-e04c09b7b70daed4.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(dashboard)/user/stream-meeting/page-e04c09b7b70daed4.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(nondashboard)/checkout/page-d50ead39d4a1bebd.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(nondashboard)/checkout/page-d50ead39d4a1bebd.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(nondashboard)/landing/page-2f578d8099ff875d.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(nondashboard)/landing/page-2f578d8099ff875d.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(nondashboard)/search/page-b9e7ae25affd85c0.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/(nondashboard)/search/page-b9e7ae25affd85c0.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/_not-found/page-a243c54c3c8d5275.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/_not-found/page-a243c54c3c8d5275.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/layout-fc5f76a78a1b78fe.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/layout-fc5f76a78a1b78fe.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/page-09d2b142feffacfa.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/app/page-09d2b142feffacfa.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/b714f034-a166f6bb2f6a9fd4.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/b714f034-a166f6bb2f6a9fd4.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/ca377847.66568dd8faf3a03e.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/ca377847.66568dd8faf3a03e.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/d6a3c14e-1fcc7de576b93e4f.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/d6a3c14e-1fcc7de576b93e4f.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/d6a3c14e-1fcc7de576b93e4f.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/db1a86d7.e5577477d0a9f873.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/db1a86d7.e5577477d0a9f873.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/e487ab70-9c7661911edfe8f6.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/e487ab70-9c7661911edfe8f6.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/e55dabe5-6ac66d9b8721592e.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/e55dabe5-6ac66d9b8721592e.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/e55dabe5-6ac66d9b8721592e.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: Function
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/e55dabe5-6ac66d9b8721592e.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/e55dabe5-6ac66d9b8721592e.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/framework-d93195d129d95f5c.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/framework-d93195d129d95f5c.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/framework-d93195d129d95f5c.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/main-3f46fc840b2dfb53.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/main-3f46fc840b2dfb53.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/main-3f46fc840b2dfb53.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/polyfills-42372ed130431b0a.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/polyfills-42372ed130431b0a.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/polyfills-42372ed130431b0a.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: Function
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/polyfills-42372ed130431b0a.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/polyfills-42372ed130431b0a.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerDailyMotion.7ecb72ac89c3c11f.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerDailyMotion.7ecb72ac89c3c11f.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerFacebook.16537aae795cc95c.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerFacebook.16537aae795cc95c.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerFilePlayer.0bca569897ad13ae.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerFilePlayer.0bca569897ad13ae.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerMux.d7eeccb97a78c4ef.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerMux.d7eeccb97a78c4ef.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerPreview.fee6593cfaadb62f.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerPreview.fee6593cfaadb62f.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerSoundCloud.2d8e3ca55d30ebea.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerSoundCloud.2d8e3ca55d30ebea.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerStreamable.47a45850e3eb8444.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerStreamable.47a45850e3eb8444.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerTwitch.61beee417212568e.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerTwitch.61beee417212568e.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerVimeo.53a8fa0bdc7d99b9.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerVimeo.53a8fa0bdc7d99b9.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerWistia.7685b091fa10da75.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerWistia.7685b091fa10da75.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerYouTube.b45ae255df1854d6.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/reactPlayerYouTube.b45ae255df1854d6.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/webpack-171c371890faaa4d.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: Function
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/webpack-171c371890faaa4d.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/assets/_next/static/chunks/webpack-171c371890faaa4d.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/cloudflare-templates/images.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/cloudflare/images.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/middleware/handler.mjs
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/middleware/handler.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/middleware/handler.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: Function
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/middleware/handler.mjs
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/middleware/handler.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/server-functions/default/handler.mjs
+  Kind: dense-hex-escapes
+  Details: long run of hexadecimal string escapes
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/server-functions/default/handler.mjs
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/server-functions/default/handler.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/server-functions/default/handler.mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: Function
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/server-functions/default/handler.mjs
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/learning-frontend@master: .open-next/server-functions/default/handler.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/server-functions/default/index.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/server-functions/default/index.mjs
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/learning-frontend@master: .open-next/server-functions/default/index.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/teacher/courses/[id]/ChapterModal.tsx
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/teacher/live-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/teacher/live-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/teacher/stream-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/teacher/stream-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/user/courses/[courseId]/chapters/[chapterId]/page.tsx
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/user/live-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/user/live-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/user/stream-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/user/stream-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/contacttest@main: contact/node_modules/.cache/default-development/5.pack
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [LOW] jjeett0007/opulent-scroll-studio@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/pdf-text-buddy@main: .env
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/pdf-text-buddy@main: .env
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/pdf-text-buddy@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: src/widget/components/widget.tsx
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: src/widget/components/widget.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/resume_evaluator@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/soft-admin-panel@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/streaming@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/plugins/auto-complete-plugin.tsx
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/plugins/auto-complete-plugin.tsx
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/roma-intelligence-backend@staging: prisma/countries+states+cities.json
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/adminSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/b2bAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/b2cAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/roma-intelligence-backend@main: prisma/countries+states+cities.json
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/adminSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/b2bAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/b2cAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/wonderkiddies-backend@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [MEDIUM] jjeett0007/wonderkiddies-backend@main: route/v1/admin.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [LOW] jjeett0007/viindo-api@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [MEDIUM] jjeett0007/Portfolio@main: public/sw.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/Portfolio@main: public/sw.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] jjeett0007/Portfolio@main: public/sw.js
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [HIGH] jjeett0007/Portfolio@main: public/sw.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/white-wave-site@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/wonder-kiddies@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/washstack-v1@main: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/wonderkiddies-admin@master: init
+  Kind: suspicious-init
+  Details: extensionless "init" file, no known signature; review manually
+- [LOW] jjeett0007/roma-intelligence-b2c@main: app/(dashboard)/dashboard/project/[id]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-b2c@main: app/r/[status]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/solana@main: .devcontainer/setup.sh
+  Kind: shell-download-pipe
+  Details: shell script pipes a curl/wget response into a shell
+- [LOW] jjeett0007/email-api@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/email-api@main: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [MEDIUM] jjeett0007/llm_tts@main: checkpoints/ckpt_best.pt
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [MEDIUM] jjeett0007/llm_tts@main: checkpoints/ckpt_latest.pt
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [MEDIUM] jjeett0007/llm_tts@main: checkpoints/ckpt_narrative_backup.pt
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [MEDIUM] jjeett0007/african-mart@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/african-mart@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett0007/african-mart@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/african-mart@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/african-mart@main: .env
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://files.catbox.moe/lsc29d.js
+- [HIGH] jjeett0007/african-mart@main: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] jjeett0007/african-mart@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/african-mart@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/african-mart@main: package.json
+  Kind: init-hook
+  Details: script "build:tsc" runs `node init`
+- [HIGH] jjeett0007/african-mart@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [LOW] jjeett0007/african-mart@main: src/docs/buyers.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/african-mart@main: src/docs/vendorSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/african-mart@main: src/docs/vendorSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/african-mart@main: src/docs/walletSwagger.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/african-mart@main: src/docs/walletSwagger.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/african-mart@main: src/server.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] jjeett0007/african-mart@main: src/server.ts
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [LOW] jjeett0007/african-mart@main: test/helpers/mockData.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/african-mart@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/nodeforge-kit@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/@ai-sdk/gateway+[...].mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/@ai-sdk/gateway+[...].mjs
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/@tanstack/react-router+[...].mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/@tanstack/react-router+[...].mjs
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/@tanstack/react-router+[...].mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/ai-sdk__google.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/character-entities.mjs
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/character-entities.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/mdast-util-from-markdown+[...].mjs
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/mdast-util-from-markdown+[...].mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/mdast-util-to-hast+[...].mjs
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/mdast-util-to-hast+[...].mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/supabase__auth-js.mjs
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/supabase__auth-js.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/supabase__phoenix.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/supabase__realtime-js.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_libs/supabase__supabase-js.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/cinevibe-chat@main: .netlify/functions-internal/server/_ssr/server-a0ubZDrj.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/cinechat-tauri-app@master: src/lib/movie-server.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/cinechat-tauri-app@master: src/lib/movie-server.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/emerg-bot@main: src/widget/components/widget.tsx
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/emerg-bot@main: src/widget/components/widget.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/aria-vision@main: background/background.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/countryPacks.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/countryPacks.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/prompts.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/prompts.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/royal-admin@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/hush-v2@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/hush-v2@master: src/api-utils/comment/fetchComment.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/hush-v2@master: src/api-utils/comment/fetchComment.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/hush-v2@master: src/api-utils/feed/fetchFeed.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/hush-v2@master: src/api-utils/feed/fetchFeed.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/jarvis@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/jarvis@main: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+
+Fixes and other actions:
+- jjeett0007/african-mart@main: fixed in place (changed: init, .env, package.json, src/server.ts, .gitignore)
