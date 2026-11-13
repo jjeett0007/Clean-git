@@ -93,9 +93,13 @@ export class GitSentinelScanner {
       this.stateStore.save(state);
     }
 
-    if (scanCompleted && resumptionReady) {
-      this.resumptionStore.clearAll();
-      this.logger.log(`Cleared resumption checkpoints for all choices after ${this.config.mode} completed`);
+    if (scanCompleted && !report.incomplete) {
+      this.stateStore.clear();
+      this.logger.log('Cleared .sentinel-state after successful scan');
+      if (resumptionReady) {
+        this.resumptionStore.clearAll();
+        this.logger.log(`Cleared resumption checkpoints for all choices after ${this.config.mode} completed`);
+      }
     }
     const exitCode = this.finishReport(report);
     return { report, exitCode };

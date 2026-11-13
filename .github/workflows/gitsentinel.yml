@@ -29,14 +29,6 @@ jobs:
         with:
           node-version: 20
 
-      - name: Restore scan state
-        if: github.event_name != 'workflow_dispatch'
-        uses: actions/cache/restore@v4
-        with:
-          path: .sentinel-state
-          key: sentinel-state-${{ github.run_id }}
-          restore-keys: sentinel-state-
-
       - name: Scan and clean
         env:
           SENTINEL_PAT: ${{ secrets.SENTINEL_PAT }}
@@ -46,13 +38,6 @@ jobs:
           SENTINEL_EXTRA_REPOS: ${{ vars.SENTINEL_EXTRA_REPOS }}
           SENTINEL_CONCURRENCY: ${{ vars.SENTINEL_CONCURRENCY || '8' }}
         run: node sentinel.mjs
-
-      - name: Save scan state
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: .sentinel-state
-          key: sentinel-state-${{ github.run_id }}
 
       - name: Upload report
         if: always()

@@ -4,6 +4,7 @@ import { GitSentinelScanner } from '../src/scanning/git-sentinel-scanner.mjs';
 
 function createScanner({ getAllPages = async () => [] } = {}) {
   let clearAllCalls = 0;
+  let clearStateCalls = 0;
   const events = [];
   const messages = [];
   const config = {
@@ -28,6 +29,7 @@ function createScanner({ getAllPages = async () => [] } = {}) {
     stateStore: {
       load: () => ({ heads: {}, clean: new Set() }),
       save() {},
+      clear: () => { clearStateCalls++; },
     },
     resumptionStore: {
       pathFor: ({ mode, login }) => `scan-logs/resumptions/${mode}-${login}.jsonl`,
@@ -47,21 +49,29 @@ function createScanner({ getAllPages = async () => [] } = {}) {
     },
   });
 
-  return { scanner, clearAllCalls: () => clearAllCalls, events, messages };
+  return {
+    scanner,
+    clearAllCalls: () => clearAllCalls,
+    clearStateCalls: () => clearStateCalls,
+    events,
+    messages,
+  };
 }
 
-test('clears all choice resumption data after scan completion', async () => {
-  const { scanner, clearAllCalls, messages } = createScanner();
+test('clears scan state and all choice resumption data after scan completion', async () => {
+  const { scanner, clearAllCalls, clearStateCalls, messages } = createScanner();
 
   const result = await scanner.run();
 
   assert.equal(result.exitCode, 0);
+  assert.equal(clearStateCalls(), 1);
   assert.equal(clearAllCalls(), 1);
+  assert.ok(messages.some((message) => message.includes('Cleared .sentinel-state')));
   assert.ok(messages.some((message) => message.includes('Cleared resumption checkpoints for all choices')));
 });
 
 test('preserves the current choice resumption data when the scan pauses on an error', async () => {
-  const { scanner, clearAllCalls, events } = createScanner({
+  const { scanner, clearAllCalls, clearStateCalls, events } = createScanner({
     getAllPages: async () => {
       throw new Error('temporary API failure');
     },
@@ -70,6 +80,7 @@ test('preserves the current choice resumption data when the scan pauses on an er
   const result = await scanner.run();
 
   assert.equal(result.exitCode, 1);
+  assert.equal(clearStateCalls(), 0);
   assert.equal(clearAllCalls(), 0);
   assert.ok(events.some((event) => event.type === 'paused'));
 });

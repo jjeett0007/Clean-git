@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-/** Persists branch-head and clean-blob caches between Actions runs. */
+/** Stores branch-head and clean-blob caches for the current scan. */
 export class ScanStateStore {
   constructor(filePath, version) {
     this.filePath = filePath;
@@ -37,5 +37,9 @@ export class ScanStateStore {
       heads: state.heads,
       clean,
     }));
+  }
+
+  clear() {
+    fs.rmSync(path.dirname(this.filePath), { recursive: true, force: true });
   }
 }

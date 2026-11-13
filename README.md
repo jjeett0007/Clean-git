@@ -69,10 +69,9 @@ at once. GitHub API requests are separately limited to 16 in flight. The workflo
 accepts `SENTINEL_CONCURRENCY` as a repository variable; higher concurrency can
 increase both Git fetch traffic and REST API usage.
 
-Manually dispatched runs always scan selected branches, rather than skipping branch heads
-found in the saved scan-state cache. Scheduled runs continue using that cache to skip
-unchanged branch heads. Resumption checkpoints remain separate and are only used to
-continue an interrupted scan.
+Workflow runs do not restore scan-state caches, so each run scans the selected branches.
+After a fully completed scan, GitSentinel removes the local `.sentinel-state` directory
+and clears resumption checkpoints. Incomplete runs retain resumable progress.
 
 ## Code structure
 
@@ -86,7 +85,7 @@ Implementation is split by responsibility:
 - `src/github/github-api-client.mjs`: authenticated, rate-limited REST API requests.
 - `src/github/git-repository-reader.mjs`: shallow bulk fetches and local Git object reads.
 - `src/github/repository-fix-service.mjs`: Git object writes and pull-request creation.
-- `src/state/scan-state-store.mjs` and `src/state/resumption-log-store.mjs`: cached state and resumable progress.
+- `src/state/scan-state-store.mjs` and `src/state/resumption-log-store.mjs`: per-scan state and resumable progress.
 - `src/reporting/scan-report-writer.mjs`: text, JSON, error, and Actions summary output.
 
 Services receive collaborators through constructors, separating responsibilities
