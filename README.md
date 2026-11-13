@@ -31,7 +31,7 @@ source. Run summaries distinguish fixed files from unresolved findings and expla
 why a scan is incomplete. Detailed errors and stack traces are written to
 `scan-logs/errors/`, uploaded with the report artifact, and committed by the workflow.
 
-Reusable advanced checks are exported from `lib/advanced-detectors.mjs`:
+Reusable advanced checks are exported from `src/scanning/advanced-detectors.mjs`:
 `inspectJavaScriptObfuscation` reports obfuscator, dynamic-execution, decoded-data,
 and identifier-randomness indicators, while `inspectOtherLanguageBackdoors`
 checks Python, Rust build scripts, shell, PowerShell, and batch files. These checks
@@ -41,7 +41,7 @@ The scanner also recursively decodes readable base64 and hex content up to depth
 logs any detected patterns, URLs, and IP addresses in the report and action log.
 It never contacts extracted URLs or IPs; malformed, binary, or unsupported payloads
 are skipped. The reusable `inspectRecursiveEncodedContent` function is exported by
-`lib/recursive-decoder.mjs`.
+`src/scanning/recursive-decoder.mjs`.
 
 Repository and branch scanning is concurrent. `SENTINEL_CONCURRENCY` controls the
 number of repositories and branches scanned at once (default `8`, maximum `16`).
@@ -49,6 +49,25 @@ At the default, up to 8 repositories and 8 branches per repository can be proces
 at once. GitHub API requests are separately limited to 16 in flight. The workflow
 accepts `SENTINEL_CONCURRENCY` as a repository variable; higher concurrency can reach
 the API request budget sooner.
+
+## Code structure
+
+The executable [`sentinel.mjs`](./sentinel.mjs) is the composition root: it reads
+configuration, constructs the services, and starts `GitSentinelScanner`.
+Implementation is split by responsibility:
+
+- `src/config/scan-config.mjs`: immutable environment settings and scan-mode selection.
+- `src/scanning/git-sentinel-scanner.mjs`: run-level orchestration and lifecycle.
+- `src/scanning/repository-scanner.mjs`: repository/branch traversal and finding handling.
+- `src/github/github-api-client.mjs`: authenticated, rate-limited GitHub reads.
+- `src/github/repository-fix-service.mjs`: Git object writes and pull-request creation.
+- `src/state/scan-state-store.mjs` and `src/state/resumption-log-store.mjs`: cached state and resumable progress.
+- `src/reporting/scan-report-writer.mjs`: text, JSON, error, and Actions summary output.
+
+Services receive collaborators through constructors, separating responsibilities
+(SRP) and keeping dependencies replaceable (DIP). Focused service APIs and composition
+avoid a forced inheritance hierarchy while allowing components to evolve independently.
+Public classes and non-obvious lifecycle decisions have brief documentation comments.
 
 The GitHub Actions workflow defaults to `fix`, including scheduled runs. This mode
 checks `main`, `master`, `develop`, `staging`, and `development`, committing fixes

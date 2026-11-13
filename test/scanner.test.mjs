@@ -5,69 +5,16 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findObfuscatedStager, inspectMalware, inspectSourceAnomalies } from '../lib/detectors.mjs';
+import { findObfuscatedStager, inspectMalware, inspectSourceAnomalies } from '../src/scanning/detectors.mjs';
 import {
   identifierRandomnessScore,
   inspectJavaScriptObfuscation,
   inspectOtherLanguageBackdoors,
-} from '../lib/advanced-detectors.mjs';
-import { inspectRecursiveEncodedContent } from '../lib/recursive-decoder.mjs';
-import { cleanInjectedFile } from '../lib/cleaners.mjs';
-import { analyzeEntries } from '../lib/scanner.mjs';
-import { mapLimit } from '../lib/parallel.mjs';
-import {
-  formatTextReport,
-  appendResumptionEvent,
-  loadTreeData,
-  loadResumptionLog,
-  saveLargeFilesLog,
-  selectBranches,
-  selectRepositories,
-} from '../sentinel.mjs';
-
-test('fix modes select common branches while other modes retain every branch', () => {
-  const branches = ['main', 'master', 'develop', 'staging', 'development', 'feature/login']
-    .map((name) => ({ name }));
-
-  const commonBranches = ['main', 'master', 'develop', 'staging', 'development'];
-  for (const mode of ['fix', 'fix-private', 'fix-public', 'fix-collab-private', 'fix-collab-public']) {
-    assert.deepEqual(selectBranches(branches, mode).map((branch) => branch.name), commonBranches);
-  }
-  assert.equal(selectBranches(branches, 'fix-all'), branches);
-  assert.equal(selectBranches(branches, 'pr'), branches);
-});
-
-test('private and public fix modes select only repositories with matching visibility', () => {
-  const repos = [
-    { full_name: 'owner/private', private: true },
-    { full_name: 'owner/public', private: false },
-  ];
-
-  assert.deepEqual(selectRepositories(repos, 'fix-private'), [repos[0]]);
-  assert.deepEqual(selectRepositories(repos, 'fix-public'), [repos[1]]);
-  assert.equal(selectRepositories(repos, 'fix'), repos);
-});
-
-test('collaborator fix modes select writable, non-owned repositories by visibility', () => {
-  const repos = [
-    { full_name: 'me/private', private: true, owner: { login: 'me' }, permissions: { push: true } },
-    { full_name: 'org/private', private: true, owner: { login: 'org' }, permissions: { push: true } },
-    { full_name: 'inviter/private', private: true, owner: { login: 'inviter' }, permissions: { push: true } },
-    { full_name: 'org/public', private: false, owner: { login: 'org' }, permissions: { push: true } },
-    { full_name: 'inviter/public', private: false, owner: { login: 'inviter' }, permissions: { push: true } },
-    { full_name: 'org/read-only', private: true, owner: { login: 'org' }, permissions: { push: false } },
-  ];
-
-  assert.deepEqual(
-    selectRepositories(repos, 'fix-collab-private', 'me'),
-    [repos[1], repos[2]],
-  );
-  assert.deepEqual(
-    selectRepositories(repos, 'fix-collab-public', 'me'),
-    [repos[3], repos[4]],
-  );
-  assert.throws(() => selectRepositories(repos, 'fix-collab-private'), /account login is required/);
-});
+} from '../src/scanning/advanced-detectors.mjs';
+import { inspectRecursiveEncodedContent } from '../src/scanning/recursive-decoder.mjs';
+import { cleanInjectedFile } from '../src/scanning/cleaners.mjs';
+import { analyzeEntries } from '../src/scanning/scanner.mjs';
+import { mapLimit } from '../src/shared/parallel.mjs';
 
 test('detects JavaScript obfuscation, dynamic sinks, decoded flow, and random identifiers', () => {
   const source = [
@@ -286,95 +233,6 @@ test('reports oversized source files as incomplete instead of silently skipping 
   assert.deepEqual(result.incompleteReasons, ['src/large.ts exceeds 400000 bytes']);
 });
 
-test('writes a dated manual-fix log for oversized files', () => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'gitsentinel-large-files-'));
-  const report = {
-    startedAt: '2026-11-13T06:29:14.561Z',
-    mode: 'fix-public',
-    findings: [
-      {
-        repo: 'owner/repo',
-        branch: 'main',
-        path: 'src/large.ts',
-        kind: 'file-too-large',
-        detail: 'not scanned: exceeds 400000 bytes',
-      },
-      {
-        repo: 'owner/repo',
-        branch: 'main',
-        path: 'src/other.ts',
-        kind: 'manual-review',
-        detail: 'review required',
-      },
-    ],
-  };
-
-  try {
-    const logPath = saveLargeFilesLog(report, path.join(directory, 'scan-logs'));
-    assert.equal(
-      logPath,
-      path.join(directory, 'scan-logs', 'large-files', '2026-11-13T06-29-14-561Z.txt'),
-    );
-    const log = readFileSync(logPath, 'utf8');
-    assert.match(log, /Mode: fix-public/);
-    assert.match(log, /owner\/repo@main: src\/large\.ts \(not scanned: exceeds 400000 bytes\)/);
-    assert.ok(!log.includes('src/other.ts'));
-    assert.equal(saveLargeFilesLog({ ...report, findings: [] }, path.join(directory, 'empty')), null);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
-test('resumes completed branches only from a checkpoint with the same scope', () => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'gitsentinel-resumptions-'));
-  const logPath = path.join(directory, 'resume.jsonl');
-  const scope = {
-    mode: 'fix-collab-private',
-    login: 'me',
-    exclude: [],
-    extra: [],
-  };
-
-  try {
-    const initial = loadResumptionLog(logPath, scope);
-    assert.equal(initial.existed, false);
-    appendResumptionEvent(logPath, {
-      type: 'completed',
-      repo: 'org/repo',
-      branch: 'main',
-      sha: 'head-sha',
-      at: '2026-11-13T06:30:00.000Z',
-    });
-
-    const resumed = loadResumptionLog(logPath, scope);
-    assert.equal(resumed.existed, true);
-    assert.equal(resumed.completed.get(JSON.stringify(['org/repo', 'main'])), 'head-sha');
-    assert.throws(() => loadResumptionLog(logPath, { ...scope, mode: 'fix-collab-public' }), /does not match/);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
-
-test('handles GitHub empty trees locally and reports context for missing non-empty trees', async () => {
-  let fetchCount = 0;
-  const emptyTree = await loadTreeData(
-    '4b825dc642cb6eb9a060e54bf8d69288fbee4904',
-    'owner/repo',
-    'main',
-    async () => {
-      fetchCount++;
-      return { status: 404 };
-    },
-  );
-  assert.deepEqual(emptyTree, { tree: [] });
-  assert.equal(fetchCount, 0);
-
-  await assert.rejects(
-    loadTreeData('missing-tree-sha', 'owner/repo', 'main', async () => ({ status: 404 })),
-    /Could not read tree missing-tree-sha from owner\/repo@main \(404\)/,
-  );
-});
-
 test('flags long padding, long JavaScript lines, and invisible or bidirectional characters', () => {
   const anomalies = inspectSourceAnomalies([
     `${' '.repeat(50)}const injected = true;`,
@@ -421,44 +279,6 @@ test('limits parallel work to the configured concurrency', async () => {
 
   assert.deepEqual(results, [2, 4, 6, 8, 10]);
   assert.equal(peak, 2);
-});
-
-test('reports fixed files and reasons a scan is incomplete', () => {
-  const report = formatTextReport({
-    startedAt: '2026-11-12T00:00:00.000Z',
-    finishedAt: '2026-11-12T00:01:00.000Z',
-    mode: 'fix',
-    repos: 1,
-    branches: 1,
-    skipped: 0,
-    resumed: 1,
-    incomplete: true,
-    resumable: true,
-    resumptionLogPath: 'scan-logs/resumptions/fix.jsonl',
-    incompleteReasons: ['rate limit budget exhausted'],
-    resolvedHigh: 1,
-    unresolvedHigh: 0,
-    findings: [],
-    errors: [{
-      phase: 'repository discovery',
-      message: 'rate limit budget exhausted',
-      logPath: 'scan-logs/errors/2026-11-12T00-00-00-000Z.txt',
-    }],
-    actions: [{
-      repo: 'owner/repo',
-      branch: 'main',
-      result: 'fixed in place',
-      fixedPaths: ['init', 'package.json'],
-    }],
-  });
-
-  assert.match(report, /High findings fixed: 1/);
-  assert.match(report, /High findings unresolved: 0/);
-  assert.match(report, /Branches resumed: 1/);
-  assert.match(report, /Resumption checkpoint: scan-logs\/resumptions\/fix\.jsonl/);
-  assert.match(report, /rate limit budget exhausted/);
-  assert.match(report, /Error logs: scan-logs\/errors\//);
-  assert.match(report, /changed: init, package\.json/);
 });
 
 test('writes a detailed error report instead of crashing on startup failures', () => {

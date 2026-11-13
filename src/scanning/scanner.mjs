@@ -2,7 +2,7 @@ import { inspectMalware } from './detectors.mjs';
 import { inspectJavaScriptObfuscation, inspectOtherLanguageBackdoors } from './advanced-detectors.mjs';
 import { inspectRecursiveEncodedContent, MAX_DECODE_DEPTH } from './recursive-decoder.mjs';
 import { cleanInjectedFile, stripPackageHook } from './cleaners.mjs';
-import { mapLimit } from './parallel.mjs';
+import { mapLimit } from '../shared/parallel.mjs';
 
 const SIG_VERSION = 4;
 const MAX_FILE_BYTES = 400000;
