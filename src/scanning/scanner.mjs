@@ -22,6 +22,11 @@ const TARGET_FILES = new Set([
   'prettier.config.js', 'tailwind.config.js', 'tsconfig.json',
   'next.config.js', 'next.config.ts', 'postconfig',
 ]);
+const CONFIG_FILES = new Set([
+  'app.config.ts', 'babel.config.js', 'cesconfig.jsonc', 'eslint.config.js',
+  'metro.config.js', 'next.config.js', 'next.config.ts', 'postconfig',
+  'prettier.config.js', 'tailwind.config.js', 'tsconfig.json',
+]);
 const ENV_KEY = /\bAUTH_API_KEY\b/;
 const HOOK = /(?:^|[\s&;|(])node\s+(?:\.\/)?init(?=\s|$|&|;|\|)/;
 
@@ -101,7 +106,7 @@ export async function analyzeEntries(entries, fetchText, clean = new Set()) {
   const candidates = blobs.filter(isCandidate);
 
   for (const entry of blobs) {
-    if ((entry.size ?? 0) > MAX_FILE_BYTES && !isCandidate(entry)) {
+    if ((entry.size ?? 0) > MAX_FILE_BYTES && !isExcluded(entry.path) && !isCandidate(entry)) {
       add(entry.path, 'file-too-large', 'medium', `not scanned: exceeds ${MAX_FILE_BYTES} bytes`);
     }
   }
@@ -222,7 +227,7 @@ export async function analyzeEntries(entries, fetchText, clean = new Set()) {
     const source = javascriptSource || TARGET_FILES.has(base);
     const detection = inspectMalware(text, source);
     if (!detection) continue;
-    const config = /\.(?:config\.)?(?:js|cjs|mjs|ts|tsx|jsx)$/i.test(base) || base === 'postconfig';
+    const config = CONFIG_FILES.has(base) || /^(?:.*\.)?config\.(?:cjs|mjs|js|ts|tsx|jsx)$/i.test(base);
     const severity = detection.severity ?? 'high';
     const details = detection.kind === 'source-anomaly'
       ? detection.anomalies.join('; ')

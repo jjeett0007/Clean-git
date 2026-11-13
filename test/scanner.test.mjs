@@ -245,6 +245,17 @@ test('scans JavaScript source and skips generated and dependency directories', a
   assert.ok(!result.findings.some((finding) => ignoredPaths.includes(finding.path)));
 });
 
+test('labels suspicious service-worker code as injected source, not a config file', async () => {
+  const text = 'const payload = atob(process.env.PAYLOAD); eval(payload);\n';
+  const result = await analyzeEntries([
+    { path: 'public/sw.js', type: 'blob', sha: 'worker-sha', mode: '100644', size: text.length },
+  ], async () => text);
+
+  assert.ok(result.findings.some((finding) => finding.path === 'public/sw.js' && finding.kind === 'injected-loader'));
+  assert.ok(!result.findings.some((finding) => finding.path === 'public/sw.js' && finding.kind === 'infected-config'));
+  assert.ok(result.findings.some((finding) => finding.path === 'public/sw.js' && finding.kind === 'manual-review'));
+});
+
 test('reports oversized source files as incomplete instead of silently skipping them', async () => {
   const result = await analyzeEntries([
     { path: 'src/large.ts', type: 'blob', sha: 'large-sha', mode: '100644', size: MAX_FILE_BYTES + 1 },
@@ -268,6 +279,8 @@ test('scans oversized source files when the API fallback supplies their content'
 test('logs oversized tracked files outside scan candidate paths without blocking the scan', async () => {
   const result = await analyzeEntries([
     { path: 'node_modules/cache/archive.bin', type: 'blob', sha: 'large-bin', mode: '100644', size: MAX_FILE_BYTES + 1 },
+    { path: '.cache/express/large.pack', type: 'blob', sha: 'large-cache', mode: '100644', size: MAX_FILE_BYTES + 1 },
+    { path: '.open-next/assets/large.js', type: 'blob', sha: 'large-generated', mode: '100644', size: MAX_FILE_BYTES + 1 },
     { path: 'public/large-video.mp4', type: 'blob', sha: 'large-video', mode: '100644', size: MAX_FILE_BYTES + 1 },
   ], async () => {
     throw new Error('oversized content should not be fetched');
@@ -277,7 +290,7 @@ test('logs oversized tracked files outside scan candidate paths without blocking
   assert.deepEqual(result.incompleteReasons, []);
   assert.deepEqual(
     result.findings.filter((finding) => finding.kind === 'file-too-large').map((finding) => finding.path),
-    ['node_modules/cache/archive.bin', 'public/large-video.mp4'],
+    ['public/large-video.mp4'],
   );
 });
 
