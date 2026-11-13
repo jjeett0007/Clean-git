@@ -1,0 +1,28 @@
+GitSentinel scan report
+Started (UTC): 2026-11-13T09:39:13.446Z
+Finished (UTC): 2026-11-13T09:39:23.695Z
+Mode: fix-private
+Repositories scanned: 219
+Branches scanned: 263
+Branches resumed: 0
+Unchanged branches skipped: 262
+Scan incomplete: no
+High findings fixed: 0
+High findings unresolved: 2
+
+Findings (4):
+- [MEDIUM] jjeett0007/Portfolio@main: public/sw.js
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/Portfolio@main: public/sw.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] jjeett0007/Portfolio@main: public/sw.js
+  Kind: injected-loader
+  Details: environment-backed loader
+- [HIGH] jjeett0007/Portfolio@main: public/sw.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+
+Fixes and other actions:
+- No fixes or other actions were performed
