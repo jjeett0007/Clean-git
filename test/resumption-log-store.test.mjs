@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
   appendResumptionEvent,
   loadResumptionLog,
+  ResumptionLogStore,
 } from '../src/state/resumption-log-store.mjs';
 
 test('resumes completed branches only from a checkpoint with the same scope', () => {
@@ -33,6 +34,29 @@ test('resumes completed branches only from a checkpoint with the same scope', ()
     assert.equal(resumed.existed, true);
     assert.equal(resumed.completed.get(JSON.stringify(['org/repo', 'main'])), 'head-sha');
     assert.throws(() => loadResumptionLog(logPath, { ...scope, mode: 'fix-collab-public' }), /does not match/);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('clears resumption logs for every choice without removing unrelated files', () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'gitsentinel-resumptions-'));
+  const scope = { mode: 'fix-private', login: 'me' };
+  const store = new ResumptionLogStore(directory);
+
+  try {
+    const privateLog = store.pathFor(scope);
+    const publicLog = store.pathFor({ ...scope, mode: 'fix-public' });
+    store.load(privateLog, scope);
+    store.load(publicLog, { ...scope, mode: 'fix-public' });
+    const unrelatedFile = path.join(directory, 'notes.txt');
+    writeFileSync(unrelatedFile, 'keep');
+
+    store.clearAll();
+
+    assert.equal(existsSync(privateLog), false);
+    assert.equal(existsSync(publicLog), false);
+    assert.equal(existsSync(unrelatedFile), true);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

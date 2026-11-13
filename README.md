@@ -9,9 +9,10 @@ a failure). Files too large to scan are listed in a dated
 and committed with the scan logs.
 If GitHub's API request budget is exhausted, completed repository/branch work is
 checkpointed in `scan-logs/resumptions/` with the selected mode and scan scope. A later
-run with the same scope skips completed branches and continues; a fully completed scan
-removes its checkpoint. API-budget pauses are reported as resumable and do not fail the
-workflow when the checkpoint is saved.
+run with the same scope skips completed branches and continues; a completed scan
+removes all resumption checkpoints, including stale checkpoints from other choices.
+Runs that pause or fail preserve checkpoints for resumption. API-budget pauses are
+reported as resumable and do not fail the workflow when the checkpoint is saved.
 
 Repository, branch, and tree metadata still use the REST API; tree metadata supplies
 exact file sizes. For file contents, GitSentinel performs a shallow Git fetch of the

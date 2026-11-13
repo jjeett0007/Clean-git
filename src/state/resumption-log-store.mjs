@@ -88,7 +88,10 @@ export class ResumptionLogStore {
     appendResumptionEvent(logPath, event);
   }
 
-  clear(logPath) {
-    fs.rmSync(logPath, { force: true });
+  clearAll() {
+    for (const entry of fs.readdirSync(this.root, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith('.jsonl')) continue;
+      fs.rmSync(path.join(this.root, entry.name), { force: true });
+    }
   }
 }

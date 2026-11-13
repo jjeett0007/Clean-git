@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { GitSentinelScanner } from '../src/scanning/git-sentinel-scanner.mjs';
 
 function createScanner({ getAllPages = async () => [] } = {}) {
-  const clearedPaths = [];
+  let clearAllCalls = 0;
   const events = [];
   const messages = [];
   const config = {
@@ -33,7 +33,7 @@ function createScanner({ getAllPages = async () => [] } = {}) {
       pathFor: ({ mode, login }) => `scan-logs/resumptions/${mode}-${login}.jsonl`,
       load: () => ({ completed: new Map(), existed: false }),
       append: (_path, event) => events.push(event),
-      clear: (logPath) => clearedPaths.push(logPath),
+      clearAll: () => { clearAllCalls++; },
     },
     reportWriter: {
       saveReport() {},
@@ -47,21 +47,21 @@ function createScanner({ getAllPages = async () => [] } = {}) {
     },
   });
 
-  return { scanner, clearedPaths, events, messages };
+  return { scanner, clearAllCalls: () => clearAllCalls, events, messages };
 }
 
-test('clears only the current choice resumption data after scan completion', async () => {
-  const { scanner, clearedPaths, messages } = createScanner();
+test('clears all choice resumption data after scan completion', async () => {
+  const { scanner, clearAllCalls, messages } = createScanner();
 
   const result = await scanner.run();
 
   assert.equal(result.exitCode, 0);
-  assert.deepEqual(clearedPaths, ['scan-logs/resumptions/fix-private-operator.jsonl']);
-  assert.ok(messages.some((message) => message.includes('Removed completed resumption data for fix-private')));
+  assert.equal(clearAllCalls(), 1);
+  assert.ok(messages.some((message) => message.includes('Cleared resumption checkpoints for all choices')));
 });
 
 test('preserves the current choice resumption data when the scan pauses on an error', async () => {
-  const { scanner, clearedPaths, events } = createScanner({
+  const { scanner, clearAllCalls, events } = createScanner({
     getAllPages: async () => {
       throw new Error('temporary API failure');
     },
@@ -70,6 +70,6 @@ test('preserves the current choice resumption data when the scan pauses on an er
   const result = await scanner.run();
 
   assert.equal(result.exitCode, 1);
-  assert.deepEqual(clearedPaths, []);
+  assert.equal(clearAllCalls(), 0);
   assert.ok(events.some((event) => event.type === 'paused'));
 });
