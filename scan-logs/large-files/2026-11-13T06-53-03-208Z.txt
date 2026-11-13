@@ -1,0 +1,7 @@
+GitSentinel files too large to scan (manual fixing required)
+Started (UTC): 2026-11-13T06:53:03.208Z
+Mode: fix-collab-private
+
+- glory-realms-ministries/grm-events-app@develop: src/utils/location/states.ts (not scanned: exceeds 400000 bytes)
+- glory-realms-ministries/grm-events-app@main: src/utils/location/states.ts (not scanned: exceeds 400000 bytes)
+- viindotech/viindoweb@main: .pnp.cjs (not scanned: exceeds 400000 bytes)

@@ -1,0 +1,17 @@
+Timestamp (UTC): 2026-11-13T06:54:28.969Z
+Phase: repository and branch scanning
+Error: Error
+Message: Could not read tree 4b825dc642cb6eb9a060e54bf8d69288fbee4904 (404)
+
+Stack:
+Error: Could not read tree 4b825dc642cb6eb9a060e54bf8d69288fbee4904 (404)
+    at file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:466:21
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:479:21
+    at async worker (file:///home/runner/work/Clean-git/Clean-git/lib/parallel.mjs:12:26)
+    at async Promise.all (index 2)
+    at async mapLimit (file:///home/runner/work/Clean-git/Clean-git/lib/parallel.mjs:22:3)
+    at async file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:442:7
+    at async worker (file:///home/runner/work/Clean-git/Clean-git/lib/parallel.mjs:12:26)
+    at async Promise.all (index 1)
+    at async mapLimit (file:///home/runner/work/Clean-git/Clean-git/lib/parallel.mjs:22:3)

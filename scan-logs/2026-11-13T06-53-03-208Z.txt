@@ -1,0 +1,1002 @@
+GitSentinel scan report
+Started (UTC): 2026-11-13T06:53:03.208Z
+Finished (UTC): 2026-11-13T06:54:28.971Z
+Mode: fix-collab-private
+Repositories scanned: 56
+Branches scanned: 79
+Branches resumed: 0
+Unchanged branches skipped: 27
+Scan incomplete: yes
+Resumption checkpoint: scan-logs/resumptions/891cafca008c2ea4c9de.jsonl
+High findings fixed: 107
+High findings unresolved: 0
+Incomplete reasons:
+- glory-realms-ministries/grm-events-app@develop: src/utils/location/states.ts exceeds 400000 bytes
+- glory-realms-ministries/grm-events-app@main: src/utils/location/states.ts exceeds 400000 bytes
+- viindotech/viindoweb@main: .pnp.cjs exceeds 400000 bytes
+- repository and branch scanning: Could not read tree 4b825dc642cb6eb9a060e54bf8d69288fbee4904 (404)
+Error logs: scan-logs/errors/2026-11-13T06-54-28-969Z.txt
+Errors:
+- repository and branch scanning: Could not read tree 4b825dc642cb6eb9a060e54bf8d69288fbee4904 (404) (details: scan-logs/errors/2026-11-13T06-54-28-969Z.txt)
+Oversized files for manual fixing: scan-logs/large-files/2026-11-13T06-53-03-208Z.txt
+
+Findings (318):
+- [MEDIUM] glory-realms-ministries/som-lms-backend@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/som-lms-backend@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/som-lms-backend@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/som-lms-backend@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] glory-realms-ministries/som-lms-backend@main: .env
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://files.catbox.moe/lsc29d.js
+- [HIGH] glory-realms-ministries/som-lms-backend@main: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] glory-realms-ministries/som-lms-backend@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/som-lms-backend@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/som-lms-backend@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] glory-realms-ministries/som-lms-backend@main: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] glory-realms-ministries/som-lms-backend@main: src/index.ts
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [MEDIUM] glory-realms-ministries/som-lms-backend@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett00007/baby-keeper-connect@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett00007/baby-keeper-connect@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett00007/baby-keeper-connect@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett00007/baby-keeper-connect@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett00007/baby-keeper-connect@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett00007/baby-keeper-connect@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] jjeett00007/baby-keeper-connect@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett00007/baby-keeper-connect@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett00007/baby-keeper-connect@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] jjeett00007/baby-keeper-connect@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett00007/baby-keeper-connect@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [LOW] jjeett00007/baby-keeper-connect@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett00007/baby-keeper-connect@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett00007/baby-keeper-connect@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] glory-realms-ministries/som-lms-backend@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/som-lms-backend@master: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/som-lms-backend@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/som-lms-backend@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] glory-realms-ministries/som-lms-backend@master: .env
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://files.catbox.moe/lsc29d.js
+- [HIGH] glory-realms-ministries/som-lms-backend@master: .env
+  Kind: injected-env
+  Details: .env containing AUTH_API_KEY
+- [HIGH] glory-realms-ministries/som-lms-backend@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/som-lms-backend@master: package.json
+  Kind: init-hook
+  Details: script "build:lambda" runs `node init`
+- [HIGH] glory-realms-ministries/som-lms-backend@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/som-lms-backend@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] glory-realms-ministries/som-lms-backend@master: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [HIGH] glory-realms-ministries/som-lms-backend@master: src/index.ts
+  Kind: infected-config
+  Details: obfuscated/loader code in config file
+- [MEDIUM] glory-realms-ministries/som-lms-backend@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/som-lms-frontend@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] glory-realms-ministries/som-lms-frontend@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/som-lms-frontend@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/som-lms-frontend@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/som-lms-frontend@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/som-lms-frontend@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] glory-realms-ministries/som-lms-frontend@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/som-lms-frontend@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/som-lms-frontend@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/som-lms-frontend@master: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/teacher/live-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/teacher/live-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/teacher/stream-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/teacher/stream-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/courses/[courseId]/chapters/[chapterId]/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/courses/[courseId]/chapters/[chapterId]/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/live-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/live-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/stream-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/stream-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: src/utils/location/states.ts
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/grm-events-app@develop: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] glory-realms-ministries/grm-events-app@develop: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/grm-events-app@develop: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/grm-events-app@develop: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: src/components/Form/CreateForm.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: src/components/Form/CreateForm.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: src/utils/location/states.ts
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/grm-events-app@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] glory-realms-ministries/grm-events-app@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/grm-events-app@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/grm-events-app@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: src/components/Form/CreateForm.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: src/components/Form/CreateForm.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/cman-theawaiting-website@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@main: eslint.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@main: eslint.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@main: eslint.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/cman-theawaiting-website@main: eslint.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] glory-realms-ministries/cman-theawaiting-website@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/cman-theawaiting-website@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/cman-theawaiting-website@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@develop: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@develop: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@develop: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/cman-theawaiting-website@develop: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@develop: eslint.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@develop: eslint.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@develop: eslint.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/cman-theawaiting-website@develop: eslint.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] glory-realms-ministries/cman-theawaiting-website@develop: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] glory-realms-ministries/cman-theawaiting-website@develop: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/cman-theawaiting-website@develop: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] glory-realms-ministries/cman-theawaiting-website@develop: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] glory-realms-ministries/grm-events-api@develop: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/grm-events-api@develop: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/grm-events-api@develop: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/grm-events-api@develop: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] glory-realms-ministries/grm-events-api@develop: jest.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/grm-events-api@develop: jest.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/grm-events-api@develop: jest.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/grm-events-api@develop: jest.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] glory-realms-ministries/grm-events-api@develop: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/grm-events-api@develop: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [LOW] glory-realms-ministries/grm-events-api@develop: src/routes/v1/auth.route.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/grm-events-api@develop: src/routes/v1/auth.route.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] glory-realms-ministries/grm-events-api@develop: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] glory-realms-ministries/grm-events-api@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/grm-events-api@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/grm-events-api@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/grm-events-api@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] glory-realms-ministries/grm-events-api@main: jest.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/grm-events-api@main: jest.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/grm-events-api@main: jest.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/grm-events-api@main: jest.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] glory-realms-ministries/grm-events-api@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] glory-realms-ministries/grm-events-api@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [LOW] glory-realms-ministries/grm-events-api@main: src/routes/v1/auth.route.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/grm-events-api@main: src/routes/v1/auth.route.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] glory-realms-ministries/grm-events-api@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] conitahairhub-dev/conitahub01@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] conitahairhub-dev/conitahub01@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] conitahairhub-dev/conitahub01@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] conitahairhub-dev/conitahub01@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] conitahairhub-dev/conitahub01@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] conitahairhub-dev/conitahub01@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] conitahairhub-dev/conitahub01@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] conitahairhub-dev/conitahub01@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] conitahairhub-dev/conitahub01@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] conitahairhub-dev/conitahub01@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] conitahairhub-dev/conitahub01@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] conitahairhub-dev/conitahub01@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] Con2rol/raah-2026@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] Con2rol/raah-2026@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] Con2rol/raah-2026@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] Con2rol/raah-2026@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Con2rol/raah-2026@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Con2rol/raah-2026@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Con2rol/raah-2026@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] Con2rol/raah-2026@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] Con2rol/raah-2026@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] Con2rol/raah-2026@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] Con2rol/raah-2026@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Con2rol/raah-2026@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] CodeKing12/pastor-taiwo-birthday@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] CodeKing12/pastor-taiwo-birthday@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] CodeKing12/pastor-taiwo-birthday@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] CodeKing12/pastor-taiwo-birthday@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] CodeKing12/pastor-taiwo-birthday@main: astro.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] CodeKing12/pastor-taiwo-birthday@main: astro.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] CodeKing12/pastor-taiwo-birthday@main: astro.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] CodeKing12/pastor-taiwo-birthday@main: astro.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] CodeKing12/pastor-taiwo-birthday@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] CodeKing12/pastor-taiwo-birthday@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] CodeKing12/pastor-taiwo-birthday@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] amadebusuyi/wonderkiddies-api@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/wonderkiddies-api@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/wonderkiddies-api@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/wonderkiddies-api@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] amadebusuyi/wonderkiddies-api@main: cron-job.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/wonderkiddies-api@main: cron-job.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/wonderkiddies-api@main: cron-job.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/wonderkiddies-api@main: cron-job.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] amadebusuyi/wonderkiddies-api@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] amadebusuyi/wonderkiddies-api@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] amadebusuyi/wonderkiddies-api@main: route/v1/admin.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [MEDIUM] amadebusuyi/wonderkiddies-api@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] amadebusuyi/washstack-landing@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/washstack-landing@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/washstack-landing@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/washstack-landing@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] amadebusuyi/washstack-landing@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] amadebusuyi/washstack-landing@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] amadebusuyi/washstack-landing@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] amadebusuyi/washstack-landing@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/washstack-landing@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/washstack-landing@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/washstack-landing@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] amadebusuyi/washstack-landing@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] amadebusuyi/sa-2023@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/sa-2023@master: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/sa-2023@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/sa-2023@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] amadebusuyi/sa-2023@master: babel.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/sa-2023@master: babel.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/sa-2023@master: babel.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/sa-2023@master: babel.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] amadebusuyi/sa-2023@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] amadebusuyi/sa-2023@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] amadebusuyi/sa-2023@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] amadebusuyi/washstack-dashboard@staging: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/washstack-dashboard@staging: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/washstack-dashboard@staging: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/washstack-dashboard@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] amadebusuyi/washstack-dashboard@staging: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] amadebusuyi/washstack-dashboard@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] amadebusuyi/washstack-dashboard@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] amadebusuyi/washstack-dashboard@staging: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/washstack-dashboard@staging: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/washstack-dashboard@staging: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/washstack-dashboard@staging: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] amadebusuyi/washstack-dashboard@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] amadebusuyi/washstack-dashboard@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/washstack-dashboard@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/washstack-dashboard@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/washstack-dashboard@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] amadebusuyi/washstack-dashboard@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] amadebusuyi/washstack-dashboard@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] amadebusuyi/washstack-dashboard@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] amadebusuyi/washstack-dashboard@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/washstack-dashboard@main: postcss.config.mjs
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/washstack-dashboard@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/washstack-dashboard@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] amadebusuyi/washstack-dashboard@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] amadebusuyi/grm-checkin@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/grm-checkin@main: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/grm-checkin@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/grm-checkin@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] amadebusuyi/grm-checkin@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] amadebusuyi/grm-checkin@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [HIGH] amadebusuyi/grm-checkin@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] amadebusuyi/grm-checkin@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/grm-checkin@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/grm-checkin@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/grm-checkin@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [LOW] amadebusuyi/grm-checkin@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] amadebusuyi/grm-checkin@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] amadebusuyi/grm-checkin@main: src/pages/ViewInvoice.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] amadebusuyi/grm-checkin@main: src/pages/ViewInvoice.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] amadebusuyi/grm-checkin@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] glory-realms-ministries/baby-keeper@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] glory-realms-ministries/baby-keeper@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] glory-realms-ministries/baby-keeper@main: postcss.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] glory-realms-ministries/baby-keeper@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] glory-realms-ministries/baby-keeper@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [LOW] glory-realms-ministries/baby-keeper@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/baby-keeper@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] glory-realms-ministries/baby-keeper@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] mexzzy/nakol-project-pro@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] mexzzy/nakol-project-pro@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] mexzzy/nakol-project-pro@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] mexzzy/nakol-project-pro@master: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] jjeett00007/streaming@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@main: src/app/components/split/editFirstStep.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@main: src/app/components/split/editFirstStep.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/split/revenueShare.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/split/revenueShare.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/split/revenueShare.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/split/revenueShare.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/mage-dashboard@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] amadebusuyi/mage-dashboard@staging: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] amadebusuyi/mage-dashboard@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] amadebusuyi/mage-dashboard@staging: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: src/app/components/split/revenueShare.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: src/app/components/split/revenueShare.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: tailwind.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: tailwind.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: tailwind.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/mage-dashboard@staging: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] amadebusuyi/mage-dashboard@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/mage-dashboard@master: init
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/mage-dashboard@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/mage-dashboard@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] amadebusuyi/mage-dashboard@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] amadebusuyi/mage-dashboard@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] amadebusuyi/mage-dashboard@master: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [MEDIUM] amadebusuyi/mage-dashboard@master: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] amadebusuyi/mage-dashboard@master: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] amadebusuyi/mage-dashboard@master: src/app/components/split/revenueShare.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] amadebusuyi/mage-dashboard@master: src/app/components/split/revenueShare.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] amadebusuyi/mage-dashboard@master: tailwind.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] amadebusuyi/mage-dashboard@master: tailwind.config.js
+  Kind: obfuscator-helper
+  Details: spin or splitLane helper function
+- [MEDIUM] amadebusuyi/mage-dashboard@master: tailwind.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] amadebusuyi/mage-dashboard@master: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] amadebusuyi/mage-dashboard@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [LOW] The-Hush-Chat/hush-app-v2@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: file-too-large
+  Details: not scanned: exceeds 400000 bytes
+
+Fixes and other actions:
+- glory-realms-ministries/som-lms-backend@main: fixed in place (changed: init, .env, package.json, src/index.ts, .gitignore)
+- jjeett00007/baby-keeper-connect@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- glory-realms-ministries/som-lms-backend@master: fixed in place (changed: init, .env, package.json, src/index.ts, .gitignore)
+- glory-realms-ministries/som-lms-frontend@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- glory-realms-ministries/som-lms-frontend@master: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- glory-realms-ministries/grm-events-app@develop: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- glory-realms-ministries/grm-events-app@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- glory-realms-ministries/cman-theawaiting-website@main: fixed in place (changed: init, eslint.config.js, package.json, .gitignore)
+- glory-realms-ministries/cman-theawaiting-website@develop: fixed in place (changed: init, eslint.config.js, package.json, .gitignore)
+- glory-realms-ministries/grm-events-api@develop: fixed in place (changed: init, jest.config.js, package.json, .gitignore)
+- Con2rol/raah-2026@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- glory-realms-ministries/grm-events-api@main: fixed in place (changed: init, jest.config.js, package.json, .gitignore)
+- conitahairhub-dev/conitahub01@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- CodeKing12/pastor-taiwo-birthday@main: fixed in place (changed: init, astro.config.mjs, package.json, .gitignore)
+- amadebusuyi/wonderkiddies-api@main: fixed in place (changed: init, cron-job.js, package.json, .gitignore)
+- amadebusuyi/washstack-landing@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- amadebusuyi/sa-2023@master: fixed in place (changed: init, babel.config.js, package.json, .gitignore)
+- amadebusuyi/washstack-dashboard@main: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- amadebusuyi/washstack-dashboard@staging: fixed in place (changed: init, package.json, postcss.config.mjs, .gitignore)
+- amadebusuyi/grm-checkin@main: fixed in place (changed: init, package.json, postcss.config.js, .gitignore)
+- glory-realms-ministries/baby-keeper@main: fixed in place (changed: postcss.config.js, .gitignore)
+- amadebusuyi/mage-dashboard@master: fixed in place (changed: init, package.json, tailwind.config.js, .gitignore)
+- amadebusuyi/mage-dashboard@staging: fixed in place (changed: init, package.json, tailwind.config.js, .gitignore)
