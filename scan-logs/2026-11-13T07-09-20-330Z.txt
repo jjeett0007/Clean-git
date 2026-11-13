@@ -1,0 +1,34 @@
+GitSentinel scan report
+Started (UTC): 2026-11-13T07:09:20.330Z
+Finished (UTC): 2026-11-13T07:09:38.522Z
+Mode: fix-collab-private
+Repositories scanned: 69
+Branches scanned: 98
+Branches resumed: 78
+Unchanged branches skipped: 0
+Scan incomplete: no
+High findings fixed: 0
+High findings unresolved: 0
+
+Findings (6):
+- [LOW] People-Search-NG/people-search@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] People-Search-NG/people-search@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] People-Search-NG/people-search@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] People-Search-NG/people-search@master: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] Jet-Pay/JET-PAY-API@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Jet-Pay/JET-PAY-API@master: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+
+Fixes and other actions:
+- No fixes or other actions were performed
