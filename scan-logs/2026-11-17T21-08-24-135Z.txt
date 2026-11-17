@@ -1,0 +1,995 @@
+GitSentinel scan report
+Started (UTC): 2026-11-17T21:08:24.135Z
+Finished (UTC): 2026-11-17T21:09:21.942Z
+Mode: fix-private
+Repositories scanned: 224
+Branches scanned: 262
+Branches resumed: 0
+Unchanged branches skipped: 0
+Scan incomplete: no
+High findings fixed: 0
+High findings unresolved: 10
+Oversized files for manual fixing: scan-logs/large-files/2026-11-17T21-08-24-135Z.txt
+
+Findings (326):
+- [LOW] jjeett0007/african-mart@main: src/docs/buyers.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/african-mart@main: src/docs/vendorSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/african-mart@main: src/docs/vendorSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/african-mart@main: src/docs/walletSwagger.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/african-mart@main: src/docs/walletSwagger.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/african-mart@main: src/server.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/african-mart@main: src/server.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/african-mart@main: src/server.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/african-mart@main: src/server.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/african-mart@main: src/server.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/african-mart@main: src/server.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/african-mart@main: src/server.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/african-mart@main: src/server.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/african-mart@main: test/helpers/mockData.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/1mto1t@main: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/1mto1t@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/1mto1t@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/1mto1t@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/1mto1t@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/1mto1t@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/1mto1t@main: src/index.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/1mto1t@main: src/index.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/emerg-bot@main: src/widget/components/widget.tsx
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/emerg-bot@main: src/widget/components/widget.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] 6twos55/influencer-haven@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] 6twos55/influencer-haven@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] 6twos55/influencer-haven@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] 6twos55/influencer-haven@main: postcss.config.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/lure-hair@main: types.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/lure-hair@main: types.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/lure-hair@main: types.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/lure-hair@main: types.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/lure-hair@main: types.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/lure-hair@main: types.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/lure-hair@main: types.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/lure-hair@main: types.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/JandK@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] jjeett0007/JandK@main: types.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/JandK@main: types.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/JandK@main: types.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/JandK@main: types.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/JandK@main: types.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/JandK@main: types.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/JandK@main: types.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/JandK@main: types.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/hibiscus-backend@main: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/hibiscus-backend@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/hibiscus-backend@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/hibiscus-backend@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/hibiscus-backend@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/hibiscus-backend@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/hibiscus-backend@main: src/index.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/hibiscus-backend@main: src/index.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-server@master: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/learning-server@master: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/learning-server@master: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/learning-server@master: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/learning-server@master: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/learning-server@master: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/learning-server@master: src/index.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/learning-server@master: src/index.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/teacher/courses/[id]/ChapterModal.tsx
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/teacher/live-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/teacher/live-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/teacher/stream-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/teacher/stream-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/user/courses/[courseId]/chapters/[chapterId]/page.tsx
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/user/live-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/user/live-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/user/stream-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/learning-frontend@master: src/app/(dashboard)/user/stream-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/nodeforge-kit@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] jjeett0007/next-cms-open@main: packages/cli/src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/next-cms-open@main: packages/cli/src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/next-cms-open@main: packages/cli/src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/next-cms-open@main: packages/cli/src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/next-cms-open@main: packages/cli/src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/next-cms-open@main: packages/cli/src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/next-cms-open@main: packages/cli/src/index.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/next-cms-open@main: packages/cli/src/index.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/payer-team-santa-claus@main: server/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/payer-team-santa-claus@main: server/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/payer-team-santa-claus@main: server/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/payer-team-santa-claus@main: server/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/payer-team-santa-claus@main: server/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/payer-team-santa-claus@main: server/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/payer-team-santa-claus@main: server/index.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/payer-team-santa-claus@main: server/index.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Roma-Insight/roma-admin@master: vite.config.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] Roma-Insight/roma-admin@master: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] Roma-Insight/roma-admin@master: vite.config.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] Roma-Insight/roma-admin@master: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] Roma-Insight/roma-admin@master: vite.config.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] Roma-Insight/roma-admin@master: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] Roma-Insight/roma-admin@master: vite.config.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Roma-Insight/roma-admin@master: vite.config.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/raahglobal@main: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/raahglobal@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/raahglobal@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/raahglobal@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/raahglobal@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/raahglobal@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/raahglobal@main: src/index.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/raahglobal@main: src/index.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Roma-Insight/roma-admin@main: vite.config.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] Roma-Insight/roma-admin@main: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] Roma-Insight/roma-admin@main: vite.config.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] Roma-Insight/roma-admin@main: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] Roma-Insight/roma-admin@main: vite.config.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] Roma-Insight/roma-admin@main: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] Roma-Insight/roma-admin@main: vite.config.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Roma-Insight/roma-admin@main: vite.config.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/roma-intelligence-backend@main: prisma/countries+states+cities.json
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/adminSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/b2bAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/b2cAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/roma-intelligence-backend@staging: prisma/countries+states+cities.json
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/adminSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/b2bAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/b2cAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] glory-realms-ministries/som-lms-backend@main: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] glory-realms-ministries/som-lms-backend@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/som-lms-backend@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] glory-realms-ministries/som-lms-backend@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/som-lms-backend@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] glory-realms-ministries/som-lms-backend@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] glory-realms-ministries/som-lms-backend@main: src/index.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-backend@main: src/index.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-backend@master: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] glory-realms-ministries/som-lms-backend@master: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/som-lms-backend@master: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] glory-realms-ministries/som-lms-backend@master: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/som-lms-backend@master: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] glory-realms-ministries/som-lms-backend@master: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] glory-realms-ministries/som-lms-backend@master: src/index.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-backend@master: src/index.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] mexzzy/nakol-project-pro@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] mexzzy/nakol-project-pro@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] The-Hush-Chat/chat-frontend-v1@staging: src/reportWebVitals.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] The-Hush-Chat/chat-frontend-v1@staging: src/reportWebVitals.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-frontend-v1@staging: src/reportWebVitals.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] The-Hush-Chat/chat-frontend-v1@staging: src/reportWebVitals.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-frontend-v1@staging: src/reportWebVitals.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] The-Hush-Chat/chat-frontend-v1@staging: src/reportWebVitals.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] The-Hush-Chat/chat-frontend-v1@staging: src/reportWebVitals.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] The-Hush-Chat/chat-frontend-v1@staging: src/reportWebVitals.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/servless-boilerplate@main: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/servless-boilerplate@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/servless-boilerplate@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/servless-boilerplate@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/servless-boilerplate@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/servless-boilerplate@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/servless-boilerplate@main: src/index.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/servless-boilerplate@main: src/index.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/baby-keeper@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/baby-keeper@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/baby-keeper@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/baby-keeper@main: src/pages/FamilyManagement.tsx
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/baby-keeper@main: src/pages/FamilyManagement.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/solana@main: .devcontainer/setup.sh
+  Kind: shell-download-pipe
+  Details: shell script pipes a curl/wget response into a shell
+- [MEDIUM] jjeett0007/llm_tts@main: checkpoints/ckpt_best.pt
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [MEDIUM] jjeett0007/llm_tts@main: checkpoints/ckpt_latest.pt
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [MEDIUM] jjeett0007/llm_tts@main: checkpoints/ckpt_narrative_backup.pt
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [LOW] jjeett0007/roma-intelligence-b2c@main: app/(dashboard)/dashboard/project/[id]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-b2c@main: app/r/[status]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/create-nodeapi-backend@main: template/typescript-with-prisma/src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/create-nodeapi-backend@main: template/typescript-with-prisma/src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/agentos-backend@staging: src/infrastructure/cache/RedisCacheService.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [MEDIUM] jjeett0007/agentos-backend@main: src/infrastructure/cache/RedisCacheService.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [LOW] jjeett0007/Macphini-crm@main: src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Macphini-crm@main: src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/email-api@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/email-api@main: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] jjeett0007/cinechat-tauri-app@master: src/lib/movie-server.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/cinechat-tauri-app@master: src/lib/movie-server.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/influencer-haven@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/influencer-haven@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/influencer-haven@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/influencer-haven@main: postcss.config.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/aria-vision@main: background/background.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [MEDIUM] jjeett0007/fundraise-admin-dashboard@staging: components/editor/plugins/autocomplete-plugin.tsx
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/fundraise-admin-dashboard@staging: components/editor/plugins/autocomplete-plugin.tsx
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/fundraise-admin-dashboard@staging: components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/fundraise-admin-dashboard@staging: components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett00007/streaming@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/cinechat-api@main: src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/cinechat-api@main: src/docs/authSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Genesis-AI@main: src/docs/auth.swagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/fundraiser-api@main: utils/disposableMailList.js
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/fundraiser-api@main: utils/disposableMailList.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/giftbyiy@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/giftbyiy@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [MEDIUM] jjeett0007/glory@main: src/components/settings-dialog.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/glory@main: src/components/settings-dialog.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/glory@main: src/lib/theme-designer-files.ts
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] amadebusuyi/grm-checkin@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] amadebusuyi/grm-checkin@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] amadebusuyi/grm-checkin@main: src/pages/ViewInvoice.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] amadebusuyi/grm-checkin@main: src/pages/ViewInvoice.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] amadebusuyi/wonderkiddies-api@main: route/v1/admin.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [MEDIUM] amadebusuyi/mage-dashboard@master: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] amadebusuyi/mage-dashboard@master: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] amadebusuyi/mage-dashboard@master: src/app/components/split/revenueShare.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] amadebusuyi/mage-dashboard@master: src/app/components/split/revenueShare.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: src/app/components/split/revenueShare.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] amadebusuyi/mage-dashboard@staging: src/app/components/split/revenueShare.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] glory-realms-ministries/grm-events-api@develop: src/routes/v1/auth.route.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/grm-events-api@develop: src/routes/v1/auth.route.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/grm-events-api@main: src/routes/v1/auth.route.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/grm-events-api@main: src/routes/v1/auth.route.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett00007/baby-keeper-connect@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett00007/baby-keeper-connect@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/GRM-Inventory@staging: app/departments/[department]/index.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/GRM-Inventory@staging: app/departments/[department]/index.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/GRM-Inventory@main: app/departments/[department]/index.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/GRM-Inventory@main: app/departments/[department]/index.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/teacher/live-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/teacher/live-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/teacher/stream-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/teacher/stream-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/courses/[courseId]/chapters/[chapterId]/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/courses/[courseId]/chapters/[chapterId]/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/live-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/live-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/stream-meeting/page.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/som-lms-frontend@master: src/app/(dashboard)/user/stream-meeting/page.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: src/components/Form/CreateForm.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/grm-events-app@develop: src/components/Form/CreateForm.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: src/components/Form/CreateForm.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] glory-realms-ministries/grm-events-app@main: src/components/Form/CreateForm.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/ihaven@main: controller/instagramOauth/index.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/ihaven@main: controller/instagramOauth/index.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/ihaven@main: controller/twitterOauth/loginTwitter.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/ihaven@main: controller/twitterOauth/loginTwitter.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/opulent-scroll-studio@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/plugins/auto-complete-plugin.tsx
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/plugins/auto-complete-plugin.tsx
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/utils/emoji-list.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/pixel-perfect-login@main: src/components/editor/utils/emoji-list.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: src/widget/components/widget.tsx
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/react-embeddable-widget@main: src/widget/components/widget.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/pdf-text-buddy@main: .env
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/pdf-text-buddy@main: .env
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/pdf-text-buddy@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/resume_evaluator@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Roma-Insight/roma-intelligence-b2c@main: app/(dashboard)/dashboard/project/[id]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] Roma-Insight/roma-intelligence-b2c@main: app/r/[status]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] Roma-Insight/roma-intelligence-b2c@master: app/(dashboard)/dashboard/project/[id]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] Roma-Insight/roma-intelligence-b2c@master: app/r/[status]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@master: src/components/ParticipantProfileSidebar.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@master: src/components/ParticipantProfileSidebar.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/soft-admin-panel@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/countryPacks.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/countryPacks.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/prompts.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] tayotane-ai/tane-charades@main: src/data/prompts.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/streaming@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] jjeett0007/wonderkiddies-backend@main: route/v1/admin.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: eval
+- [MEDIUM] mexzzy/1m_for_1t_landing@main: public/1M_FOR_1T_vids.mp4
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@main: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Merchro-Inc/merchro-creator-page@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: components/creatorStore/product/product.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: components/creatorStore/product/product.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/p/[slug].tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/p/[slug].tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/ticket.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/merchro-creator-page@staging: pages/ticket.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/countryPacks.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/countryPacks.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/prompts.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/prompts.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett-123/conitahub@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett-123/conitahub@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett-123/conitahub@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett-123/conitahub@main: postcss.config.mjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] glory-realms-ministries/baby-keeper@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] glory-realms-ministries/baby-keeper@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] glory-realms-ministries/baby-keeper@main: src/integrations/supabase/client.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/split/revenueShare.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/split/revenueShare.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/split/revenueShare.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/split/revenueShare.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@main: src/app/components/split/editFirstStep.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@main: src/app/components/split/editFirstStep.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] jjeett0007/royal-admin@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] The-Hush-Chat/hush-app-v2@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/hush-v2@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/hush-v2@master: src/api-utils/comment/fetchComment.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/hush-v2@master: src/api-utils/comment/fetchComment.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/hush-v2@master: src/api-utils/feed/fetchFeed.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/hush-v2@master: src/api-utils/feed/fetchFeed.js
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/jarvis@main: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] jjeett0007/jarvis@main: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] People-Search-NG/people-search@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] People-Search-NG/people-search@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] People-Search-NG/people-search@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] People-Search-NG/people-search@master: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+- [LOW] Jet-Pay/JET-PAY-API@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [LOW] Jet-Pay/JET-PAY-API@master: .gitignore
+  Kind: gitignore-env
+  Details: .env is tracked and not ignored
+
+Fixes and other actions:
+- No fixes or other actions were performed
