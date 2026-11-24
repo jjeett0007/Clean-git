@@ -1,0 +1,5 @@
+GitSentinel files too large to scan (manual fixing required)
+Started (UTC): 2026-11-24T14:35:57.579Z
+Mode: fix-collab-private
+
+- mexzzy/1m_for_1t_landing@main: public/1M_FOR_1T_vids.mp4 (not scanned: exceeds 30000000 bytes)
