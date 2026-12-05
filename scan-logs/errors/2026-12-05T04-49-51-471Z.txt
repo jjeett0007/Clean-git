@@ -1,0 +1,16 @@
+Timestamp (UTC): 2026-12-05T04:49:51.471Z
+Phase: repository and branch scanning
+Error: Error
+Message: GitHub API pagination failed (502) for /repos/jjeett0007/roma-intelligence/branches?per_page=100
+
+Stack:
+Error: GitHub API pagination failed (502) for /repos/jjeett0007/roma-intelligence/branches?per_page=100
+    at GitHubApiClient.getAllPages (file:///home/runner/work/Clean-git/Clean-git/src/github/github-api-client.mjs:77:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async RepositoryScanner.scanRepository (file:///home/runner/work/Clean-git/Clean-git/src/scanning/repository-scanner.mjs:46:7)
+    at async worker (file:///home/runner/work/Clean-git/Clean-git/src/shared/parallel.mjs:12:26)
+    at async Promise.all (index 2)
+    at async mapLimit (file:///home/runner/work/Clean-git/Clean-git/src/shared/parallel.mjs:22:3)
+    at async RepositoryScanner.scanRepositories (file:///home/runner/work/Clean-git/Clean-git/src/scanning/repository-scanner.mjs:38:5)
+    at async GitSentinelScanner.run (file:///home/runner/work/Clean-git/Clean-git/src/scanning/git-sentinel-scanner.mjs:81:7)
+    at async main (file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:46:18)

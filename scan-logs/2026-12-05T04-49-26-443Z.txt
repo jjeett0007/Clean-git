@@ -1,0 +1,1644 @@
+GitSentinel scan report
+Started (UTC): 2026-12-05T04:49:26.443Z
+Finished (UTC): 2026-12-05T04:49:51.473Z
+Mode: fix
+Repositories scanned: 45
+Branches scanned: 55
+Branches resumed: 0
+Unchanged branches skipped: 0
+Scan incomplete: yes
+Resumption checkpoint: scan-logs/resumptions/9aa7bac50fe9eaec7345.jsonl
+High findings fixed: 127
+High findings unresolved: 0
+Incomplete reasons:
+- repository and branch scanning: GitHub API pagination failed (502) for /repos/jjeett0007/roma-intelligence/branches?per_page=100
+Error logs: scan-logs/errors/2026-12-05T04-49-51-471Z.txt
+Errors:
+- repository and branch scanning: GitHub API pagination failed (502) for /repos/jjeett0007/roma-intelligence/branches?per_page=100 (details: scan-logs/errors/2026-12-05T04-49-51-471Z.txt)
+
+Findings (531):
+- [MEDIUM] mexzzy/weather-app@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] mexzzy/weather-app@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] mexzzy/weather-app@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/weather-app@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/weather-app@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] mexzzy/weather-app@master: src/App.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] mexzzy/weather-app@master: src/App.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] mexzzy/weather-app@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/weather-app@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/weather-app@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/weather-app@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/weather-app@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/weather-app@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/weather-app@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/weather-app@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/weather-app@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] mexzzy/weather-app@master: src/App.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] mexzzy/weather-app@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] The-Hush-Chat/chat-frontend@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/chat-frontend@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] The-Hush-Chat/chat-frontend@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] The-Hush-Chat/chat-frontend@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] The-Hush-Chat/chat-frontend@main: vite.config.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] The-Hush-Chat/chat-frontend@main: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-frontend@main: vite.config.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] The-Hush-Chat/chat-frontend@main: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-frontend@main: vite.config.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] The-Hush-Chat/chat-frontend@main: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] The-Hush-Chat/chat-frontend@main: vite.config.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] The-Hush-Chat/chat-frontend@main: vite.config.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] The-Hush-Chat/chat-frontend@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] The-Hush-Chat/chat-frontend@staging: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/chat-frontend@staging: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] The-Hush-Chat/chat-frontend@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] The-Hush-Chat/chat-frontend@staging: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] The-Hush-Chat/chat-frontend@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] The-Hush-Chat/chat-frontend@staging: vite.config.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] The-Hush-Chat/chat-frontend@staging: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-frontend@staging: vite.config.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] The-Hush-Chat/chat-frontend@staging: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-frontend@staging: vite.config.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] The-Hush-Chat/chat-frontend@staging: vite.config.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] The-Hush-Chat/chat-frontend@staging: vite.config.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] The-Hush-Chat/chat-frontend@staging: vite.config.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] The-Hush-Chat/chat-frontend@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] The-Hush-Chat/Jet-api@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/Jet-api@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] The-Hush-Chat/Jet-api@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] The-Hush-Chat/Jet-api@main: app.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/Jet-api@main: app.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] The-Hush-Chat/Jet-api@main: app.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/Jet-api@main: app.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/Jet-api@main: app.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/Jet-api@main: app.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] The-Hush-Chat/Jet-api@main: app.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] The-Hush-Chat/Jet-api@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/Jet-api@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] The-Hush-Chat/Jet-api@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] The-Hush-Chat/Jet-api@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] The-Hush-Chat/chat-backend@staging: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/chat-backend@staging: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] The-Hush-Chat/chat-backend@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] The-Hush-Chat/chat-backend@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-backend@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] The-Hush-Chat/chat-backend@staging: socket/connected.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] The-Hush-Chat/chat-backend@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] People-Search-NG/people-search@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] People-Search-NG/people-search@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] People-Search-NG/people-search@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] People-Search-NG/people-search@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] People-Search-NG/people-search@master: next.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] People-Search-NG/people-search@master: next.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] People-Search-NG/people-search@master: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@master: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@master: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@master: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@master: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@master: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@master: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@master: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@master: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@master: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] People-Search-NG/people-search@master: next.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] People-Search-NG/people-search@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] People-Search-NG/people-search@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] People-Search-NG/people-search@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] People-Search-NG/people-search@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] People-Search-NG/people-search@staging: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] People-Search-NG/people-search@staging: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] People-Search-NG/people-search@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] People-Search-NG/people-search@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [MEDIUM] People-Search-NG/people-search@staging: next.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] People-Search-NG/people-search@staging: next.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] People-Search-NG/people-search@staging: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@staging: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@staging: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@staging: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@staging: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@staging: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@staging: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@staging: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@staging: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] People-Search-NG/people-search@staging: next.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] People-Search-NG/people-search@staging: next.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] People-Search-NG/people-search@staging: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] People-Search-NG/people-search@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] People-Search-NG/people-search@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] People-Search-NG/people-search@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] The-Hush-Chat/chat-backend@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/chat-backend@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] The-Hush-Chat/chat-backend@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] The-Hush-Chat/chat-backend@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] The-Hush-Chat/chat-backend@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] The-Hush-Chat/chat-backend@main: socket/connected.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] The-Hush-Chat/chat-backend@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] The-Hush-Chat/hush-app-v2@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/hush-app-v2@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] The-Hush-Chat/hush-app-v2@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] The-Hush-Chat/hush-app-v2@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] The-Hush-Chat/hush-app-v2@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] The-Hush-Chat/hush-app-v2@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] The-Hush-Chat/hush-app-v2@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] The-Hush-Chat/hush-app-v2@master: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] The-Hush-Chat/hush-app-v2@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] The-Hush-Chat/billio@staging: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/billio@staging: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] The-Hush-Chat/billio@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] The-Hush-Chat/billio@staging: babel.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] The-Hush-Chat/billio@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] The-Hush-Chat/billio@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] viindotech/viindoweb@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] viindotech/viindoweb@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] viindotech/viindoweb@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: charcode-decoder
+  Details: chained or multi-byte String.fromCharCode decoding
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] viindotech/viindoweb@main: .pnp.cjs
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [HIGH] viindotech/viindoweb@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] viindotech/viindoweb@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] viindotech/viindoweb@main: tailwind.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] viindotech/viindoweb@main: tailwind.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] viindotech/viindoweb@main: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] viindotech/viindoweb@main: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] viindotech/viindoweb@main: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] viindotech/viindoweb@main: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] viindotech/viindoweb@main: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] viindotech/viindoweb@main: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] viindotech/viindoweb@main: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] viindotech/viindoweb@main: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] viindotech/viindoweb@main: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] viindotech/viindoweb@main: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] viindotech/viindoweb@main: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] viindotech/viindoweb@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] mexzzy/news4u@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] mexzzy/news4u@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] mexzzy/news4u@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] mexzzy/news4u@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] mexzzy/news4u@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] mexzzy/news4u@master: src/App.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] mexzzy/news4u@master: src/App.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] mexzzy/news4u@master: src/App.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] mexzzy/news4u@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] mexzzy/ads-app@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] mexzzy/ads-app@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] mexzzy/ads-app@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] mexzzy/ads-app@master: babel.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] mexzzy/ads-app@master: babel.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] mexzzy/ads-app@master: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/ads-app@master: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/ads-app@master: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/ads-app@master: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/ads-app@master: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/ads-app@master: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/ads-app@master: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/ads-app@master: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] mexzzy/ads-app@master: babel.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] mexzzy/ads-app@master: babel.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] mexzzy/ads-app@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] mexzzy/ads-app@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] Merchro-Inc/merchro-landing@staging: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] Merchro-Inc/merchro-landing@staging: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] Merchro-Inc/merchro-landing@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] Merchro-Inc/merchro-landing@staging: next.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] Merchro-Inc/merchro-landing@staging: next.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] Merchro-Inc/merchro-landing@staging: next.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] Merchro-Inc/merchro-landing@staging: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/merchro-landing@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/merchro-landing@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] Merchro-Inc/merchro-landing@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] Merchro-Inc/Merchro-dashboard@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] Merchro-Inc/Merchro-dashboard@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] Merchro-Inc/Merchro-dashboard@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] Merchro-Inc/Merchro-dashboard@master: package.json
+  Kind: init-hook
+  Details: script "start:prod" runs `node init`
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/split/revenueShare.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: src/app/components/split/revenueShare.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] Merchro-Inc/Merchro-dashboard@master: tailwind.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@main: src/app/components/split/editFirstStep.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@main: src/app/components/split/editFirstStep.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/invoice/mainInvoice/addItem.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/split/revenueShare.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Merchro-Inc/Merchro-dashboard@staging: src/app/components/split/revenueShare.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/wedding@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/wedding@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/wedding@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/wedding@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/wedding@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/wedding@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/wedding@master: src/Component/Footer/Footer.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/wedding@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/webrtc-firebase-demo@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/webrtc-firebase-demo@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/webrtc-firebase-demo@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/webrtc-firebase-demo@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/webrtc-firebase-demo@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/webrtc-firebase-demo@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/western-skyline@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/western-skyline@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/western-skyline@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/western-skyline@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/western-skyline@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/western-skyline@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/western-skyline@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/western-skyline@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/video-call-conference@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/video-call-conference@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/video-call-conference@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/video-call-conference@main: package.json
+  Kind: init-hook
+  Details: script "start:dev" runs `node init`
+- [MEDIUM] jjeett0007/video-call-conference@main: public/scripts/socket.io.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/video-call-conference@main: public/scripts/socket.io.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [MEDIUM] jjeett0007/video-call-conference@main: public/scripts/socket.io.js
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: Function
+- [HIGH] jjeett0007/video-call-conference@main: public/scripts/socket.io.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/video-call-conference@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/uploadportfolio@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/uploadportfolio@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/uploadportfolio@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/uploadportfolio@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/uploadportfolio@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/uploadportfolio@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/uploadportfolio@master: src/App.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/uploadportfolio@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/tg-mini-app-youtube@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/tg-mini-app-youtube@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/tg-mini-app-youtube@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [MEDIUM] jjeett0007/tg-mini-app-youtube@master: eslint.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/tg-mini-app-youtube@master: eslint.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/tg-mini-app-youtube@master: eslint.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tg-mini-app-youtube@master: eslint.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tg-mini-app-youtube@master: eslint.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tg-mini-app-youtube@master: eslint.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tg-mini-app-youtube@master: eslint.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/tg-mini-app-youtube@master: eslint.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/tg-mini-app-youtube@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/tg-mini-app-youtube@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/tg-mini-app-youtube@master: src/components/RockPaperScissors.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/tg-mini-app-youtube@master: src/components/RockPaperScissors.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/tg-mini-app-youtube@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] JT-Production/influencer-haven@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] JT-Production/influencer-haven@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] JT-Production/influencer-haven@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] JT-Production/influencer-haven@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] JT-Production/influencer-haven@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] JT-Production/influencer-haven@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] JT-Production/influencer-haven@main: postcss.config.mjs
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] JT-Production/influencer-haven@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/tcq@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/tcq@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/tcq@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/tcq@master: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/tcq@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/tcq@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/tcq@master: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/tcq@master: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/tcq@master: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tcq@master: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tcq@master: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tcq@master: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tcq@master: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tcq@master: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tcq@master: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tcq@master: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tcq@master: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tcq@master: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/tcq@master: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/tcq@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/tane-charades@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/tane-charades@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/tane-charades@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/tane-charades@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/tane-charades@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/tane-charades@main: package.json
+  Kind: init-hook
+  Details: script "build:dev" runs `node init`
+- [MEDIUM] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/tane-charades@main: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/countryPacks.ts
+  Kind: source-anomaly
+  Details: line longer than 2500 characters contains JavaScript keywords
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/countryPacks.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/prompts.ts
+  Kind: source-anomaly
+  Details: invisible or bidirectional Unicode control character
+- [MEDIUM] jjeett0007/tane-charades@main: src/data/prompts.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/tane-charades@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/solana-rug-checker@main: src/index.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/solana-rug-checker@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/solana-rug-checker@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/solana-rug-checker@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/solana-rug-checker@main: src/index.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/solana-rug-checker@main: src/index.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/solana-rug-checker@main: src/index.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/solana-rug-checker@main: src/index.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/solana@main: .devcontainer/setup.sh
+  Kind: shell-download-pipe
+  Details: shell script pipes a curl/wget response into a shell
+- [MEDIUM] jjeett0007/Social-Data@master: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/Social-Data@master: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/Social-Data@master: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/Social-Data@master: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/Social-Data@master: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/Social-Data@master: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/Social-Data@master: src/App.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/Social-Data@master: src/App.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/Social-Data@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Social-Data@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Social-Data@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Social-Data@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Social-Data@master: src/App.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/Social-Data@master: src/App.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/Social-Data@master: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/social-media-manager@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/social-media-manager@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/social-media-manager@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/social-media-manager@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/social-media-manager@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/social-media-manager@main: utils/ApiError.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/social-media-manager@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/slide_image@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/slide_image@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/slide_image@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/slide_image@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/slide_image@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/slide_image@main: src/reportWebVitals.ts
+  Kind: dynamic-execution-sink
+  Details: dynamic execution sink: new Function
+- [LOW] jjeett0007/slide_image@main: src/reportWebVitals.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/slide_image@main: src/reportWebVitals.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://api.ethplorer.io/getAddressTransactions/
+- [LOW] jjeett0007/slide_image@main: src/reportWebVitals.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/slide_image@main: src/reportWebVitals.ts
+  Kind: decoded-network-indicators
+  Details: base64 decoded at depth 1; patterns: none; URLs: https://ethereum.publicnode.com
+- [LOW] jjeett0007/slide_image@main: src/reportWebVitals.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/slide_image@main: src/reportWebVitals.ts
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/slide_image@main: src/reportWebVitals.ts
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/slide_image@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/seekroof@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/seekroof@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/seekroof@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/seekroof@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/seekroof@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/seekroof@main: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [MEDIUM] jjeett0007/seekroof@main: webpack.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/seekroof@main: webpack.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/seekroof@main: webpack.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/seekroof@main: webpack.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/seekroof@main: webpack.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/seekroof@main: webpack.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/seekroof@main: webpack.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/seekroof@main: webpack.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/seekroof@main: webpack.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/seekroof@main: webpack.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/seekroof@main: webpack.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/seekroof@main: webpack.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/seekroof@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/Royal-backend@main: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/Royal-backend@main: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/Royal-backend@main: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [HIGH] jjeett0007/Royal-backend@main: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [HIGH] jjeett0007/Royal-backend@main: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [MEDIUM] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/Royal-backend@main: utils/ApiError.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/Royal-backend@main: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+- [MEDIUM] jjeett0007/royal-admin@staging: init
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/royal-admin@staging: init
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/royal-admin@staging: init
+  Kind: malicious-init
+  Details: extensionless init payload (rotating-array-obfuscator)
+- [LOW] jjeett0007/royal-admin@staging: .env
+  Kind: tracked-env
+  Details: .env is committed; rotate its secrets if they are real
+- [HIGH] jjeett0007/royal-admin@staging: package.json
+  Kind: init-hook
+  Details: script "dev" runs `node init`
+- [HIGH] jjeett0007/royal-admin@staging: package.json
+  Kind: init-hook
+  Details: script "build" runs `node init`
+- [HIGH] jjeett0007/royal-admin@staging: package.json
+  Kind: init-hook
+  Details: script "start" runs `node init`
+- [MEDIUM] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [LOW] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [LOW] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: decoded-content
+  Details: hex decoded at depth 1; patterns: none
+- [HIGH] jjeett0007/royal-admin@staging: postcss.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [MEDIUM] jjeett0007/royal-admin@staging: .gitignore
+  Kind: gitignore-env
+  Details: .env not ignored
+
+Fixes and other actions:
+- The-Hush-Chat/chat-frontend@staging: fixed in place (changed: package.json, .gitignore; deleted: init)
+- mexzzy/weather-app@master: fixed in place (changed: package.json, src/App.js, .gitignore; deleted: init)
+- The-Hush-Chat/chat-frontend@main: fixed in place (changed: package.json, .gitignore; deleted: init)
+- The-Hush-Chat/Jet-api@main: fixed in place (changed: app.js, package.json, .gitignore; deleted: init)
+- People-Search-NG/people-search@staging: fixed in place (changed: next.config.js, package.json, .gitignore; deleted: init)
+- The-Hush-Chat/chat-backend@main: fixed in place (changed: package.json, socket/connected.js, .gitignore; deleted: init)
+- The-Hush-Chat/billio@staging: fixed in place (changed: babel.config.js, package.json, .gitignore; deleted: init)
+- The-Hush-Chat/hush-app-v2@master: fixed in place (changed: package.json, postcss.config.mjs, .gitignore; deleted: init)
+- The-Hush-Chat/chat-backend@staging: fixed in place (changed: package.json, socket/connected.js, .gitignore; deleted: init)
+- People-Search-NG/people-search@master: fixed in place (changed: next.config.js, package.json, .gitignore; deleted: init)
+- viindotech/viindoweb@main: fixed in place (changed: package.json, tailwind.config.js, .gitignore; deleted: init)
+- mexzzy/news4u@master: fixed in place (changed: package.json, src/App.js, .gitignore; deleted: init)
+- mexzzy/ads-app@master: fixed in place (changed: babel.config.js, package.json, .gitignore; deleted: init)
+- Merchro-Inc/merchro-landing@staging: fixed in place (changed: next.config.js, package.json, .gitignore; deleted: init)
+- Merchro-Inc/Merchro-dashboard@master: fixed in place (changed: package.json, tailwind.config.js, .gitignore; deleted: init)
+- jjeett0007/wedding@master: fixed in place (changed: package.json, src/Component/Footer/Footer.js, .gitignore; deleted: init)
+- jjeett0007/webrtc-firebase-demo@main: fixed in place (changed: package.json, .gitignore; deleted: init)
+- jjeett0007/western-skyline@main: fixed in place (changed: package.json, postcss.config.mjs, .gitignore; deleted: init)
+- jjeett0007/uploadportfolio@master: fixed in place (changed: package.json, src/App.js, .gitignore; deleted: init)
+- jjeett0007/video-call-conference@main: fixed in place (changed: package.json, public/scripts/socket.io.js, .gitignore; deleted: init)
+- jjeett0007/tg-mini-app-youtube@master: fixed in place (changed: eslint.config.js, package.json, .gitignore; deleted: init)
+- jjeett0007/tcq@master: fixed in place (changed: package.json, postcss.config.js, .gitignore; deleted: init)
+- JT-Production/influencer-haven@main: fixed in place (changed: package.json, postcss.config.mjs, .gitignore; deleted: init)
+- jjeett0007/tane-charades@main: fixed in place (changed: package.json, postcss.config.js, .gitignore; deleted: init)
+- jjeett0007/slide_image@main: fixed in place (changed: package.json, .gitignore; deleted: init)
+- jjeett0007/social-media-manager@main: fixed in place (changed: package.json, utils/ApiError.js, .gitignore; deleted: init)
+- jjeett0007/Social-Data@master: fixed in place (changed: package.json, src/App.js, .gitignore; deleted: init)
+- jjeett0007/seekroof@main: fixed in place (changed: package.json, webpack.config.js, .gitignore; deleted: init)
+- jjeett0007/Royal-backend@main: fixed in place (changed: package.json, utils/ApiError.js, .gitignore; deleted: init)
+- jjeett0007/royal-admin@staging: fixed in place (changed: package.json, postcss.config.js, .gitignore; deleted: init)
