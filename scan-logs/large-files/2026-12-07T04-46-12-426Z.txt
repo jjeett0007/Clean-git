@@ -1,0 +1,10 @@
+GitSentinel files too large to scan (manual fixing required)
+Started (UTC): 2026-12-07T04:46:12.426Z
+Mode: fix
+
+- jjeett0007/roma-intelligence-backend@main: prisma/countries+states+cities.json (not scanned: exceeds 30000000 bytes)
+- jjeett0007/roma-intelligence-backend@staging: prisma/countries+states+cities.json (not scanned: exceeds 30000000 bytes)
+- mexzzy/1m_for_1t_landing@main: public/1M_FOR_1T_vids.mp4 (not scanned: exceeds 30000000 bytes)
+- jjeett0007/llm_tts@main: checkpoints/ckpt_best.pt (not scanned: exceeds 30000000 bytes)
+- jjeett0007/llm_tts@main: checkpoints/ckpt_latest.pt (not scanned: exceeds 30000000 bytes)
+- jjeett0007/llm_tts@main: checkpoints/ckpt_narrative_backup.pt (not scanned: exceeds 30000000 bytes)
