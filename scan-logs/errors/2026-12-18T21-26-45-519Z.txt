@@ -1,0 +1,17 @@
+Timestamp (UTC): 2026-12-18T21:26:45.519Z
+Phase: repository and branch scanning
+Error: Error
+Message: Git command failed for jjeett0007/ras-fullpage-strategies: fatal: unable to access 'https://github.com/jjeett0007/ras-fullpage-strategies.git/': Connection timed out after 300024 milliseconds
+
+Stack:
+Error: Git command failed for jjeett0007/ras-fullpage-strategies: fatal: unable to access 'https://github.com/jjeett0007/ras-fullpage-strategies.git/': Connection timed out after 300024 milliseconds
+    at GitRepositoryReader.executeGit (file:///home/runner/work/Clean-git/Clean-git/src/github/git-repository-reader.mjs:253:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async GitRepositoryReader.prepare (file:///home/runner/work/Clean-git/Clean-git/src/github/git-repository-reader.mjs:179:7)
+    at async RepositoryScanner.scanRepository (file:///home/runner/work/Clean-git/Clean-git/src/scanning/repository-scanner.mjs:65:7)
+    at async worker (file:///home/runner/work/Clean-git/Clean-git/src/shared/parallel.mjs:12:26)
+    at async Promise.all (index 6)
+    at async mapLimit (file:///home/runner/work/Clean-git/Clean-git/src/shared/parallel.mjs:22:3)
+    at async RepositoryScanner.scanRepositories (file:///home/runner/work/Clean-git/Clean-git/src/scanning/repository-scanner.mjs:38:5)
+    at async GitSentinelScanner.run (file:///home/runner/work/Clean-git/Clean-git/src/scanning/git-sentinel-scanner.mjs:81:7)
+    at async main (file:///home/runner/work/Clean-git/Clean-git/sentinel.mjs:46:18)
