@@ -1,0 +1,71 @@
+GitSentinel scan report
+Started (UTC): 2026-12-19T02:47:31.873Z
+Finished (UTC): 2026-12-19T02:47:49.601Z
+Mode: fix
+Repositories scanned: 320
+Branches scanned: 340
+Branches resumed: 330
+Unchanged branches skipped: 0
+Scan incomplete: no
+High findings fixed: 0
+High findings unresolved: 2
+Oversized files for manual fixing: scan-logs/large-files/2026-12-19T02-47-31-873Z.txt
+
+Findings (18):
+- [LOW] jjeett0007/roma-intelligence-b2c@main: app/r/[status]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] jjeett0007/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [LOW] Roma-Insight/roma-intelligence-b2c@main: app/r/[status]/page.tsx
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: source-anomaly
+  Details: 50+ whitespace characters before code
+- [MEDIUM] Roma-Insight/roma-intelligence-b2b@main: src/components/ParticipantProfileSidebar.tsx
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+- [MEDIUM] jjeett0007/roma-intelligence-backend@main: prisma/countries+states+cities.json
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/adminSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/b2bAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@main: src/docs/b2cAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/roma-intelligence-backend@staging: prisma/countries+states+cities.json
+  Kind: file-too-large
+  Details: not scanned: exceeds 30000000 bytes
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/adminSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/b2bAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [LOW] jjeett0007/roma-intelligence-backend@staging: src/docs/b2cAuthSwagger.ts
+  Kind: decoded-content
+  Details: base64 decoded at depth 1; patterns: none
+- [MEDIUM] jjeett0007/ras-fullpage-strategies@master: nextjs-example/next.config.js
+  Kind: obfuscation-boolean-idiom
+  Details: repeated negation of an empty array
+- [MEDIUM] jjeett0007/ras-fullpage-strategies@master: nextjs-example/next.config.js
+  Kind: xor-byte-decoder
+  Details: XOR combined with byte or character-code operations
+- [HIGH] jjeett0007/ras-fullpage-strategies@master: nextjs-example/next.config.js
+  Kind: obfuscated-stager
+  Details: obfuscated rotating-array stager
+- [HIGH] jjeett0007/ras-fullpage-strategies@master: nextjs-example/next.config.js
+  Kind: manual-review
+  Details: could not safely isolate the injected code; edit by hand
+
+Fixes and other actions:
+- No fixes or other actions were performed
